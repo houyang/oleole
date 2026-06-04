@@ -1,0 +1,40 @@
+<section data-ng-controller="OcmembersController" data-ng-init="clubMembers()">
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="oclubs.search">{{'Clubs'| translate}}</a></li>
+			<li><a data-ui-sref="oclubs.view({cludId: oclub._id})">{{oclub.shortName}}</a></li>
+
+			<li class="active">{{'hClubMembers'| translate}}</li>
+		</ol>  
+  </div>  
+    <div ng-include src="'modules/core/views/templates/alert.template.html'"></div> 
+	 
+
+	<div class="row"> 
+		<div class="col-xs-12 col-sm-6 col-md-6">
+			<h5>
+				{{'lFoundPlayers'| translate }} &nbsp;<span class="badge badge-default">{{pagination.totalItems}}</span>
+			</h5>
+
+		</div>
+ 
+	</div>
+
+	<div data-ng-show="ocmembers.length !== 0" class="row" data-ng-repeat="member in ocmembers">
+		<div ng-include src="'modules/ocmembers/views/templates/iview-ocmembers.template.html'">
+		</div>
+	</div>
+
+	<div data-ng-show="ocmembers.length === 0">
+		<div class="alert alert-info">{{'no_player_found'|translate}}</div>
+	</div>
+
+
+	<div class="row pull-right">
+		<div class="col-xs-12 col-sm-12 col-md-12">
+			<pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+		</div>
+	</div>
+ 
+
+</section>

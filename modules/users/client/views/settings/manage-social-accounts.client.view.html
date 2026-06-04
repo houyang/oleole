@@ -1,0 +1,92 @@
+<section class="row" data-ng-controller="SocialAccountsController">
+	<div class="col col-md-12 page-header">
+		<h4 class="col-md-12 text-center">{{'hSocialAccounts' | translate }}</h4>
+	</div> 
+	  
+	<div class="col-xs-12 col-sm-12 col-md-12 text-center center-block">
+		<div class="social-account-container">
+			 <div class="text-center">				
+				<img  ng-src="/modules/users/img/buttons/facebook.png">
+			</div>
+			<div class="text-center"  data-ng-hide="isConnectedSocialAccount('facebook')">
+				<a class="btn btn-large btn-primary text-center" href="/api/auth/facebook" target="_self">  
+				{{"btBindFacebook" | translate}}
+				</a> 
+			</div>			
+			<div class="text-center" data-ng-show="isConnectedSocialAccount('facebook')">
+				<a class="btn btn-default text-center" data-ng-click="removeUserSocialAccount('facebook')">  
+				{{"btUnbindFacebook" | translate}}
+				</a>  
+			 			
+			</div>	 
+	    </div>
+	    <div class="social-account-container"> 
+		  <div class="text-center">				
+				<img  ng-src="/modules/users/img/buttons/twitter.png">
+			</div>
+		   	<div class="text-center"  data-ng-hide="isConnectedSocialAccount('twitter')">
+				<a class="btn btn-large btn-primary text-center" href="/api/auth/twitter" target="_self">  
+				{{"btBindTwitter" | translate}}
+				</a> 
+			</div>			
+			<div class="text-center" data-ng-show="isConnectedSocialAccount('twitter')">
+				<a class="btn btn-default text-center" data-ng-click="removeUserSocialAccount('qq')">  
+				{{"btUnbindTwitter" | translate}}
+				</a>  
+			 			
+			</div>	 
+	    </div>
+	    <div class="social-account-container">
+			<div class="text-center center-block" >				
+				<img  ng-src="/modules/users/img/buttons/google.png">
+			</div>
+			<div class="text-center"  data-ng-hide="isConnectedSocialAccount('google')">
+				<a class="btn btn-large btn-primary text-center" href="/api/auth/google" target="_self">  
+				{{"btBindGoogle" | translate}}
+				</a> 
+			</div>			
+			<div class="text-center" data-ng-show="isConnectedSocialAccount('google')">
+				<a class="btn btn-default text-center" data-ng-click="removeUserSocialAccount('google')">  
+				{{"btUnbindGoogle" | translate}}
+				</a>  
+			 			
+			</div>	 		      		   
+	    </div>
+	    <!-- div class="social-account-container" >
+			<div class="text-center">				
+				<img  ng-src="/modules/users/img/buttons/wechat.png">
+			</div>
+			<div class="text-center" data-ng-hide="isConnectedSocialAccount('wechat')">
+				<a class="btn btn-large btn-primary text-center" href="/api/auth/wechat/signin" target="_self">  
+				{{"btBindWechat" | translate}}
+				</a> 
+			</div>
+			<div class="text-center" data-ng-show="isConnectedSocialAccount('wechat')">
+				<a class="btn btn-default text-center" data-ng-click="removeUserSocialAccount('wechat')">  
+				{{"btUnbindWechat" | translate}}
+				</a>  
+			 			
+			</div>	 	
+		</div>
+	 
+	    <div class="social-account-container" >
+			<div class="text-center center-block" >				
+				<img  ng-src="/modules/users/img/buttons/qq.png">
+			</div>
+			<div class="text-center"  data-ng-hide="isConnectedSocialAccount('qq')">
+				<a class="btn btn-large btn-primary text-center" href="/api/auth/qq/signin" target="_self">  
+				{{"btBindQQ" | translate}}
+				</a> 
+			</div>			
+			<div class="text-center" data-ng-show="isConnectedSocialAccount('qq')">
+				<a class="btn btn-default text-center" data-ng-click="removeUserSocialAccount('qq')">  
+				{{"btUnbindQQ" | translate}}
+				</a>  
+			 			
+			</div>	 				 
+		</div-->
+ 
+
+
+	</div>
+</section>

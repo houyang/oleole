@@ -1,0 +1,30 @@
+<div class="row">
+    <div class="input-group  pull-right">
+        <span  data-ng-show="authentication.user && odivision.isGranted">
+            <a class="btn btn-sm" data-ui-sref="odivisions.invite({divisionId: odivision._id})">
+                <span class="glyphicon glyphicon-edit"> {{"btInvite" | translate}}</span>
+            </a>
+
+            <a class="btn btn-sm" data-ui-sref="odivisions.edit({divisionId: odivision._id})">
+                <span class="glyphicon glyphicon-edit"> {{"btEdit" | translate}}</span>
+            </a>
+					 
+            <a class="btn btn-sm" data-ng-click="remove(odivision, $index)">
+                <span class="glyphicon glyphicon-trash" > {{"btRemove" | translate}}</span>
+            </a>
+           
+						<a class="btn btn-sm" data-ui-sref="odivisions.managedTeams({divisionId: odivision._id})">
+							<span class="glyphicon glyphicon-subscript"> {{"Teams" | translate}}</span>
+            </a>
+					  <a class="btn btn-sm" data-ui-sref="odivisions.managedGames({divisionId: odivision._id})">
+							<span class="glyphicon glyphicon-record"> {{"Games" | translate}}</span>
+            </a>
+						<a class="btn btn-sm"  data-ui-sref="otournaments.standings({tournamentId: odivision.tournament._id})">
+							<span class="glyphicon glyphicon-sort"> {{"btTStandings"| translate}}</span>
+						</a> 
+						<a class="btn btn-sm"  data-ui-sref="otournaments.playerStandings({tournamentId: odivision.tournament._id})">
+							<span class="glyphicon glyphicon-sort"> {{"btPStandings"| translate}}</span>
+						</a> 
+        </span>
+    </div>
+</div>

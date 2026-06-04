@@ -1,0 +1,16 @@
+<div class="row" ng-if="!tournamentGame">
+    <ol class="breadcrumb">
+        <li><a data-ui-sref="ogames.myManagedGames">{{'mManagedGames' | translate}}</a></li>
+        <li class="active">{{ogame.title}}</li>
+    </ol>
+</div>
+<div class="row" ng-if="tournamentGame">
+    <ol class="breadcrumb">
+        <li><a data-ui-sref="otournaments.managedTournaments">{{'Tournaments' | translate}}</a></li>
+        <li><a data-ui-sref="otournaments.profile({tournamentId: ogame.tournament._id})">{{ogame.tournament.title}}</a></li>
+        <li><a data-ui-sref="otournaments.divisions({tournamentId: ogame.tournament._id})">{{'Divisions' | translate}}</a></li>
+        <li><a data-ui-sref="odivisions.profile({divisionId: ogame.division._id})">{{ogame.division.title}}</a></li>
+        <li><a data-ui-sref="odivisions.managedGames({divisionId: ogame.division._id})">{{'Games' | translate}}</a></li>
+        <li class="active">{{ogame.title}}</li>
+    </ol>
+</div>

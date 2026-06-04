@@ -1,0 +1,95 @@
+<section data-ng-controller="OcmembersController" data-ng-init="clubMembers()">
+	<div class="row">
+        <ol class="breadcrumb">
+            <li><a data-ui-sref="oclubs.mymanaged">{{'hClubManaged' | translate}}</a></li>
+			<li class="active">{{'hClubMembers'| translate}}</li>
+           
+        </ol>  
+    </div>    
+    <div ng-include src="'modules/core/views/templates/alert.template.html'"></div> 
+	 
+
+	<div class="row"> 
+		<div class="col-xs-12 col-sm-6 col-md-6">
+			<h5>
+				{{'lFoundMemberss'| translate }} &nbsp;<span class="badge badge-default">{{pagination.totalItems}}</span>
+			</h5>
+
+		</div>
+
+		<div class="col-xs-12 col-sm-6 col-md-6"> 
+			<div class="control-group pull-right" ng-show="isClubManager">
+				<!-- a type="btn" class="btn btn-sm" ui-sref="oclubs.membersAdd({clubId: oclub._id})">
+					<span class="glyphicon glyphicon-plus" > {{'btAdd'| translate}}</span></a-->
+				<a type="btn" class="btn btn-sm" ui-sref="users.bulk-add({targetType: 'oclub', target: oclub._id})">
+					<span class="glyphicon glyphicon-plus" > {{'btBulkAdd'| translate}}</span></a>
+				<a type="btn" class="btn btn-sm" ui-sref="oclubs.membersInvite({clubId: oclub._id})">
+					<span class="glyphicon glyphicon-send" > {{'btInvite'| translate}}</span></a>
+
+			</div>
+
+		</div>
+	</div>
+
+	<div data-ng-show="ocmembers.length !== 0" class="row" data-ng-repeat="member in ocmembers">
+	<div class="panel panel-info">
+		<div class="panel-heading">
+			<div class="row" >
+				<div class="col-xs-12 col-sm-12 col-md-12">
+					<div class="row">
+						<div class="col-xs-6 col-sm-9 col-md-9">
+							<a ng-href="/oplayers/users/{{member.user._id}}">{{$index + 1}}. {{member.user.displayName}}</a>
+						</div>
+						<div class="col-xs-3 col-sm-2 col-md-2"  ng-show= "member.status === 'C' || member.status === 'D'">
+							<span class="badge">{{statuses[member.status]| translate}}</span>
+						</div>
+						<div class="col-xs-3 col-sm-1 col-md-1">
+							<a ng-href="/oplayers/users/{{member.user._id}}">
+								<img alt="{{member.user.displayName}}" title="{{member.user.displayName}}" class="header-profile-image" width="48" height="48" ng-src="{{member.user.imagePath.small}}"/> </a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="panel-body">
+			<div class="row">
+
+				<div class="col-xs-12 col-sm-6 col-md-4">
+					{{"Join Date"|translate}}: {{member.joinDate|date:'short'}}
+				</div>
+			</div>
+
+			<div class="row pull-right">
+			 <span data-ng-show="isClubManager">
+					<a class="btn btn-sm" data-ng-click="remove(member, $index)" ng-show="member.status === OcmemberConstants.STATUS_ACTIVE" >
+						'<span class="glyphicon glyphicon-log-out"></span>
+						{{'btRemove' | translate}}</a>
+
+					 <a class="btn btn-sm" data-ng-show="member.status === OcmemberConstants.STATUS_APPLIED" data-ng-click="approve(member, $index)"  title="{{'btApprove' | translate}}">
+						<span class="glyphicon glyphicon-ok-sign"></span>
+						{{'btApprove' | translate}}
+					</a>
+					<a class="btn btn-sm" data-ng-show="member.status === OcmemberConstants.STATUS_APPLIED" data-ng-click="remove(member, $index)"  title="{{'btReject' | translate}}">
+						<span class="glyphicon glyphicon-remove-sign"></span>
+						{{'btReject' | translate}}
+					</a>
+				</span>
+
+			</div>
+
+		</div>
+	</div>
+	</div>
+	<div data-ng-show="ocmembers.length === 0">
+		<div class="alert alert-info">{{'no_member_found'|translate}}</div>
+	</div>
+
+
+	<div class="row pull-right">
+		<div class="col-xs-12 col-sm-12 col-md-12">
+			<pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+		</div>
+	</div>
+
+
+</section>

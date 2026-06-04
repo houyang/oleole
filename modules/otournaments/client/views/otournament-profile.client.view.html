@@ -1,0 +1,18 @@
+<section data-ng-controller="OtournamentsController" data-ng-init="viewTournament()">
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="otournaments.search">{{'Tournaments'| translate}}</a></li>
+			<li class="active">{{otournament.title}}</li>
+		</ol>
+	</div>
+	
+	<div data-ng-include="'modules/otournaments/views/templates/otournament-profile.template.html'">
+		
+	</div>	
+		 
+	
+	<div class="row" ng-show="sponsors">
+		<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+		</div>
+	</div>
+</section>

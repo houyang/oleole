@@ -1,0 +1,13 @@
+<p>
+    {{ 'tournament_player_added' | translate(language, {oteam: otournamentTeam.team, otournament: otournamentTeam.tournament})}}
+</p>
+
+{% if playerLiability %}
+    <p>{{'click_below_accept_liability' | translate(language)}}:</p>
+    <p><a href="{{baseUrl}}/{{liabilityAcceptUrl}}">{{baseUrl}}/{{liabilityAcceptUrl}}</a></p>
+{% endif %}
+
+{% if insurance %}
+    <p>{{'click_below_accept_insurance' | translate(language)}}:</p>
+    <p><a href="{{baseUrl}}/{{insuranceAcceptUrl}}">{{baseUrl}}/{{insuranceAcceptUrl}}</a></p>
+{% endif %}

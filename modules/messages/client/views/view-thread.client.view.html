@@ -1,0 +1,74 @@
+<section data-ng-controller="MessagesController" data-ng-init="loadThread()" class="content">
+
+	<div class="row">
+				<ol class="breadcrumb">
+					<li><a data-ui-sref="threads.list">{{'hm_message'| translate}}</a></li>
+	 					<li class="active">{{thread.subject}}</li>
+				</ol>
+			</div>
+    <!-- div class="row">
+        <h4>{{thread.subject}}</h4>
+    </div-->
+    <div class="row">
+         
+        <div class="col-md-9">
+            <span class="pull-right" ng-show="thread.category == 'oteam'">
+                <a class="btn" href="/oteams/{{thread.oteam._id}}">{{thread.oteam.name}}</a>
+            </span>
+            <span class="pull-right" ng-show="thread.category == 'oclub'">
+                <a class="btn" href="/oclubs/{{thread.oclub._id}}">{{thread.oclub.name}}</a>
+            </span>
+            <span class="pull-right" ng-show="thread.category == 'otournament'">
+                <a class="btn" href="/otournaments/{{thread.otournament._id}}">{{thread.otournament.title}}</a>
+            </span>
+            <span class="pull-right" ng-show="thread.category == 'ogame'">
+                <a class="btn" href="/ogames/{{thread.ogame._id}}">{{thread.ogame.title}}</a>
+            </span>
+            
+        </div>
+        <div class="col-md-3">
+					<span class="pull-right" ng-show="thread.category == 'user' && thread.createdBy._id != authentication.user._id">
+                <b>Sender:</b>
+                <span data-ng-show="thread.createdBy.displayName">{{thread.createdBy.displayName}}</span>
+                <span data-ng-show="!thread.createdBy.displayName">{{thread.createdBy.username}}</span>
+          </span>
+				</div>
+    </div>
+    <div class="row">
+        <a class="btn btn-primary" ng-click="loadOlder()" ng-show="currentPage < totalPages">
+            {{'lLoadMessages'|translate}}
+        </a>
+    </div>
+    <br/>
+    <div class="thread-messages">
+        <div class="thread-message media" data-ng-repeat="message in messages">
+            <div class="media-left">                
+                <img height="48" width="48" data-ng-src="{{message.sender.imagePath.small}}" alt="{{message.sender.displayName}}"  class="header-profile-image pull-left" title="{{message.sender.username}}"/>
+            </div>
+            <div class="media-body">                
+                <h4 data-ng-bind="message.sender.displayName"></h4>
+                <p data-ng-show="message.isHtml" ng-bind-html="message.body"></p>
+				<p data-ng-hide="message.isHtml">{{message.body}}</p>
+                <small class="pull-right text-muted" data-ng-bind="message.createdDate | date:'mediumTime'"></small>
+            </div>
+            <br />
+        </div>
+    </div>  
+    <div class="row  text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div>   
+    <div class="row">    
+      
+     <div class="col-xs-12 col-sm-12 col-md-12">  
+        <form name="msgReplyForm" data-ng-submit="reply()" class="form-horizontal">
+            <div class="form-group">
+            <textarea id="replyMsg" name="replyMsg" rows="3" data-ng-model="replyMessage" class="form-control"  placeholder="{{'dhReply' | translate }}" max-length="4000" ></textarea>
+            </div>
+            <div class="form-group  text-center">
+                <input type="submit" value="{{'btSend'|translate}}" class="btn btn-primary">
+                 <a type="btn" ui-sref="myhome" class="btn btn-large btn-primary">{{'Cancel' | translate }}</a>
+            </div>
+        </form>
+    </div>
+ </div>
+</section>

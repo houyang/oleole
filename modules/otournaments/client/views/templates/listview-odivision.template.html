@@ -1,0 +1,23 @@
+       <ul class="list-group">
+                <li class="list-group-item col-xs-12 col-sm-6 col-md-6">
+                    <span class="badge">{{ 'vGENDER_' + odivision.genderCondition |translate}}</span>
+                    {{'lGenderCondition' | translate}}
+                </li>
+                <li class="list-group-item col-xs-12 col-sm-6 col-md-6" ng-show="odivision.minDOB || odivision.maxDOB">
+                    <span class="badge"> {{odivision.minDOB | date:'shortDate'}} - {{odivision.maxDOB | date: 'shortDate'}}</span>
+                    {{'lAgeCondition' | translate}}
+                </li>
+                <li class="list-group-item col-xs-12 col-sm-6 col-md-6" ng-show="!odivision.minDOB && !odivision.maxDOB">
+                    <span class="badge"> {{'vAgeCondition_None' | translate}}</span>
+                    {{'lAgeCondition' | translate}}
+                </li>
+                <li class="list-group-item col-xs-12 col-sm-6 col-md-6">
+                    <span class="badge">{{odivision.maxTeamNum}}</span>
+                    {{'lMaxTeamNum' | translate}}
+                </li>
+                <li class="list-group-item col-xs-12 col-sm-6 col-md-6">
+                    <span class="badge">{{odivision.teamPlayerMaxNum}}</span>
+                    {{'lTeamPlayerMaxNum' | translate}}
+                </li>
+                
+						</ul>

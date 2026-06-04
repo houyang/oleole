@@ -1,0 +1,24 @@
+<section data-ng-controller="OteamController" data-ng-init="viewTeam()">
+	<div class="page-header">
+		<div class="row text-center">
+			<h4>{{'hJoinTeam'| translate }} - {{oteam.name}}</h4>
+			<div class="row small">{{'iJoinTeam'|translate}}</div>
+			<div class="col-xs-4 col-sm-2 col-md-2 pull-right">
+				<span class="small">
+					<img src="{{qrCodePath}}" alt="QR Code"/>
+				</span>
+			</div>
+		</div>
+	</div> 
+	<div class="page-body">
+		<div class="row">
+			<div ng-include src="'modules/oteams/views/templates/oteam-profile.template.html'">
+			</div>
+		</div> 
+	<hr>
+	<div class="row" ng-show="sponsors">
+		<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+		</div>
+	</div>
+	</div>
+</section>

@@ -1,0 +1,21 @@
+  <div class="row">
+    <div class="input-group  pull-right">
+ 
+            <span data-ng-show="authentication.user">
+								
+ 
+                <a class="btn btn-primary" href="/sponsors/{{sponsor._id}}/edit" data-ng-show="isSponsorOwner()">
+										<span class="glyphicon glyphicon-edit"> {{"btEdit" | translate}}</span>
+                </a>
+
+                <a class="btn btn-primary" data-ui-sref="sponsors.create" ng-show="(authentication.isDirector() || authentication.isManager() || authentication.isCoach())">
+                    <span class="glyphicon glyphicon-plus" > {{"btAdd" | translate}}</span>
+                </a>
+
+                <a class="btn btn-primary"  data-ng-click="remove(sponsor, $index)" data-ng-show="isSponsorOwner()">
+                    <span class="glyphicon glyphicon-trash" > {{"btRemove" | translate}}</span>
+                </a>
+							</span> 
+        </div> 
+		</div> 
+			

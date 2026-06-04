@@ -1,0 +1,560 @@
+
+<div class="form-group required ">    
+
+	<div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+			<label for="title" class="col-xs-12 col-sm-2 col-md-2 control-label">{{'title'| translate }}</label>
+
+			<div class="col-xs-12 col-sm-10 col-md-10">
+				<input type="text" id="title" name="title" class="form-control required" data-ng-model="otournament.title"
+							 placeholder="{{'title'| translate }}" required data-ng-maxlength="50"/>
+				<br/>
+
+				<div data-ng-show="otournamentForm.title.$invalid && otournamentForm.title.$touched" class="alert alert-danger">
+					<span data-ng-show="otournamentForm.title.$error.required">{{'otournament.title.required'| translate}}</span>
+					<span data-ng-show="otournamentForm.title.$error.maxlength">{{'otournament.title.maxlength'| translate}}</span>
+				</div>
+			</div>
+    </div>
+	</div>
+	<div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+			<label for="code" class="col-xs-12 col-sm-2 col-md-2 control-label">{{'lCode'| translate }}</label>
+
+			<div class="col-xs-12 col-sm-10 col-md-10">
+				<input type="text" id="code" name="code" class="form-control required" data-ng-model="otournament.code"
+							 placeholder="{{'lTournamentCode'| translate }}" required data-ng-maxlength="50"
+							 data-ng-pattern="/^[a-z0-9_-]+$/"/>
+				<br/>
+
+				<div data-ng-show="otournamentForm.code.$invalid && otournamentForm.code.$touched" class="alert alert-danger">
+					<span data-ng-show="otournamentForm.code.$error.required">{{'field.required"'| translate}}</span>
+					<span data-ng-show="otournamentForm.code.$error.maxlength">{{'deMaxLength50'| translate}}</span>
+				</div>
+			</div>
+    </div>
+	</div>
+</div>
+<div class="form-group">   
+	<div class="row">  
+    <div class="col-xs-12 col-sm-12 col-md-12 ">
+			<label for="series" class="col-xs-12 col-sm-2 col-md-2 control-label">{{'lTseries'| translate }}</label>
+
+			<div class="col-xs-12 col-sm-10 col-md-10">
+				<input type="text" id="series" name="series" class="form-control" data-ng-model="otournament.series"
+							 placeholder="{{'lTseries'| translate }}" data-ng-maxlength="50"/>
+				<br/>
+
+				<div data-ng-show="otournamentForm.series.$invalid && otournamentForm.series.$touched" class="alert alert-danger">
+					<span data-ng-show="otournamentForm.series.$error.maxlength">{{'otournament.series.maxlength'| translate}}</span>
+				</div>
+			</div>
+    </div>
+	</div>	
+	<div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+			<label for="qualification" class="col-xs-12 col-sm-2 col-md-2 control-label">{{'qualification'| translate }}</label>
+
+			<div class="col-xs-12 col-sm-10 col-md-10">
+				<input type="text" id="qualification" name="qualification" class="form-control" data-ng-model="otournament.qualification"
+							 placeholder="{{'qualification'| translate }}" data-ng-maxlength="20">
+				<br/>
+
+				<div data-ng-show="otournamentForm.qualification.$invalid && otournamentForm.qualification.$touched" class="alert alert-danger">
+					<span data-ng-show="otournamentForm.qualification.$error.maxlength">{{'otournament.qualification.maxlength'| translate}}</span>
+				</div>
+			</div>
+    </div>
+	</div>	
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12 ">
+			<label for="description" class="col-xs-12 col-sm-2 col-md-2 control-label">{{'lDescription'| translate }}</label>
+			<div class="col-xs-12 col-sm-10 col-md-10">
+        <textarea id="description" cols="8" rows="6"  name="description" class="form-control" data-ng-model="otournament.description" placeholder="{{'lDescription'| translate }}" data-ng-maxlength="1000"></textarea>
+        <br/>
+
+        <div data-ng-show="otournamentForm.description.$invalid && otournamentForm.description.$touched" class="alert alert-danger">
+					<span data-ng-show="otournamentForm.description.$error.maxlength">{{'deMaxLength1000'| translate}}</span>
+        </div>
+			</div>
+		</div> 
+	</div>	
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12 ">
+			<label for="coverImageLink" class="col-xs-12 col-sm-2 col-md-2 control-label">{{'lCoverImageLink'| translate }}</label>
+			<div class="col-xs-12 col-sm-10 col-md-10">
+        <input type="text" id="coverImageLink" name="coverImageLink" class="form-control" data-ng-model="otournament.coverImageLink" placeholder="{{'http://...'| translate }}" data-ng-maxlength="200"/>
+        <br/>
+
+        <div data-ng-show="otournamentForm.coverImageLink.$invalid && otournamentForm.coverImageLink.$touched" class="alert alert-danger">
+					<span data-ng-show="otournamentForm.coverImageLink.$error.maxlength">{{'deMaxLength200'| translate}}</span>
+        </div>
+			</div>
+		</div> 
+	</div> 
+	<div class="form-group">
+		<div class="col-xs-12 col-sm-12 col-md-12 ">
+			<label for="agreementLink" class="col-xs-12 col-sm-2 col-md-2 control-label">{{'lAgreementLink'| translate }}</label>
+			<div class="col-xs-12 col-sm-10 col-md-10">
+        <input type="text" id="agreementLink"   name="agreementLink" class="form-control" data-ng-model="otournament.agreementLink" placeholder="{{'http://...'| translate }}" data-ng-maxlength="100"/>
+        <br/>
+
+        <div data-ng-show="otournamentForm.agreementLink.$invalid && otournamentForm.agreementLink.$touched" class="alert alert-danger">
+					<span data-ng-show="otournamentForm.agreementLink.$error.maxlength">{{'otournament.agreementLink.maxlength'| translate}}</span>
+        </div>
+			</div>
+		</div> 
+		<div class="col-xs-12 col-sm-12 col-md-12 ">
+			<label for="affirmation" class="col-xs-12 col-sm-2 col-md-2 control-label">{{'lPlayAffirmations'| translate }}</label>
+			<div class="col-xs-8 col-sm-8 col-md-8 form-horizontal">
+        <input type="text" id="affirmation" name="affirmation" class="form-control" data-ng-model="newAffirmation.message" placeholder="{{'iNewAffirmation'| translate }}" data-ng-maxlength="100"/>
+				<br/>
+				<div data-ng-show="otournamentForm.affirmation.$invalid && otournamentForm.affirmation.$touched" class="alert alert-danger">
+					<span data-ng-show="otournamentForm.affirmation.$error.maxlength">{{'deMaxLength100'| translate}}</span>
+        </div>
+				<div  ng-if="affrimationMsg" class="alert alert-danger"> 
+					<span class="small"> {{affrimationMsg|translate}}
+					</span> 
+				</div>
+			</div>
+			<div class="col-xs-4 col-sm-2 col-md-2">
+				<div class="bt-group">
+					<a class="pull-right" data-ng-disabled ="false" data-ng-click="addAffirmation()" >
+						 <i class="glyphicon glyphicon-plus-sign" title="{{'btAdd'| translate}}"></i>
+							<span class="small btn">{{'btAdd'| translate}} </span>
+					</a> 
+				</div>
+			</div>
+
+		</div> 
+		<div class="row" ng-repeat="af in otournament.affirmations">
+			<div class="col-xs-2 col-sm-2 col-md-2"></div>
+			<div class="col-xs-10 col-sm-10 col-md-10 small">
+				<span>{{af}}</span>
+				<a data-ng-disabled ="false" data-ng-click="removeAffirmation($index)" >
+					<i class="glyphicon glyphicon-minus-sign" title="{{'btRemove'| translate}}"></i>
+					<span class="small btn">{{'btRemove'| translate}} </span>
+				</a>
+			</div>
+		</div> 
+
+	</div>	 
+
+	<div class="form-group required">
+    <div class="col-xs-12 col-sm-6 col-md-6">
+			<label for="startDate" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'startDate'| translate }}</label>
+			<div class="col-xs-12 col-sm-8 col-md-8 input-group">
+				<input type="text" id="startDate" class="form-control" required datepicker-popup="{{date.dateFormat}}" data-format-month="MM" data-format-day-title="yyyy-MM"  data-current-text="{{'lDtCurrent'|translate}}" data-clear-text="{{'lDtClear'|translate}}" data-close-text="{{'lDtClose'|translate}}" ng-model="otournament.startDate" data-is-open="date.openedStart" data-min-date="date.minDate" data-datepicker-options="date.dateOptions" data-date-disabled="date.disabled(date, mode)"/>
+				<span class="input-group-btn">
+					<button type="button" class="btn btn-default" ng-click="date.openStart($event)"><i class="glyphicon glyphicon-calendar"></i></button>
+				</span>
+			</div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6  required">
+			<label for="endDate" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'endDate'| translate }}</label>
+			<div class="col-xs-12 col-sm-8 col-md-8 input-group">
+				<input type="text" id="endDate" class="form-control" required datepicker-popup="{{date.dateFormat}}" data-format-month="MM" data-format-day-title="yyyy-MM"  data-current-text="{{'lDtCurrent'|translate}}" data-clear-text="{{'lDtClear'|translate}}" data-close-text="{{'lDtClose'|translate}}" ng-model="otournament.endDate" data-is-open="date.openedEnd" data-min-date="date.minDate"  data-datepicker-options="date.dateOptions" data-date-disabled="date.disabled(date, mode)"/>
+				<span class="input-group-btn">
+					<button type="button" class="btn btn-default" ng-click="date.openEnd($event)"><i class="glyphicon glyphicon-calendar"></i></button>
+				</span>
+			</div>
+    </div>
+
+		<div class="col-xs-12 col-sm-6 col-md-6   ">
+			<label for="signupLastDate" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'lSignupLastDate'| translate }}</label>
+			<div class="col-xs-12 col-sm-8 col-md-8 input-group">
+				<input type="text" id="signupLastDate" class="form-control" required datepicker-popup="{{date.dateFormat}}" data-format-month="MM" data-format-day-title="yyyy-MM"  data-current-text="{{'lDtCurrent'|translate}}" data-clear-text="{{'lDtClear'|translate}}" data-close-text="{{'lDtClose'|translate}}" ng-model="otournament.signupLastDate" data-is-open="date.openedSignupLastDate" data-min-date="date.minDate" data-max-date="otournament.startDate" data-datepicker-options="date.dateOptions" data-date-disabled="date.disabled(date, mode)"/>
+				<span class="input-group-btn">
+					<button type="button" class="btn btn-default" ng-click="date.signupLastDate($event)"><i class="glyphicon glyphicon-calendar"></i></button>
+				</span>
+			</div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6  required">
+			<label for="roastSealDate" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'lRoastSealDate'| translate }}</label>
+			<div class="col-xs-12 col-sm-8 col-md-8 input-group">
+				<input type="text" id="roastSealDate" class="form-control" required datepicker-popup="{{date.dateFormat}}" data-format-month="MM" data-format-day-title="yyyy-MM"  data-current-text="{{'lDtCurrent'|translate}}" data-clear-text="{{'lDtClear'|translate}}" data-close-text="{{'lDtClose'|translate}}" ng-model="otournament.roastSealDate" data-is-open="date.openedRoastSealDate" data-min-date="data.minDate" data-max-date="otournament.startDate" data-datepicker-options="date.dateOptions" data-date-disabled="date.disabled(date, mode)"/>
+				<span class="input-group-btn">
+					<button type="button" class="btn btn-default" ng-click="date.roastSealDate($event)"><i class="glyphicon glyphicon-calendar"></i></button>
+				</span>
+			</div>
+    </div>
+
+	</div> 
+
+	<div class="form-group">
+
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label for="seasonId" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'seasonId'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<input type="text" id="seasonId" name="seasonId" class="form-control" data-ng-model="otournament.seasonId"
+								 placeholder="{{'seasonId'| translate }}" data-ng-maxlength="20">
+					<br/>
+
+					<div data-ng-show="otournamentForm.seasonId.$invalid && otournamentForm.seasonId.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.seasonId.$error.maxlength">{{'otournament.seasonId.maxlength'| translate}}</span>
+					</div>
+        </div>
+			</div> 
+
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label for="signupType" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'signupType'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<select id="signupType" name="signupType" class="form-control"
+									data-ng-model="otournament.signupType" required>
+						<option data-ng-repeat="signupType in TournamentConstants.allSignUpTypes" value="{{signupType}}">
+							{{"vSIGNUP_" + signupType| translate}}
+						</option>
+					</select>
+					<br/>
+					<div data-ng-show="otournamentForm.signupType.$invalid && otournamentForm.signupType.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.signupType.$error.required">{{'otournament.signupType.required'| translate}}</span>
+					</div>
+        </div>
+			</div>
+
+		</div>
+
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="liabilityRelease" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'liabilityRelease'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<select id="liabilityRelease" name="liabilityRelease" class="form-control"
+									data-ng-model="otournament.liabilityRelease" required>
+						<option data-ng-repeat="liabilityRelease in TournamentConstants.allLiabilityTypes" value="{{liabilityRelease}}">
+							{{"v" + TournamentConstants.liabilityTypes[liabilityRelease]| translate}}
+						</option>
+					</select>
+					<br/>
+					<div data-ng-show="otournamentForm.liabilityRelease.$invalid && otournamentForm.liabilityRelease.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.liabilityRelease.$error.required">{{'otournament.liabilityRelease.required'| translate}}</span>
+					</div>
+        </div>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label for="insurancePolicy" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'lInsurancePolicy'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+
+					<select id="insurancePolicy" name="insurancePolicy" class="form-control"
+									data-ng-model="otournament.insurancePolicy" required>
+						<option data-ng-repeat="insurancePolicy in ['R', 'N']" value="{{insurancePolicy}}">
+							{{'vInsurance_' + insurancePolicy| translate}}
+						</option>
+					</select>
+        </div>
+			</div> 
+		</div>
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="scheduleType" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'scheduleType'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<select id="scheduleType" name="scheduleType" class="form-control"
+									data-ng-model="otournament.scheduleType" required>
+						<option data-ng-repeat="tournamentType in TournamentConstants.allTournamentTypes" value="{{tournamentType}}">
+							{{"vTs" + tournamentType| translate}}
+						</option>
+					</select>
+					<br/>
+					<div data-ng-show="otournamentForm.scheduleType.$invalid && otournamentForm.scheduleType.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.scheduleType.$error.required">{{'otournament.scheduleType.required'| translate}}</span>
+					</div>
+        </div>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label class="col-xs-12 col-sm-4 col-md-4 control-label">{{'gameTimes'| translate }}</label>
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<div  class="checkbox-inline" data-ng-repeat="dt in ['A', 'P', 'E']">
+						<input id="dt" type="checkbox" checklist-model="otournament.gameTimes" checklist-value="dt" />
+						{{ 'T' + dt + 'M' | translate }}
+					</div> 
+        </div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label for="competenceLevel" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'competenceLevel'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<input type="text" id="competenceLevel" name="competenceLevel" class="form-control" data-ng-model="otournament.competenceLevel"
+								 placeholder="{{'competenceLevel'| translate }}" data-ng-maxlength="10"/>
+					<br/>
+
+					<div data-ng-show="otournamentForm.competenceLevel.$invalid && otournamentForm.competenceLevel.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.competenceLevel.$error.maxlength">{{'otournament.competenceLevel.maxlength'| translate}}</span>
+					</div>
+        </div>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label for="visibility" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'visibility'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<select id="visibility" name="visibility" class="form-control"
+									data-ng-model="otournament.visibility" required disabled>
+						<option data-ng-repeat="visibility in TournamentConstants.allVisibilityValues" value="{{visibility}}">
+							{{'vTourVis' + visibility| translate}}
+						</option>
+					</select>
+					<br/>
+					<div data-ng-show="otournamentForm.visibility.$invalid && otournamentForm.visibility.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.visibility.$error.required">{{'otournament.visibility.required'| translate}}</span>
+					</div>
+        </div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6 required">
+        <label for="winPoints" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'winPoints'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<input type="number" id="winPoints" name="winPoints" class="form-control" data-ng-model="otournament.winPoints"
+								 placeholder="{{'winPoints'| translate }}" required/>
+					<br/>
+
+					<div data-ng-show="otournamentForm.winPoints.$invalid && otournamentForm.winPoints.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.winPoints.$error.required">{{'otournament.winPoints.required'| translate}}</span>
+					</div>
+        </div>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-6 required">
+        <label for="tiePoints" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'tiePoints'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<input type="number" id="tiePoints" name="tiePoints" class="form-control" data-ng-model="otournament.tiePoints"
+								 placeholder="{{'tiePoints'| translate }}" required/>
+					<br/>
+
+					<div data-ng-show="otournamentForm.tiePoints.$invalid && otournamentForm.tiePoints.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.tiePoints.$error.required">{{'otournament.tiePoints.required'| translate}}</span>
+					</div>
+        </div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6  required">
+        <label for="lossPoints" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'lossPoints'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<input type="number" id="lossPoints" name="lossPoints" class="form-control" data-ng-model="otournament.lossPoints"
+								 placeholder="{{'lossPoints'| translate }}" required/>
+					<br/>
+
+					<div data-ng-show="otournamentForm.lossPoints.$invalid && otournamentForm.lossPoints.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.lossPoints.$error.required">{{'otournament.lossPoints.required'| translate}}</span>
+					</div>
+        </div>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-6  ">
+        <label class="col-xs-12 col-sm-4 col-md-4 control-label">{{'Sponsors'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<ui-select multiple name="sponsors" ng-model="otournament.sponsors" theme="bootstrap" id="sponsors">
+						<ui-select-match placeholder="{{'Sponsors'| translate}}">
+							<b>{{$item.name}}</b>
+						</ui-select-match>
+						<ui-select-choices repeat="sponsor._id as sponsor in sponsors | filter:$select.search"
+															 refresh="searchSponsors($select.search)"
+															 refresh-delay="300">
+							{{sponsor.name}}
+
+							<br/>
+						</ui-select-choices>
+					</ui-select>
+        </div>
+			</div>
+		</div>
+	</div>
+	<div class="form-group">
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+				<label for="organizer" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'lOrganizer'| translate }}</label>
+				<div class="col-xs-12 col-sm-8 col-md-8 control">
+
+					<input type="text" id="organizer" name="organizer" class="form-control" data-ng-model="otournament.organizer"
+								 placeholder="{{'lOrganizer'| translate }}" data-ng-maxlength="100"/>
+
+					<div data-ng-show="otournamentForm.organizer.$invalid && otournamentForm.organizer.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.organizer.$error.maxlength">{{'deMaxLength100'| translate}}</span>
+					</div>
+
+				</div>
+			</div> 
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+				<label for="contactName" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'lContactName'| translate }}</label>
+				<div class="col-xs-12 col-sm-8 col-md-8 control">
+
+					<input type="text" id="contactName" name="contactName" class="form-control" data-ng-model="otournament.contactName"
+								 placeholder="{{'lContactName'| translate }}" data-ng-maxlength="100"/>
+
+					<div data-ng-show="otournamentForm.contactName.$invalid && otournamentForm.contactName.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.contactName.$error.maxlength">{{'deMaxLength100'| translate}}</span>
+					</div>
+
+				</div>
+			</div> 
+		</div>
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+				<label for="email" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'Email'| translate }}</label>
+				<div class="col-xs-12 col-sm-8 col-md-8 control">
+
+					<input type="text" id="email" name="organizer" class="form-control" data-ng-model="otournament.email"
+								 placeholder="{{'email@....'| translate }}" data-ng-maxlength="50"/>
+
+					<div data-ng-show="otournamentForm.email.$invalid && otournamentForm.email.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.email.$error.maxlength">{{'deMaxLength50'| translate}}</span>
+					</div>
+
+				</div>
+			</div> 
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+				<label for="phoneNumber" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'Phone'| translate }}</label>
+				<div class="col-xs-12 col-sm-8 col-md-8 control">  
+					<input type="text" pattern="^[0-9-]*$" id="phoneNumber" name="phoneNumber" class="form-control" data-ng-model="otournament.phone"
+								 placeholder="{{'Phone'| translate }}" data-ng-maxlength="100"/>
+
+					<div data-ng-show="otournamentForm.phoneNumber.$invalid && otournamentForm.phoneNumber.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.phoneNumber.$error.maxlength">{{'deMaxLength50'| translate}}</span>
+					</div> 
+				</div>
+			</div> 
+		</div> 
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+				<label for="website" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'Website'| translate }}</label>
+				<div class="col-xs-12 col-sm-8 col-md-8 control">
+
+					<input type="text" id="website" name="website" class="form-control" data-ng-model="otournament.website"
+								 placeholder="{{'http://....'| translate }}" data-ng-maxlength="100"/>
+
+
+					<div data-ng-show="otournamentForm.website.$invalid && otournamentForm.website.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentForm.website.$error.maxlength">{{'deMaxLength100'| translate}}</span>
+					</div>
+
+				</div>
+			</div> 
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+				<label for="socialAccounts" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'lSocialAccount'| translate }}</label>
+				<div class="col-xs-12 col-sm-8 col-md-8 control">
+					<input type="text" id="socialAccounts" name="socialAccounts" class="form-control" data-ng-model="otournament.socialAccounts"
+								 data-ng-maxlength="100"/>
+
+					<div data-ng-show="socialAccounts.$invalid && socialAccounts.$touched" class="alert alert-danger">
+						<span data-ng-show="socialAccounts.$error.maxlength">{{'deMaxLength100'| translate}}</span>
+					</div>
+
+				</div>
+			</div> 
+		</div>
+	</div>
+
+	<div class="form-group">
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label for="country" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'Country'| translate }}</label>
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<select class="form-control"
+									id="country"
+									data-ng-model="otournament.location.country"
+									data-ng-change="loadStates(otournament.location.country)">
+						<option value="" >{{'select_country'| translate}}</option>
+						<option value="CHN" >{{'C_CHN'| translate}}</option>
+						<option value="USA" >{{'C_USA'| translate}}</option>
+						<option value="CAN" >{{'C_CAN' | translate}}</option>
+					</select>
+        </div>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label for="state" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'l_State'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8 control">
+					<select class="form-control"
+									id="state"
+									data-ng-model="otournament.location.state"
+									data-ng-options="s.state for s in adv.statesOfCountry| orderBy:'state' track by s._id"
+									data-ng-change="loadCities(otournament.location.state._id)">
+					</select>
+        </div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label for="city" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'l_city'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<select class="form-control"
+									id="city"
+									data-ng-model="otournament.location.city"
+									data-ng-options="c.city for c in adv.citiesOfCountry| orderBy:'city' track by c._id"
+									data-ng-change="loadDistricts(otournament.location.city._id)">
+					</select>
+        </div>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label for="district" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'l_district'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<select class="form-control"
+									id="district"
+									data-ng-model="otournament.location.district"
+									data-ng-options="d.district for d in adv.districtsOfCountry| orderBy:'district'">
+					</select>
+        </div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label for="streetAddress" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'streetAddress'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<input type="text" id="streetAddress" name="streetAddress" class="form-control"
+								 data-ng-model="otournament.location.streetAddress" placeholder="{{'streetAddress'| translate }}"/>
+        </div>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label for="zipcode" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'zipcode'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-8 col-md-8">
+					<input type="text" pattern="^[0-9a-zA-Z-]*$" id="zipcode" name="zipcode" class="form-control"
+								 data-ng-model="otournament.location.zipcode" placeholder="{{'zipcode'| translate }}" maxlength="12"/>
+					<span class="text-warning" ng-show="otournament.zipcode.$invalid">{{'deZipcodeInvalid'| translate}}</span>
+        </div>
+			</div>
+		</div>
+	</div>
+	<div class="form-group required ">    
+
+		<div class="row">
+
+			<div class="col-xs-12 col-sm-12 col-md-12">
+        <label for="directors" class="col-xs-12 col-sm-2 col-md-2 control-label">{{'lTournamentDirectors'| translate }}</label>
+
+        <div class="col-xs-12 col-sm-10 col-md-10">
+
+					<ui-select multiple ng-model="otournament.directors" theme="bootstrap" id="directors">
+						<ui-select-match placeholder="{{'dhSelects'|translate}}">
+							<b>{{$item.displayName}}</b>
+							({{$item.username}})
+						</ui-select-match>
+						<ui-select-choices repeat="user._id as user in directors | filter:$select.search"
+															 refresh="searchDirectors($select.search)"
+															 refresh-delay="300">
+							<small>
+								<b>{{user.displayName}}</b>
+								({{user.username}})
+							</small>
+							<br/>
+						</ui-select-choices>
+					</ui-select>
+        </div>
+			</div>
+		</div>
+	</div>
+	<div class="row  text-center">
+    <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	</div>  

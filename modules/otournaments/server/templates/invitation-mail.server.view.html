@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+</head>
+<body>
+<p>{{'hello' | translate(language)}} {{receiver.displayName}}</p>
+<p>
+    {{ 'invited_to_otournament' | translate(language, {oteam: oteam, odivision: odivision})}}
+</p>
+<p>{{'visit_url_to_apply' | translate(language)}}:</p>
+<p><a href="{{baseUrl}}/{{inviteUrl}}">{{baseUrl}}/{{inviteUrl}}</a></p>
+<br>
+<p>{{'support_team' | translate(language, {appName: appName})}}</p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+'use strict';
+
+var _ = require('lodash');
+
+function WhiteListInputFilter(fields) {
+  if (!fields)
+  this.fields = [];
+  else
+      this.fields = fields;
+}
+
+WhiteListInputFilter.prototype.filter = function(data) {
+  var result = {};
+  this.fields.forEach(function(field) { 
+    if (data.hasOwnProperty(field)) {
+      result[field] = data[field]; 
+    }
+  });
+  return result;
+};
+
+WhiteListInputFilter.prototype.addField = function(field) {
+  this.fields.push(field);
+};
+
+WhiteListInputFilter.prototype.addFields = function(fields) {
+  this.fields = _.union(this.fields, fields);
+};
+
+module.exports = function(fields) {
+  return new WhiteListInputFilter(fields);
+};

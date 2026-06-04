@@ -1,0 +1,60 @@
+   
+    <div class="row">
+        <div class="col-xs-10 col-sm-6 col-md-4">              
+            <label class="control-label" for="serviceType"> {{'Service Type' | translate }}</label>
+            <div class="control">
+                <select data-ng-hide="searchSeniors" class="form-control" id="serviceType" data-ng-model="adv.selectedServiceType" >
+                    <option value="" selected>{{'all' | translate}}</option>
+                    <option data-ng-repeat="serviceType in vServiceCodeNames" value="{{serviceType}}">{{serviceType | translate}}</option>
+                </select>
+             
+                <div data-ng-show="searchSeniors" isteven-multi-select input-model="vServiceCodeNames" output-model="adv.selectedServiceTypes"
+                        button-label="name"
+                        item-label="name"
+                        translation="multiSelectTranslation"
+                        tick-property="ticked" ></div>
+            </div>
+        </div>
+              
+
+        <div class="col-xs-10 col-sm-6 col-md-4 ">
+            <label for="" class="control-label">{{'lDocCategory' | translate }}</label>
+            <div class="control">
+                <input type="radio" ng-model="adv.category" id="vNews" selected value="news"  >
+                        {{ 'vNews' | translate}}</input>
+
+                <input class="" type="radio" ng-model="adv.category"  id="vDoc"  value="doc"    >
+                        {{ 'vDoc' | translate}}</input>
+             
+                <input class="" type="radio"  ng-model="adv.category" id="vStory"  value="story"   >
+                        {{ 'vStory' | translate}}</input>
+
+            </div>
+        </div>  
+    </div>   
+    <!-- div data-ng-show="adv.daylist" class="row">
+        <div class="col-xs-10 col-sm-6 col-md-8" >               
+            <label  class="control-label">{{'Date' | translate }}</label>
+            <div class="control">
+            
+                <input class="" type="checkbox" name="prefDay1"  value="prefDay1" ng-click="clickWeekDay(1)" >
+                    {{ 'WD1' | translate}}
+                </input>  
+        
+                <input class="" type="checkbox" name="prefDay1"  value="prefDay2" ng-click="clickWeekDay(2)" >
+                    {{ 'WD2' | translate}}
+                </input>  
+        
+                <input class="" type="checkbox" name="prefDay1"  value="prefDay3" ng-click="clickWeekDay(3)" >
+                    {{ 'WD3' | translate}}
+                </input>  
+      
+             </div>      
+        </div> 
+     
+    </div-->
+
+    <div  class="row">
+        <br>
+        <a id="clearBtn" data-ng-click="clearSelection()" class="btn btn-default">{{'clear_selection' | translate}}</a>
+    </div>

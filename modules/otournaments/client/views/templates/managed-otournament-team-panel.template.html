@@ -1,0 +1,102 @@
+					
+				<div class="panel panel-info">
+						<div class="panel-heading">
+							<div class="row">
+								<div class="col-xs-12 col-sm-12 col-md-12">
+								<h5>  {{$parent.$parent.$index + 1}}.
+										<a id="profileImg" data-ui-sref="oteams.view({teamId: oteam._id})">
+											<span class="small">
+												<img ng-src="{{oteam.imagePath.small| trusted}}" class="header-profile-image"
+														 title="{{oteam.name}}" alt="{{oteam.name}}"/>
+											</span>
+										</a>
+										<a id="profile" data-ui-sref="oteams.view({teamId: oteam._id})">
+											{{oteam.name}}  
+										</a>
+										<span ng-repeat="score in [oteam.score]" ng-include="'modules/core/views/templates/item-rating.template.html'"
+													style="margin-bottom: 10px;"></span>
+								
+								</h5>
+								</div>
+							</div>
+						</div>
+
+						<div class="panel-body">
+
+
+							<div class="row"  >
+									<ul class="list-group">
+										<li class="list-group-item">
+											{{'lTeamManagers'| translate}}:  
+											<span ng-repeat="manager in otournamentTeam.managers" > 
+									<a  ng-href="/messages/create?type=user&to={{manager._id}}" >{{manager.displayName}}</a>
+									</span> 
+											<span ng-repeat="manager in otournamentTeam.team.managers" ng-if="otournamentTeam.managers.length === 0 && otournamentTeam.team ">
+						 
+							<a  ng-href="/messages/create?type=user&to={{manager._id}}" >{{manager.displayName}}</a>
+						
+						</span>
+										</li>
+										<li class="list-group-item">
+											{{'Coaches'| translate}}: 
+											<span>{{oteam.headCoach.displayName}}</span>
+											<span ng-repeat="coach in oteam.coaches" >{{coach.displayName}}</span>
+										</li>
+										
+										<li class="list-group-item">
+											{{'Captains'| translate}}:  
+											<span ng-repeat="captain in otournamentTeam.captains" >
+												<a ui-sref="oplayers.viewbyUserId({userId: captain._id||otournamentPlayer.user})">
+												{{captain.displayName}} 
+												</a> 
+											</span>
+										</li>
+										<li class="list-group-item" >
+											{{'Players'| translate}}:  <span class="badge" ng-if="otournamentTeam.players.length > 0"> {{otournamentTeam.players.length}}</span>
+											<!--span ng-repeat="player in otournamentTeam.players" >{{player.user.displayName}}</-->
+										</li>
+								</ul> 
+							</div>
+
+							<div class="row" >
+								<div class="col-xs-6 col-sm-4 col-md-4" >  
+									<a data-ng-show="isTournamentDirector(otournament)" data-ui-sref="otournaments.managedDivisions({tournamentId: otournament._id})"> {{otournamentTeam.division.title}}</a>
+									<a data-ng-hide="isTournamentDirector(otournament)" data-ui-sref="otournaments.divisions({tournamentId: otournament._id})"> {{otournamentTeam.division.title}}</a>
+								</div>
+								<div class="col-xs-6 col-sm-4 col-md-4" > 
+									<span class="glyphicon glyphicon-time"></span>
+										{{otournamentTeam.createdDate| date:'yyyy-MM-dd'}} 
+						 		</div>
+								<div class="col-xs-6 col-sm-4 col-md-4" >  
+								
+									<span class="badge"   ng-show= "otournamentTeam.status === 'C' || member.status === 'D'">{{( 'vTorunamentTeamStatus' + otournamentTeam.status) | translate}}</span>
+								</div>
+							</div>
+							<div class="col-xs-10 col-sm-11 col-md-11 " data-ng-show="isTournamentDirector(otournament)">
+								<div class="pull-right">
+							 
+									<!--a class="btn btn-sm" data-ui-sref="otournaments.managedPlayers({tournamentId: otournament._id, teamId:otournamentTeam.team._id})">
+										<span class="glyphicon glyphicon-user" > {{"btTeamMembers"| translate}}</span>
+									</a-->
+									
+												<a class="btn btn-sm" ui-sref="tournamentParticipation.managedPlayers({tournamentParticipationId: otournamentTeam._id})">
+													 
+													<span class="glyphicon glyphicon-user" > {{"btTeamMembers"| translate}}</span>
+												</a>
+                        <a class="btn btn-sm" ng-click="approveParticipation(otournamentTeam._id, $index)" ng-if="otournamentTeam.status === OtournamentTeamConstants.STATUS_APPLIED">
+                            <span class="glyphicon glyphicon-ok-sign"></span>
+                            {{'btApprove' | translate}}
+                        </a>
+                        <a class="btn btn-sm" ng-click="rejectParticipation(otournamentTeam._id, $index)">
+                            <span class="glyphicon glyphicon-remove-sign"></span>
+                            {{'btReject' | translate}}
+                        </a>
+                        <!-- a class="btn btn-sm" ng-click="approvePlayers(tournamentParticipation._id, $index)" ng-hide="tournamentParticipation.playersApprovalStatus">
+                            <span class="glyphicon glyphicon-ok-sign"></span>
+                            {{'approve_players' | translate}}
+                        </a-->
+								</div>
+							</div> 
+						</div>
+					</div>
+

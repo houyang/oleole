@@ -1,0 +1,22 @@
+<div class="top-promoted-items text-center center-block">
+    <div class="col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 ">
+        <carousel interval="3000">
+            <slide ng-repeat="sponsor in sponsors" active="slide.active" style="height: 120px">
+              
+							<img ng-src="{{sponsor.imagePath.small}}" class="img-responsive" style="margin:auto; height: 100%" title="{{sponsor.discription}}">
+
+                <div class="carousel-caption">
+                    <h4 class="pull-left">
+											<a class="text-center" href="{{sponsor.url}}" role="button" target="sponcer">  
+											{{sponsor.name}}
+											</a>
+										</h4>
+
+                    <p>{{sponsor.statement}}</p>  
+ 
+                </div>
+            </slide>
+        </carousel>
+    </div>
+</div>
+  

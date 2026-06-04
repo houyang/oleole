@@ -1,0 +1,106 @@
+
+<div class="row">
+
+	<div class="col-xs-12 col-sm-4 col-md-4">
+		<h5 class="text-center">
+			<a id="profileImg" ng-href="/sponsors/{{sponsor._id}}">
+				<span class="small">
+					<img ng-src="{{sponsor.imagePath.medium| trusted}}" class="large-profile-image"
+							 title="{{sponsor.name}}" alt="{{sponsor.name}}"/>
+				</span>
+			</a>
+		</h5>
+		<h5 class="text-center">
+			<a id="profile" ng-href="/sponsors/{{sponsors._id}}">
+				{{sponsor.statement}}
+			</a> 
+		</h5>
+	</div>
+ 
+	<div class="col-xs-12 col-sm-6 col-md-6">
+    <div class="row" style="margin: 0 10px 0 10px;">
+			<div class="list">
+				<ul class="list-group">
+
+					<li class="list-group-item"> 
+							{{'l_location'| translate}}:  
+						<span class="">
+							{{sponsor.address.state.state| translate}} {{sponsor.address.city.city| translate}} {{sponsor.address.district.district| translate}}
+							{{sponsor.address.streetAddress}}
+							{{sponsor.address.zipcode}}
+						</span>
+					</li>
+					<li class="list-group-item">
+						{{'Contact Person'| translate}}:
+						<span class="">
+							{{sponsor.contactName}}
+						</span>
+					</li>
+
+					<li class="list-group-item">
+						{{'Email'| translate}}:
+						<span class="">
+							{{sponsor.email}}
+						</span>
+
+					</li>
+					<li class="list-group-item">
+						{{'Phone'| translate}}:
+						<span class="">
+							{{sponsor.phone}}
+						</span>
+					</li>
+					<li class="list-group-item">
+						{{'lSponsorLink'| translate}}:
+						<span class="">
+							{{sponsor.url}}
+						</span>
+
+					</li>
+
+					<li class="list-group-item">
+						{{'Website'| translate}}:
+						<span class="">
+							{{sponsor.website}}
+						</span>
+
+					</li>
+					<li class="list-group-item">
+						{{'Status'| translate}}:
+						<span class="">
+							{{'vSponsorStatus' + sponsor.status |translate}}
+						</span>
+
+					</li>
+
+					<!-- li class="list-group-item">
+						{{'lCreatedDate'| translate}}:
+						<span class="">
+							{{sponsor.createdDate| date:'shortDate'}}
+						</span>
+
+					</li-->
+				</ul>
+			</div>
+    </div>
+	</div>
+ 
+</div> 
+
+<div class="row">
+	<div class="col-xs-12 col-sm-12 col-md-12">
+
+		<div class="row">
+			<div class="info-block">
+				<div class="info-text col-xs-12 col-sm-12 col-md-12" style="margin-bottom: 30px; margin-top: 15px;">
+					<p>
+						{{sponsor.description}}
+
+					</p>
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+</div>

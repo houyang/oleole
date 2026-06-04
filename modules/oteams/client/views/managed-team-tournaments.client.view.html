@@ -1,0 +1,142 @@
+<section data-ng-controller="OtournamentTeamController" data-ng-init="findTeamParticipatingTournaments()">
+
+    <div class="row">
+        <ul class="breadcrumb">
+            <li class="active">
+                <a class="btn" data-ui-sref="oteams.managedTeams">
+                    {{'hTeamsManaged' | translate}}
+                </a>
+            </li>
+            <li>
+                <a class="btn" data-ui-sref="oteams.edit({teamId: oteam._id})">
+                    {{oteam.name}}
+                </a>
+            </li>
+            <li class="active">
+                {{'participatingTournaments' | translate}}
+            </li>
+        </ul>
+    </div>
+		 
+ 
+
+    <!-- div class="page-header">
+        <h4 class="page-title">{{"participatingTournaments" | translate}}</h4>
+    </div-->
+
+    <div class="row">
+				<div class="col-xs-12 col-sm-6 col-md-8">
+							 <h5>
+									 {{'lMatchedTournamentCount' | translate }}: &nbsp; <span class="badge badge-default">{{pagination.totalItems}}</span>
+							 </h5>
+
+				</div>
+				<!--div  class="input-group  pull-right">
+					<div class="col-xs-11 col-sm-11 col-md-11" data-ng-show="isTeamManager(oteam)">
+						<a class="btn btn-sm" data-ui-sref="oteams.tournamentsApply({teamId:oteam._id})">
+							<span class="glyphicon glyphicon-plus" > {{"btAdd"| translate}}</span>
+						</a>
+
+					</div> 
+					<div class="col-xs-1 col-sm-1 col-md-1"> </div>
+				</div-->
+    </div>
+    <div class="row" data-ng-repeat="tournamentParticipation in tournamentParticipations" >
+        <div class="panel panel-info">
+						<div class="panel-heading">
+                <div class="row">
+                    <span>{{$index + 1}}.</span>
+                    <a data-ui-sref="otournaments.profile({tournamentId: tournamentParticipation.tournament._id})">
+                        {{tournamentParticipation.tournament.title}}
+                    </a>
+											 
+			
+										<a id="otournamentimg" ng-href="/otournaments/{{tournamentParticipation.tournament._id}}">
+											<span class="small">
+												<img ng-src="{{tournamentParticipation.tournament.imagePath.small||'img/tournaments/tournament_a48.jpg' | trusted}}" class="header-profile-image"
+														 title="{{tournamentParticipation.tournament.title}}" alt="{{tournamentParticipation.tournament.title}}"/>
+											</span>
+										</a>
+                </div>
+						</div>
+			
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <ul class="list-group col-xs-12 col-sm-12 col-md-12">
+                            <li class="list-group-item col-xs-12 col-sm-6 col-md-6">
+															  {{'Division' | translate}}
+                                <span class="badge badgeLink">
+                                    <a data-ui-sref="odivisions.profile({divisionId: tournamentParticipation.division._id})">
+                                        {{tournamentParticipation.division.title}}
+                                    </a>
+                                </span>
+                                
+                            </li>
+														<li class="list-group-item col-xs-12 col-sm-6 col-md-6">
+                                <span class="badge" data-ng-if="tournamentParticipation.playersApprovalStatus">
+                                    {{'Yes' | translate}}
+                                </span>
+                                <span class="badge" data-ng-hide="tournamentParticipation.playersApprovalStatus">
+                                    {{'No' | translate}}
+                                </span>
+                                {{'playersApprovalStatus' | translate}}
+                            </li>
+                            <li class="list-group-item col-xs-12 col-sm-6 col-md-6">
+                                <span class="badge">{{tournamentParticipation.players.length}}</span>
+                                {{'players' | translate}}
+                            </li>
+                            <li class="list-group-item col-xs-12 col-sm-6 col-md-6">
+                                <span class="badge">{{tournamentParticipation.gameCount}}</span>
+                                {{'Games' | translate}}
+                            </li>
+														<li class="list-group-item col-xs-12 col-sm-6 col-md-6">
+                                <span class="badge">{{tournamentParticipation.goalCount}}</span>
+                                {{'goalCount' | translate}}
+                            </li>
+														<li class="list-group-item col-xs-12 col-sm-6 col-md-6">
+                                <span class="badge">{{tournamentParticipation.winCount}}</span>
+                                {{'Wins' | translate}}
+                            </li>
+                            
+														<li class="list-group-item col-xs-12 col-sm-6 col-md-6">
+                                <span class="badge">{{tournamentParticipation.lossCount}}</span>
+                                {{'Losses' | translate}}
+                            </li>
+														<li class="list-group-item col-xs-12 col-sm-6 col-md-6">
+                                <span class="badge">{{tournamentParticipation.tieCount}}</span>
+                                {{'Ties' | translate}}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+						
+                <div class="row">
+                    <div>
+                        {{"Status"|translate}}: <span class="status status-{{tournamentParticipation.status}}">{{'vtournamentteam' + tournamentParticipation.status | translate}}</span>
+                    </div>
+                    <div class="input-group  pull-right">
+											 <!-- a class="btn btn-sm" data-ng-click="addAllPlayers(tournamentParticipation)">
+                            
+														<span class="glyphicon glyphicon-plus"> {{"add_all_players" | translate}}</span>
+													
+                        </a-->
+                        <a class="btn btn-sm" ui-sref="oteams.manageTournamentPlayers({tournamentParticipationId: tournamentParticipation._id})">
+                         	<span class="glyphicon glyphicon-user"> {{"btMembers" | translate}}</span>
+													 
+                        </a>
+                        <!--a class="btn btn-sm">
+                            {{'add_captain' | translate}}
+                        </a-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+		
+    <div class="col-md-6">
+    </div>
+    <div class="col-md-6">
+        <pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+    </div>
+</section>

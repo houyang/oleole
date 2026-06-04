@@ -1,0 +1,43 @@
+<section data-ng-controller="OtournamentTeamController" data-ng-init="initialPlayerSign()">
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="otournaments.search">{{'Tournaments'| translate}}</a></li>
+			<li>
+				<a class="btn" data-ui-sref="otournaments.profile({tournamentId: tournamentPlayer.tournament._id})">
+					{{tournamentPlayer.tournament.title}}
+				</a>
+			</li>
+			<li>
+				<a class="btn" data-ui-sref="oteams.view({teamId: tournamentPlayer.team._id})">
+					{{tournamentPlayer.team.name}}
+				</a>
+			</li>
+			<li class="active">
+				{{'hPlayerTournamentSignup'| translate }} {{tournamentPlayer.status}}
+			</li> 
+			
+		</ol>
+	</div> 
+
+ 	<form name="otournamentPlayerForm" data-ng-submit="tournamentPlayerSignup()" class="form-horizontal" role="form">
+
+		<div class="row">
+			<div ng-include src="'modules/otournaments/views/tournament-participations/templates/player-edit.template.html'">
+			</div>
+    </div>
+    <div class="row  text-center">
+			<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div>
+    <div class="row">
+			<div class="form-group">
+				<div class="col-xs-12 col-sm-12 col-md-12 text-center center-block">
+					<button class="btn btn-success" type="submit" ng-disabled="tournamentPlayer.status ==='A'">{{'btOk' | translate}}</button>
+					<a class="btn btn-default" type="button" ng-click="cancel();">
+						{{'btCancel' | translate }}
+					</a>
+				</div>
+			</div>
+		</div>
+
+	</form>
+</section>

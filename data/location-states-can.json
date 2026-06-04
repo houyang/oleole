@@ -1,0 +1,222 @@
+[{
+		"_id": {
+			"$oid": "578b7896178bb780d5faca40"
+		},
+		"area": null,
+		"asciiName": "Nunavut",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "Nunavut",
+		"stateCode": "NU",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}, {
+		"_id": {
+			"$oid": "578b7896178bb780d5faca41"
+		},
+		"area": null,
+		"asciiName": "Alberta",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "Alberta",
+		"stateCode": "AB",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}, {
+		"_id": {
+			"$oid": "578b7896178bb780d5faca42"
+		},
+		"area": null,
+		"asciiName": "Saskatchewen",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "Saskatchewen",
+		"stateCode": "SK",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}, {
+		"_id": {
+			"$oid": "578b7896178bb780d5faca43"
+		},
+		"area": null,
+		"asciiName": "Nova Scotia",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "Nova Scotia",
+		"stateCode": "NS",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}, {
+		"_id": {
+			"$oid": "578b7896178bb780d5faca45"
+		},
+		"area": null,
+		"asciiName": "New Brunswick",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "New Brunswick",
+		"stateCode": "NB",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}, {
+		"_id": {
+			"$oid": "578b7896178bb780d5faca46"
+		},
+		"area": null,
+		"asciiName": "British Columbia",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "British Columbia",
+		"stateCode": "BC",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}, {
+		"_id": {
+			"$oid": "578b7896178bb780d5faca47"
+		},
+		"area": null,
+		"asciiName": "Newfoundland and Labrador",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "Newfoundland and Labrador",
+		"stateCode": "NL",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}, {
+		"_id": {
+			"$oid": "578b7896178bb780d5faca48"
+		},
+		"area": null,
+		"asciiName": "Ontario",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "Ontario",
+		"stateCode": "ON",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}, {
+		"_id": {
+			"$oid": "578b7896178bb780d5faca49"
+		},
+		"area": null,
+		"asciiName": "Manitoba",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "Manitoba",
+		"stateCode": "MB",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}, {
+		"_id": {
+			"$oid": "578b7896178bb780d5faca4a"
+		},
+		"area": null,
+		"asciiName": "Yukon",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "Yukon",
+		"stateCode": "YU",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}, {
+		"_id": {
+			"$oid": "578b7896178bb780d5faca4b"
+		},
+		"area": null,
+		"asciiName": "Quebec",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "Quebec",
+		"stateCode": "QC",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}, {
+		"_id": {
+			"$oid": "578b7896178bb780d5faca4c"
+		},
+		"area": null,
+		"asciiName": "Prince Edward Is.",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "Prince Edward Is.",
+		"stateCode": "PE",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}, {
+		"_id": {
+			"$oid": "578b7896178bb780d5faca4d"
+		},
+		"area": null,
+		"asciiName": "North West Terr.",
+		"capital": null,
+		"country": "CAN",
+		"countryRef": {
+			"$oid": "578b74cd178bb780d5faca3e"
+		},
+		"regionCode": null,
+		"state": "North West Terr.",
+		"stateCode": "NW",
+		"stateDesc": null,
+		"subdivisionType": "st",
+		"version": 1
+	}]

@@ -1,0 +1,81 @@
+<style type="text/css" media="print">
+      div.page
+      {
+        page-break-after: always;
+        page-break-inside: avoid;
+      }
+    </style>
+<div class="panel panel-info">
+
+	<div class="panel-heading">
+		<div class="row center-block text-center" ng-if="otournament.imagePath.small">
+			<a class="center-block text-center" id="otournamentimg" ng-href="/otournaments/{{otournament._id}}">					 
+				<img ng-src="{{otournament.imagePath.small||'img/tournaments/tournament_a48.jpg' | trusted}}" class="header-profile-image"
+						 title="{{otournament.title}}" alt="{{otournament.title}}"/>
+			</a>
+		</div>
+		<div class="row center-block text-center">
+			<a class="center-block" id="tournamenttitle" ng-href="/otournaments/{{otournament._id}}">
+				<span class="small">
+					{{otournament.title}}
+				</span>
+			</a>
+		</div>
+		<div class="row center-block text-center" ng-hide = "1 === otournament.divisionCount">
+			<a class="center-block" id="odivisionTitle" ng-href="/otournaments/{{otournament._id}}/divisions">
+				<span class="small">
+					{{odivision.title}}
+				</span>
+			</a>
+		</div>
+	</div>
+
+	<div class="panel-body">  
+		<div class="row center-block text-center"> 
+			<a ui-sref="oplayers.viewbyUserId({userId: tournamentPlayer.user._id})">{{tournamentPlayer.displayName}} </a>
+			<span class="badge">{{tournamentPlayer.jerseyNumber}}</span>
+		</div>
+		<div class="row center-block text-center"> 
+			<span ng-if="tournamentPlayer.firstName || tournamentPlayer.lastName">  ({{tournamentPlayer.lastName}}, {{tournamentPlayer.firstName}})</span>
+		</div>
+
+		<div class="row center-block text-center">
+			<a ui-sref="oplayers.viewbyUserId({userId: tournamentPlayer.user._id})">
+				<img alt="{{tournamentPlayer.displayName}}" title="{{tournamentPlayer.displayName}}" class="large-profile-image"  ng-src="{{tournamentPlayer.imagePath.large}}"/>
+			</a>
+		</div>
+
+		<div class="row center-block text-center " ng-if="playerCardOption.showDob">
+			<span class="small">
+				{{tournamentPlayer.birthday|date: 'yyyy-MM'}} 
+			</span>
+			<span class="label label-warning" ng-if="!validateMinDOB(tournamentPlayer)">{{'overage'| translate}}</span>
+			<span class="label label-warning" ng-if="!validateMaxDOB(tournamentPlayer)">{{'underage'| translate}}</span>
+		</div>
+
+		<div class="row center-block text-center" ng-if="playerCardOption.showID">   
+			<span class="small" ng-show="tournamentPlayer.idType">
+				{{'vIdType' + tournamentPlayer.idType|translate}}: ****{{tournamentPlayer.idLast}} </span>
+		</div>
+		<div class="row center-block text-center">
+			<img ng-src="{{tournamentPlayer.team.imagePath.small| trusted}}" class="header-profile-image"
+					 title="{{tournamentPlayer.team.name}}" alt="{{tournamentPlayer.team.name}}"/>
+
+			<a ui-sref="oteams.view({teamId: tournamentPlayer.team._id ||otournamentTeam.team ||otournamentTeam._id})"> 
+				<span data-ng-bind="tournamentPlayer.team.name"></span>
+			</a>
+		</div>
+	</div>
+	<div class="panel-footer">
+
+		<div class="row center-block text-center"> 
+
+			<span class="small">
+				<img src="{{genPlayerUserQRCodePath(tournamentPlayer.user._id)}}" alt="QR Code"/>
+			</span> 
+		</div>
+
+	</div>
+</div>
+
+

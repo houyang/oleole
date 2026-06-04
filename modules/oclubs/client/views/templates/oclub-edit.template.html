@@ -1,0 +1,278 @@
+<div class="row  text-center">
+    <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+</div>
+<div class="form-group required">
+    <div class="col-md-12">
+        <label for="name" class="col-md-2 control-label">{{'full_name' | translate }}</label>
+
+        <div class="col-md-10">
+            <input type="text" id="name" name="name" class="form-control" data-ng-model="oclub.name"
+                   placeholder="{{'full_name' | translate }}" required data-ng-maxlength="50"/>
+            <br/>
+
+            <div data-ng-show="oclubForm.name.$invalid && oclubForm.name.$touched" class="alert alert-danger">
+                <span ng-show="oclubForm.name.$error.required">{{'deClubNameRequired' | translate}}</span>
+                <span ng-show="oclubForm.name.$error.maxlength">{{'deMaxLength' | translate}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label for="shortName" class="col-md-4 control-label">{{'short_name' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" id="shortName" name="shortName" class="form-control" data-ng-model="oclub.shortName"
+                   placeholder="{{'short_name' | translate }}" data-ng-maxlength="20">
+        </div>
+        <br/>
+
+        <div data-ng-show="oclubForm.shortName.$invalid && oclubForm.shortName.$touched" class="alert alert-danger">
+            <span ng-show="oclubForm.shortName.$error.maxlength">{{'deShortNameMaxLength' | translate}}</span>
+        </div>
+    </div>
+	  <div class="col-md-6">
+        <label for="code" class="col-md-4 control-label">{{'Code' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" id="code" name="code" class="form-control" data-ng-model="oclub.code"
+                   placeholder="{{'lClubCode' | translate }}" data-ng-maxlength="50"  data-ng-pattern="/^[a-z0-9_-]+$/"/>
+        </div>
+        <br/>
+
+        <div data-ng-show="oclubForm.code.$invalid && oclubForm.code.$touched" class="alert alert-danger">
+            <span ng-show="oclubForm.code.$error.maxlength">{{'deMaxLength50' | translate}}</span>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+    <div class="col-md-6">
+        <label for="createdDate" class="col-md-4 control-label">{{'Created Date' | translate }}</label>
+
+        <div class="col-md-8 controls">
+            <p class="input-group">
+                <input id="createdDate" type="text" class="form-control" datepicker-popup="{{date.dateFormat}}"
+                       ng-model="oclub.createdDate" format-month="MM" format-day-title="yyyy-MM"
+                       current-text="{{'lDtCurrent' |translate}}" clear-text="{{'lDtClear' |translate}}"
+                       close-text="{{'lDtClose' |translate}}" is-open="date.datepickerOpened" min-date="date.minDate"
+                       max-date="date.maxDate" datepicker-options="date.dateOptions"/>
+                    <span class="input-group-btn">
+                    <button type="button" class="btn btn-default" ng-click="date.openDatePicker($event)">
+                        <i class="glyphicon glyphicon-calendar"></i>
+                    </button>
+                    </span>
+            </p>
+        </div>
+    </div>
+
+
+    <div class="col-md-6">
+        <label for="contactName" class="col-md-4 control-label">{{'contact_person' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" id="contactName" name="contactName" class="form-control"
+                   data-ng-model="oclub.contactName" placeholder="{{'contact_person' | translate }}"/>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+
+    <div class="col-md-6">
+        <label for="phone" class="col-md-4 control-label">{{'phone' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" pattern="^[0-9]*$" id="phone" name="phone" class="form-control"
+                   data-ng-model="oclub.phone" placeholder="{{'phone' | translate }}" maxlength="12"/>
+            <span class="text-warning"
+                  ng-show="oclubForm.phone.$invalid">{{'dePhoneNumberInvalid' | translate}}</span>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <label for="email" class="col-md-4 control-label">{{'Email' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="email" id="email" name="email" class="form-control" data-ng-model="oclub.email"
+                   placeholder="{{'Email' | translate }}"/>
+            <div data-ng-show="oclubForm.email.$invalid && oclubForm.email.$touched">
+                <br/>
+                <div class="alert alert-danger" ng-show="oclubForm.email.$error.email">{{'deEmailError' | translate}}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="form-group">
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="country" class="col-md-4 control-label">{{'Country' | translate }}</label>
+        <div class="col-md-8">
+            <select class="form-control"
+                    id="country"
+                    data-ng-model="oclub.address.country"
+                    data-ng-change="loadStates(oclub.address.country)">
+                <option value="" >{{'select_country' | translate}}</option>
+                <option value="CHN" >{{'C_CHN' | translate}}</option>
+                <option value="USA" >{{'C_USA' | translate}}</option>
+								<option value="CAN" >{{'C_CAN' | translate}}</option>
+            </select>
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="state" class="col-md-4 control-label">{{'l_State' | translate }}</label>
+
+        <div class="col-md-8 control">
+            <select class="form-control"
+                    id="state"
+                    data-ng-model="oclub.address.state"
+                    data-ng-options="state.state for state in adv.statesOfCountry| orderBy:'state' track by state._id"
+                    data-ng-change="loadCities(oclub.address.state._id)">
+            </select>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="city" class="col-md-4 control-label">{{'l_city' | translate }}</label>
+
+        <div class="col-md-8">
+            <select class="form-control"
+                    id="city"
+                    data-ng-model="oclub.address.city"
+                    data-ng-options="city.city for city in adv.citiesOfCountry| orderBy:'city' track by city._id"
+                    data-ng-change="loadDistricts(oclub.address.city._id)">
+            </select>
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="district" class="col-md-4 control-label">{{'l_district' | translate }}</label>
+
+        <div class="col-md-8">
+            <select class="form-control"
+                    id="district"
+                    data-ng-model="oclub.address.district"
+                    data-ng-options="district.district for (_id, district) in adv.districtsOfCountry">
+            </select>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+    <div class="col-md-6">
+        <label for="streetAddress" class="col-md-4 control-label">{{'streetAddress' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" id="streetAddress" name="streetAddress" class="form-control"
+                   data-ng-model="oclub.address.streetAddress" placeholder="{{'streetAddress' | translate }}"/>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label for="zipcode" class="col-md-4 control-label">{{'zipcode' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" pattern="^[0-9a-zA-Z-]*$" id="zipcode" name="zipcode" class="form-control"
+                   data-ng-model="oclub.address.zipcode" placeholder="{{'zipcode' | translate }}" maxlength="6"/>
+            <span class="text-warning" ng-show="oclubForm.zipcode.$invalid">{{'deZipcodeInvalid' | translate}}</span>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+    <div class="col-md-6">
+        <label for="Website" class="col-md-4 control-label">{{'website' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" id="Website" name="Website" class="form-control" data-ng-model="oclub.website"
+                   placeholder="http://www">
+        </div>
+    </div>
+    <div class="col-md-6">
+
+    </div>
+</div>
+<!--div class="form-group">
+    <div class="col-md-12">
+        <label for="ofield" class="col-md-2 control-label">{{'field' | translate }}</label>
+
+        <div class="col-md-8">
+
+            <ui-select ng-model="oclub.homeField" theme="bootstrap" id="ofield">
+                <ui-select-match placeholder="{{'dhSelects'|translate}}">
+                    <span ng-bind="$select.selected.name"></span>
+                </ui-select-match>
+                <ui-select-choices repeat="ofield._id as ofield in ofields | filter:$select.search"
+                                   refresh="searchOfields($select.search)"
+                                   refresh-delay="300">
+                    {{ofield.name}}
+                    <br/>
+                </ui-select-choices>
+            </ui-select>
+        </div>
+        <button class="col-md-2 btn btn-default">
+            {{'btAdd' | translate}}
+        </button>
+    </div>
+</div-->
+
+<div class="form-group">
+    <div class="col-md-12">
+        <label for="sponsors" class="col-md-2 control-label">{{'Sponsors' | translate }}</label>
+
+        <div class="col-md-10">
+
+            <ui-select multiple name="sponsors" ng-model="oclub.sponsors" theme="bootstrap" id="sponsors">
+                <ui-select-match placeholder="{{'dhSelects' | translate}}">
+                    <b>{{$item.name}}</b>
+                </ui-select-match>
+                <ui-select-choices repeat="sponsor._id as sponsor in sponsors | filter:$select.search"
+                                   refresh="searchSponsors($select.search)"
+                                   refresh-delay="300">
+                    {{sponsor.name}}
+                    <br/>
+                </ui-select-choices>
+            </ui-select>
+        </div>
+    </div>
+</div> 
+<div class="form-group">
+    <div class="col-md-12">
+        <label for="managers" class="col-md-2 control-label">{{'Managers' | translate }}</label>
+
+        <div class="col-md-10">
+
+            <ui-select multiple ng-model="oclub.managers" theme="bootstrap" id="managers">
+                <ui-select-match placeholder="{{'dhSelectManagers' | translate}}">
+                    <b>{{$item.displayName}}</b>
+                    ({{$item.username}})
+                </ui-select-match>
+                <ui-select-choices repeat="manager._id as manager in managers | filter:$select.search"
+                                   refresh="searchManagers($select.search)"
+                                   refresh-delay="300">
+                    <small>
+                        <b>{{manager.displayName}}</b>
+                        ({{manager.username}})
+                    </small>
+                    <br/>
+                </ui-select-choices>
+            </ui-select>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+    <div class="col-md-12">
+        <label for="statement" class="col-md-2 control-label">{{'lStatement' | translate }}</label>
+
+        <div class="col-md-10">
+            <input type="text" id="statement" name="statement" class="form-control" data-ng-model="oclub.statement"/>
+        </div>
+    </div>
+
+</div>
+<div class="form-group">
+    <div class="col-md-12">
+        <label for="description" class="col-md-2 control-label">{{'Description' | translate }}</label>
+
+        <div class="col-md-10">
+            <textarea rows="6" id="description" name="description" class="form-control" data-ng-model="oclub.description"
+                      maxlength="4000">
+            </textarea>
+        </div>
+    </div>
+
+</div>

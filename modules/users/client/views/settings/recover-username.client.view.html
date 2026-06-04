@@ -1,0 +1,59 @@
+<section class="row" data-ng-controller="AuthenticationController">
+	<div class="page-header">
+		<h4 class="col-md-12 text-center">{{'hRecoverUsername' | translate }}</h4>
+		<p class="text-center small">{{'hRecoverUsernameEmail' | translate}} </p>
+	</div>
+	<div class="col-xs-offset-2 col-xs-8 col-sm-offset-2 col-sm-8 col-md-offset-2 col-md-8">
+		<div class="row  text-center">
+	        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	    </div>
+		<form name="forgotUsernameForm" data-ng-submit="recoverUsername(forgotUsernameForm)" class="signin form-horizontal" autocomplete="off" novalidate>
+            <div class="alert alert-warning" data-ng-show="forgotUsernameForm.$submitted && ((forgotUsernameForm.email.$invalid && forgotUsernameForm.email.$error.required) && forgotUsernameForm.cellphone.$invalid)">
+                {{'deEmailRequired' | translate}}
+            </div>
+			<fieldset>
+
+				<div class="form-group">
+					<label for="email" class="col-sm-4 control-label">{{'Email' | translate }}</label>
+					<div class="col-sm-8">
+						<input type="email" id="email" name="email" class="form-control" data-ng-model="credentials.email" placeholder="{{'Email address associated with the account' | translate }}" required>
+					</div>
+                    <div class="col-sm-offset-4 col-sm-8" ng-show="forgotUsernameForm.$submitted || forgotUsernameForm.email.$invalid && forgotUsernameForm.email.$dirty">
+                        <span class="text-warning" ng-show="forgotUsernameForm.email.$error.email">{{'deInvalidEmail' | translate}}.</span>
+                    </div>
+                </div>
+ 
+				<div class="form-group" ng-show="false" >
+					<label for="cellphone" class="col-sm-4" control-label>{{' Cellphone' | translate }}</label>
+					<div class="col-sm-8">
+						<input type="text" id="cellphone" name="cellphone" class="form-control" data-ng-model="credentials.cellphone" placeholder="{{'Cellphone number associated with the account' | translate }}" required>
+					</div>
+				</div>
+
+                <div data-ng-init="generateCaptcha()" class="form-group">
+                    <label for="verificationCode" class="col-sm-4 control-label">{{'tVCode' | translate}}</label>
+                    <div class="col-sm-4">
+                        <input data-ng-maxlength="4" data-ng-minlength="4" type="number" id="verificationCode" name="verificationCode" tabindex=4 class="form-control" data-ng-model="credentials.verificationCode" placeholder="{{'dhInputVerificationCode' | translate}}" required />
+                    </div>
+                    <div class="col-sm-2">
+                        <img data-ng-src="{{captchaImage}}" />
+                        <a id="regenerateBtn"  class="btn" tabindex=11 data-ng-click="generateCaptcha()" >{{'Regenerate' | translate}}</a>
+                    </div>
+                    <div class="col-sm-offset-4 col-sm-8" ng-show="forgotUsernameForm.$submitted || forgotUsernameForm.verificationCode.$invalid && forgotUsernameForm.verificationCode.$dirty">
+                        <span class="text-warning" ng-show="forgotUsernameForm.verificationCode.$error.required">{{'deVCodeRequired' | translate}}.</span>
+                        <span class="text-danger" ng-show="forgotUsernameForm.verificationCode.$error.number">{{'deVCodeError1' | translate}}.</span>
+                        <span class="text-danger" ng-show="forgotUsernameForm.verificationCode.$error.minlength || forgotUsernameForm.verificationCode.$error.maxlength">{{'deVCodeError2' | translate}}.</span>
+                    </div>
+                </div>
+				<div class="text-center form-group">
+					<button type="submit" class="btn btn-large btn-primary">{{'Ok' | translate }}</button>
+					<a type="btn" ng-href="/authentication/signin" class="btn btn-large btn-primary">{{'Cancel' | translate }}</a>
+					<a href="/password/forgot">{{'dhResetPassword' | translate }}</a>
+				</div>
+				<div data-ng-show="success" class="text-center text-success">
+					<strong>{{'iUsernameSent' | translate }}</strong>
+				</div> 
+			</fieldset>
+		</form>
+	</div>
+</section>

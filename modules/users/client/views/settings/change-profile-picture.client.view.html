@@ -1,0 +1,27 @@
+
+<section class="row" data-ng-controller="ChangeProfilePictureController">
+	<div class="col col-md-12 page-header">
+		<h4 class="col-md-12 text-center">{{'hProfilePicture' | translate }}</h4>
+	</div>
+	<div class="col-xs-offset-1 col-xs-10 col-md-offset-3 col-md-4">
+		<div class="row  text-center">
+	        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	    </div>
+		<form class="signin form-horizontal">
+			<fieldset>
+				<div class="form-group text-center">
+					<img data-ng-src="{{imageURL}}" alt="{{user.displayName}}" class="img-thumbnail user-profile-picture">
+				</div>
+				<div class="text-center form-group" data-ng-hide="uploader.queue.length">
+					<span class="btn btn-default btn-file">
+    					Select Image <input type="file" nv-file-select uploader="uploader">
+					</span>
+				</div>
+				<div class="text-center form-group" data-ng-show="uploader.queue.length">
+					<button class="btn btn-primary" data-ng-click="uploadProfilePicture();">Upload</button>
+					<button class="btn btn-default" data-ng-click="cancelUpload();">Cancel</button>
+				</div>
+			</fieldset>
+		</form>
+	</div>
+</section>

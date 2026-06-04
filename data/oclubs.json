@@ -1,0 +1,122 @@
+[{
+	"__v": 0,
+	"_id": {
+		"$oid": "56321f0b3bbd15a82a53ff0f"
+	},
+	"createdBy": {
+		"$oid": "56321e913bbd15a82a53ff0e"
+	},
+	"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer blandit viverra felis, quis vulputate lectus dictum vitae. Maecenas ullamcorper rutrum varius. Vestibulum tempus purus non sapien egestas ultricies. Nunc eget ornare eros, ac venenatis enim. Aliquam lobortis gravida lorem, ac commodo felis facilisis non. Pellentesque pellentesque interdum dignissim. Nam purus est, commodo sed augue eu, euismod tempus eros.",
+	"imagePath": {
+	  "small":"https://fbcdn-sphotos-h-a.akamaihd.net/hphotos-ak-xpa1/v/t1.0-9/12004871_10153767459147573_5950470135553339868_n.jpg?oh=5b799b2e355dc2be4c1a7d02cbaa392d\u0026oe=56CADD3D\u0026__gda__=1455858731_f6e33220eb823c6efa4ed8d14d1fef41",
+	  "medium":"https://fbcdn-sphotos-h-a.akamaihd.net/hphotos-ak-xpa1/v/t1.0-9/12004871_10153767459147573_5950470135553339868_n.jpg?oh=5b799b2e355dc2be4c1a7d02cbaa392d\u0026oe=56CADD3D\u0026__gda__=1455858731_f6e33220eb823c6efa4ed8d14d1fef41",
+	  "large":"https://fbcdn-sphotos-h-a.akamaihd.net/hphotos-ak-xpa1/v/t1.0-9/12004871_10153767459147573_5950470135553339868_n.jpg?oh=5b799b2e355dc2be4c1a7d02cbaa392d\u0026oe=56CADD3D\u0026__gda__=1455858731_f6e33220eb823c6efa4ed8d14d1fef41"
+	},
+	"managers": [
+		{
+			"$oid": "56321e913bbd15a82a53ff0e"
+		}
+	],
+	"sponsors":[{
+		"$oid": "56cd5e54a9684f7e917960e8"
+	}],
+	"name": "Liverpool",
+	"location":{"$oid":"5590c44d8c269b0d2351c3cc"},
+	"profileStatus": "verified",
+	"shortName": "LIV",
+	"statement": "You Will Never Walk Alone",
+	"teamCount": 5,
+	"reviewCount":223,
+	"gameCount":525,		
+	"goalCount":623,
+	"yellowCount":55,
+	"redCount":14,
+	"playerCount":125,
+	"winCount":301,
+	"tieCount":123,
+	"lossCount":101,
+	"tournamentCount":5,
+	"memberCount":184
+},
+{
+	"__v": 0,
+	"_id": {
+		"$oid": "56332e3d922c11ec01091d58"
+	},
+	"createdBy": {
+		"$oid": "56332e1a922c11ec01091d57"
+	},
+	"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer blandit viverra felis, quis vulputate lectus dictum vitae. Maecenas ullamcorper rutrum varius. Vestibulum tempus purus non sapien egestas ultricies. Nunc eget ornare eros, ac venenatis enim. Aliquam lobortis gravida lorem, ac commodo felis facilisis non. Pellentesque pellentesque interdum dignissim. Nam purus est, commodo sed augue eu, euismod tempus eros.",
+	"imagePath":{
+		"small":"https://scontent-hkg3-1.xx.fbcdn.net/hphotos-xpf1/v/t1.0-9/10364030_10152647192537259_7130791601991855146_n.jpg?oh=4d1efdde84911a4ee2160963d2dbfe89\u0026oe=56C0883A",
+		"medium":"https://scontent-hkg3-1.xx.fbcdn.net/hphotos-xpf1/v/t1.0-9/10364030_10152647192537259_7130791601991855146_n.jpg?oh=4d1efdde84911a4ee2160963d2dbfe89\u0026oe=56C0883A",
+		"large":"https://scontent-hkg3-1.xx.fbcdn.net/hphotos-xpf1/v/t1.0-9/10364030_10152647192537259_7130791601991855146_n.jpg?oh=4d1efdde84911a4ee2160963d2dbfe89\u0026oe=56C0883A"
+	},
+	"managers": [
+		{
+			"$oid": "56332e1a922c11ec01091d57"
+		}
+	],
+	"sponsors":[{
+		"$oid": "56cd5e54a9684f7e917960e8"
+	},{
+			"$oid": "56cd5e54a9684f7e917960e7"
+		}],
+	"name": "Chelsea",
+	"profileStatus": "verified",
+	"shortName": "CHE",
+	"statement": "Keep The Blue Flag Flying High",
+	"teamCount": 3,
+	
+	"reviewCount":135,
+	"gameCount":225,		
+	"goalCount":233,
+	"yellowCount":45,
+	"redCount":11,
+	"playerCount":64,
+	"winCount":125,
+	"tieCount":32,
+	"lossCount":68,
+	"tournamentCount":5,
+	"memberCount":96
+},
+{
+	"__v": 0,
+	"_id": {
+		"$oid": "56333795922c11ec01091d5a"
+	},
+	"createdBy": {
+		"$oid": "56332ee1922c11ec01091d59"
+	},
+	"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer blandit viverra felis, quis vulputate lectus dictum vitae. Maecenas ullamcorper rutrum varius. Vestibulum tempus purus non sapien egestas ultricies. Nunc eget ornare eros, ac venenatis enim. Aliquam lobortis gravida lorem, ac commodo felis facilisis non. Pellentesque pellentesque interdum dignissim. Nam purus est, commodo sed augue eu, euismod tempus eros.",
+	"imagePath":{
+				"small": "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
+		"medium": "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
+		"large": "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg"
+	},
+	"managers": [
+		{
+			"$oid": "56332ee1922c11ec01091d59"
+		}
+	],
+	"sponsors":[ {
+			"$oid": "56cd5e54a9684f7e917960e7"
+		}],
+	"name": "Manchester United",
+	"profileStatus": "verified",
+	"shortName": "MUN",
+	"statement": "Glory Glory Manchester United",
+	"teamCount": 4,
+	"reviewCount":12,
+	"gameCount":125,		
+	"goalCount":123,
+	"yellowCount":15,
+	"redCount":3,
+	"playerCount":99,
+	"winCount":60,
+	"tieCount":35,
+	"lossCount":30,
+	"tournamentCount":2,
+	"memberCount":126
+}]
+

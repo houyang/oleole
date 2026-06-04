@@ -1,0 +1,62 @@
+{
+  "tmanager201": {
+    "displayName": "Test manager 201",
+    "defaultRole": "manager",
+    "roles":["user"],
+    "email": "tmanager201@gmail.com",
+    "username": "tmanager201",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "tmanager202": {
+    "displayName": "Test manager 202",
+    "defaultRole": "manager",
+    "roles":["user"],
+    "email": "tmanager202@gmail.com",
+    "username": "tmanager202",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "tmanager203": {
+    "displayName": "Test manager 203",
+    "defaultRole": "manager",
+    "roles":["user"],
+    "email": "tmanager203@gmail.com",
+    "username": "tmanager203",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "tmanager204": {
+    "displayName": "Test manager 204",
+    "defaultRole": "manager",
+    "roles":["user"],
+    "email": "tmanager204@gmail.com",
+    "username": "tmanager204",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "tmanager205": {
+    "displayName": "Test manager 205",
+    "defaultRole": "manager",
+    "roles":["user"],
+    "email": "tmanager205@gmail.com",
+    "username": "tmanager205",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "tmanager206": {
+    "displayName": "Test manager 206",
+    "defaultRole": "manager",
+    "roles":["user"],
+    "email": "tmanager206@gmail.com",
+    "username": "tmanager206",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  }
+}

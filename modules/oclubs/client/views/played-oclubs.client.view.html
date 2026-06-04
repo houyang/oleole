@@ -1,0 +1,22 @@
+<section class="content" data-ng-controller="OclubController" data-ng-init="myPlayedClubs()">
+	
+   <!--div> 
+        <ul class="nav nav-tabs">
+            <li><a class="btn" data-ui-sref="oclubs.search" >{{'mAllClubs' | translate}}</a></li>
+            <li  class="active" data-ng-show="authentication && authentication.isPlayer()">  <a class="btn">{{'mPlayClubs' | translate}}</a></li> 
+            <li data-ng-show="authentication.user && authentication.isCoach()">  <a class="btn" data-ui-sref="oclubs.mycoached">{{'mCoachClubs' | translate}}</a></li>          
+          
+						<li data-ng-show="authentication.user && authentication.isManager()">  <a class="btn" data-ui-sref="oclubs.mymanaged">{{'mManageClubs' | translate}}</a></li>     
+				</ul> 
+    </div-->        
+    <div class="page-header">
+        <h4>{{'hClubPlayed' | translate}}</h4>
+    </div>
+
+    <br>
+
+ 
+			<div ng-include="'modules/oclubs/views/templates/oclub-list.template.html'">
+			</div>  
+
+</section>

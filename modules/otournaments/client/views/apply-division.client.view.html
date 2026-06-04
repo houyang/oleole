@@ -1,0 +1,278 @@
+<section data-ng-controller="OtournamentTeamController" data-ng-init="initApply()">
+	<!-- div class="page-header">
+		<h4>{{"hTournamentSignup"| translate}}</h4>
+	</div-->
+
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="otournaments.search">{{'Tournaments'| translate}}</a></li>
+			<li><a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">{{otournament.title}}</a></li>
+			<li class="active">{{"hTournamentSignup"| translate}}</li>
+		</ol>
+	</div>
+
+	
+	<form name="otournamentTeamForm" data-ng-submit="applyToDivision(otournamentTeamForm.$valid)" class="form-horizontal" role="form" novalidate>
+	 	<div class="panel panel-info">
+
+			<div class="panel-heading">
+				<div class="row ">
+			<h5>
+	 
+			<a id="otournamentimg" data-ui-sref="otournaments.profile({tournamentId: otournament._id})">
+					<span class="small">
+						<img ng-src="{{otournament.imagePath.small||'img/tournaments/tournament_a48.jpg'| trusted}}" class="header-profile-image"
+								 title="{{otournament.title}}" alt="{{otournament.title}}"/>
+					</span>
+				</a>
+			<a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">
+				{{otournament.title}}
+			</a>
+				<span class="badge">{{"vSIGNUP_"+otournament.signupType|translate}}</span>  
+			
+				
+			
+			</h5>
+		</div>
+				 
+			</div>
+
+			<div class="panel-body">
+				<div class="form-group col-xs-12 col-sm-12 col-md-12">
+					<div class="col-xs-12 col-sm-6 col-md-6" >
+						<span class="glyphicon glyphicon-time"></span>
+						{{otournament.startDate| date:'MM/dd'}} -  {{otournament.endDate| date:'MM/dd/yyyy'}}
+
+						<span class="small" data-ng-repeat="gameDay in otournament.gameDays">
+							{{'vWd' + gameDay|translate}}  &nbsp;
+						</span>
+					</div> 
+					<div class="col-xs-12 col-sm-6 col-md-6" >
+						<span class="glyphicon glyphicon-map-marker"></span>
+						{{otournament.location.state.state| translate}} {{otournament.location.city.city| translate}}
+					</div>
+				</div>
+
+				 
+
+			</div> 
+		</div> 
+		 
+<div class="form-group">
+		<div class="row"> 
+		
+		<div class="col-xs-12 col-sm-6 col-md-6 form-group required">  
+			<label for="division" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'Division'| translate }}</label>
+
+			<div class="col-xs-8 col-sm-8 col-md-8">
+				<select id="division" name="division" class="form-control"
+								data-ng-model="otournamentTeam.division" required>
+					<option data-ng-repeat="div in odivisions" value="{{div._id}}">
+						{{div.title}}
+					</option>
+				</select>  
+			</div> 
+		</div>
+		<div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+				<label for="team" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'Team'| translate }}</label>
+
+				<div class="col-xs-8 col-sm-8 col-md-8">
+					<select id="team" name="team" class="form-control"
+							data-ng-model="otournamentTeam.oteam" required>
+						<option data-ng-repeat="team in oteams" value="{{team._id}}">
+							{{team.name}}
+						</option>
+					</select>
+					<br/>
+					<div data-ng-show="otournamentTeamForm.team.$invalid && otournamentTeamForm.team.$touched" class="alert alert-danger">
+						<span data-ng-show="otournamentTeamForm.team.$error.required">{{'eRequiredField'| translate}}</span>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+	</div>
+<div class="form-group">
+		<div class="row"> 
+		
+		<div class="col-xs-12 col-sm-6 col-md-6 form-group">  
+			<label for="genderCondition" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lGenderCondition'| translate}}</label>
+
+			<div class="col-xs-8 col-sm-8 col-md-8">
+				<p class="form-control-static" ng-show="odivision.genderCondition">{{ 'vGENDER_' + odivision.genderCondition |translate}} </p>
+			</div> 
+		</div>
+		<div class="col-xs-12 col-sm-6 col-md-6 form-group">  
+			<label for="ageCondition" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lAgeCondition'| translate}}</label>
+
+			<div class="col-xs-8 col-sm-8 col-md-8">
+				<p class="form-control-static" ng-show="odivision.minDOB || odivision.maxDOB">
+					{{odivision.minDOB|date: 'M/d/yyyy'}} - {{odivision.maxDOB|date: 'M/d/yyyy'}}
+				</p>
+				<p class="form-control-static" ng-show="!odivision.minDOB && !odivision.maxDOB">
+					{{'vAgeCondition_None'| translate}} 
+				</p>
+			</div> 
+		</div>
+		</div>
+	</div>
+<div class="form-group">
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+				<label for="managers" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lTeamManagers'| translate }}</label>
+				<div class="col-xs-8 col-sm-8 col-md-8">
+					<ui-select multiple ng-model="otournamentTeam.managers" theme="bootstrap" id="managers">
+						<ui-select-match placeholder="{{'dhSelects'|translate}}">
+							<b>{{$item.displayName}}</b>
+							({{$item.username}})
+						</ui-select-match>
+						<ui-select-choices repeat="user._id as user in managers | filter:$select.search"
+										   refresh="searchManagers($select.search)"
+										   refresh-delay="300">
+							<small>
+								<b>{{user.displayName}}</b>
+								({{user.username}})
+							</small>
+							<br/>
+						</ui-select-choices>
+					</ui-select>
+				</div>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-6 form-group">
+				<label for="coaches" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'coaches'| translate }}</label>
+				<div class="col-xs-8 col-sm-8 col-md-8">
+					<ui-select multiple ng-model="otournamentTeam.coaches" theme="bootstrap" id="coaches">
+						<ui-select-match placeholder="{{'dhSelects'|translate}}">
+							<b>{{$item.displayName}}</b>
+							({{$item.username}})
+						</ui-select-match>
+						<ui-select-choices repeat="user._id as user in coaches | filter:$select.search"
+										   refresh="searchCoaches($select.search)"
+										   refresh-delay="300">
+							<small>
+								<b>{{user.displayName}}</b>
+								({{user.username}})
+							</small>
+							<br/>
+						</ui-select-choices>
+					</ui-select>
+				</div>
+			</div>
+		</div>
+		
+		<!-- div class="row"> 
+			<div class="col-xs-12 col-sm-6 col-md-6 form-group">
+				<label for="players" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'players'| translate }}</label>
+				<div class="col-xs-8 col-sm-8 col-md-8">
+					<ui-select multiple ng-model="otournamentTeam.players" theme="bootstrap" id="players">
+						<ui-select-match placeholder="{{'dhSelects'|translate}}">
+							{{$item.user.displayName}}
+							({{$item.user.username}})
+						</ui-select-match>
+						<ui-select-choices repeat="oplayer._id as oplayer in oplayers | filter:$select.search"
+										   refresh="searchOplayers($select.search, true)"
+										   refresh-delay="300">
+							<img alt="{{oplayer.user.displayName}}" title="{{oplayer.user.displayName}}" class="header-profile-image" width="48" height="48" ng-src="{{oplayer.user.imagePath.small}}"/>
+							<br />
+							<small>
+								<b>{{oplayer.user.displayName}}</b>
+								({{oplayer.user.username}})
+							</small>
+							<br/>
+						</ui-select-choices>
+					</ui-select>
+				</div>
+			</div>
+
+			<div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+				 
+			</div>
+
+		</div-->
+	</div>
+
+		<div class="row"> 
+
+			<div class="col-xs-12 col-sm-6 col-md-6 form-group" ng-if="otournament.agreementLink">
+				<input type="checkbox" name="agree" ng-model="otournamentTeam.agree">
+				<span><a target="_blank" href="{{otournament.agreementLink}}">{{'agree_to_tournament_terms' | translate}}</a></span>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-6 form-group alert alert-danger" data-ng-show="agreeError">
+				{{'must_agree_to_tournament_terms'| translate}}
+			</div>
+
+		</div>
+
+		<div class="row">
+
+			<div class="col-xs-12 col-sm-6 col-md-6 form-group" ng-if="otournament.liabilityRelease === TournamentConstants.TEAM_RELEASE">
+				<input type="checkbox" name="agree" ng-model="otournamentTeam.acceptLiability">
+				<span>{{'accept_tournament_liability' | translate}}</span>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-6 form-group alert alert-danger" data-ng-show="liabilityError">
+				{{'must_agree_to_tournament_liability_terms'| translate}}
+			</div>
+
+		</div>
+
+		<!--div class="row">   
+			<div class="col-xs-12 col-sm-12 col-md-12 form-group">  
+			<label for="Coaches" class="col-xs-4 col-sm-2 col-md-2 control-label">{{'Coaches'| translate}}</label>
+
+			<div class="col-xs-8 col-sm-8 col-md-8">
+				 
+				<p class="form-control-static">
+					<span ng-repeat="coach in [oteam.coaches]" >{{coach.displayName}}</span>
+				</p>
+			</div> 
+			</div>
+		</div>
+		<div class="row">   
+			<div class="col-xs-12 col-sm-12 col-md-12 form-group">  
+			<label for="managers" class="col-xs-4 col-sm-2 col-md-2 control-label">{{'Managers'| translate}}</label>
+
+			<div class="col-xs-8 col-sm-8 col-md-8">
+				 
+				<p class="form-control-static">
+					<span ng-repeat="manager in [oteam.managers]" >{{manager.displayName}}</span>
+				</p>
+			</div> 
+			</div>
+		</div>
+		<div class="row">   
+			<div class="col-xs-12 col-sm-12 col-md-12 form-group">  
+			<label for="Players" class="col-xs-4 col-sm-2 col-md-2 control-label">{{'Players'| translate}}</label>
+
+			<div class="col-xs-8 col-sm-8 col-md-8">
+				 
+				<p class="form-control-static">
+					<span ng-repeat="player in [oteam.players]" >{{player.user.displayName}}</span>
+				</p>
+			</div> 
+			</div>
+		</div-->
+		 
+		<div class="row  text-center">
+				<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+		</div>
+		<div class="row">
+			<div class="form-group">
+				<div class="col-xs-12 col-sm-12 col-md-12 text-center center-block">
+					<button data-ng-disabled="odivisionForm.$invalid" type="submit" class="btn btn-large btn-primary"
+									tabindex=101>
+						{{'btOk'| translate}}
+					</button>
+					
+					<a class="btn btn-default" type="button" ng-click="cancel();">
+							{{'btCancel' | translate }}
+					</a>
+				</div>
+			</div>
+		</div>
+	</form>
+	<hr>
+		<div class="row" ng-show="sponsors">
+				<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+				</div>
+		</div>
+</section>

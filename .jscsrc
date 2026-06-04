@@ -1,0 +1,6 @@
+{
+  "disallowTrailingComma": true,
+  "disallowMixedSpacesAndTabs": true,
+  "disallowMultipleSpaces": true,
+  "validateIndentation": 2
+}

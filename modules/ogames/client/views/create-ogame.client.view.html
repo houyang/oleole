@@ -1,0 +1,62 @@
+<section data-ng-controller="OgameController" data-ng-init="newGame()">
+	<div class="row" ng-if="!tournamentGame">
+        <ol class="breadcrumb">
+            <li><a data-ui-sref="ogames.myManagedGames">{{'mManagedGames' | translate}}</a></li>
+            <li>{{"hGameAdd"| translate}}</li>
+           
+        </ol>  
+    </div>
+    <div class="row" ng-if="tournamentGame">
+        <ol class="breadcrumb">
+            <li><a data-ui-sref="otournaments.managedTournaments">{{'Tournaments' | translate}}</a></li>
+            <li><a data-ui-sref="otournaments.profile({tournamentId: odivision.tournament._id})">{{otournament.title}}</a></li>
+            <li ng-hide="odivisions"><a data-ui-sref="otournaments.divisions({tournamentId: odivision.tournament._id})">{{'Divisions' | translate}}</a></li>
+            <li ng-hide="odivisions"><a data-ui-sref="odivisions.profile({divisionId: odivision._id})">{{odivision.title}}</a></li>
+            <li class="active">{{"hGameAdd"| translate}}</li>
+        </ol>
+    </div>
+    <!-- div class="page-header">
+        <h4>{{"hGameAdd"| translate}}</h4>
+    </div-->
+    <form name="ogameForm" data-ng-submit="create()" class="form-horizontal" role="form">
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <div class="row  text-center">
+                <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+            </div>
+
+            <div class="row" ng-if="odivisions">
+
+                <div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+                    <label for="odivision" class="col-md-4 control-label">{{'Division' | translate }}</label>
+
+                    <div class="col-md-8">
+                        <select id="odivision" name="odivision" class="form-control" data-ng-model="ogame.division" required>
+                            <option ng-repeat="odivision in odivisions" value="{{odivision._id}}">{{odivision.title}}</option>
+                        </select>
+                        <br/>
+
+                        <div data-ng-show="ogameForm.odivision.$invalid && ogameForm.odivision.$touched" class="alert alert-danger">
+                            <span ng-show="ogameForm.odivision.$error.required">{{'deOgameDivisionRequired' | translate}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div ng-include src="'modules/ogames/views/templates/ogame-edit.template.html'"></div>
+		</div>
+			  <div class="col-xs-12 col-sm-12 col-md-12">
+
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 text-center center-block">
+                    <button data-ng-disabled="ogameForm.$invalid" type="submit" class="btn btn-large btn-primary"
+                            tabindex=101>
+                        {{'btAdd' | translate}}
+                    </button>
+                    <a class="btn btn-default" type="button" ng-click="cancel();">
+                        {{'btCancel' | translate }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>

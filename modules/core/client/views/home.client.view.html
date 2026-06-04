@@ -1,0 +1,117 @@
+<section class="content">
+	<div data-ng-controller="HomeController" data-ng-init="initHome()">
+		<div
+			ng-include="'modules/core/views/templates/top-promoted-items.template.html'"></div>
+
+		<!--div class="jumbotron home-page-jumbotron text-center" -->
+		<div class="site-statement-box text-center">
+
+			<div class="row">
+
+				<p class="lead site-statement">
+					{{'site_statement'| translate }}
+				</p>
+				<link rel="manifest" href="manifest.json">
+			</div>
+			<div class="row">
+
+				<div class="col-xs-6 col-sm-4 col-md-4">
+					<div class="row bottom-margin"> 
+
+
+						<a id="gameCnt" ui-sref="ogames.search" class="badge" >
+							<h3>
+								{{siteData.gameCount}}
+							</h3></a>
+
+
+					</div>
+					<div class="row stat-text">
+						<span class="glyphicon glyphicon-record"></span>
+						&nbsp; <a id="gameBtn" ui-sref="ogames.search"
+											class="text-center"><span class="stat-text">{{'Games'|translate}}</span>
+						</a>
+					</div>
+				</div> 
+				<div class="col-xs-6 col-sm-4 col-md-4">
+					<div class="row bottom-margin"> 
+						<a id="teamCnt" ui-sref="oteams.search"
+							 class="text-center badge">
+							<h3> {{siteData.teamCount}}</h3></a>
+					</div>
+					<div class="row stat-text">
+						<span class="glyphicon glyphicon-subscript"></span>
+						&nbsp;  <a id="teamBtn" ui-sref="oteams.search"
+                       class="text-center"><span class="stat-text">{{'Teams'|translate}}</span>
+						</a>
+
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-4 col-md-4">
+					<div class="row bottom-margin"> 
+						<a id="tourCnt" ui-sref="otournaments.search"
+							 class="text-center badge">
+							<h3>{{siteData.tournamentCount}}</h3></a>
+					</div>
+					<div class="row stat-text">
+						<span class="glyphicon glyphicon-th-list"></span>
+						&nbsp; <a id="tourBtn" ui-sref="otournaments.search"
+											class="text-center"><span class="stat-text">{{'Tournaments'
+                                |translate}}</span></a>
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-4 col-md-4">
+					<div class="row bottom-margin"> 
+						<a id="playerCnt" ui-sref="oplayers.search"
+							 class="text-center badge">
+							<h3>{{siteData.playerCount}}</h3></a>
+					</div>
+					<div class="row stat-text">
+						<span class="glyphicon glyphicon-user"></span>
+						&nbsp; <a id="playerBtn" ui-sref="oplayers.search"
+											class="text-center"><span class="stat-text">{{'Players'|translate}}</span></a>
+					</div>
+				</div>
+
+				<div class="col-xs-6 col-sm-4 col-md-4">
+					<div class="row bottom-margin"> 
+						<a id="coachCnt" ui-sref="ocoaches.search"
+							 class="text-center badge">
+							<h3>{{siteData.coachCount}}</h3></a></span>
+					</div>
+					<div class="row stat-text">
+						<span class="glyphicon glyphicon-globe"></span>
+						&nbsp; <a id="coachBtn" ui-sref="ocoaches.search"
+											class="text-center"><span class="stat-text">{{'Coaches'
+                            |translate}}</span></a>
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-4 col-md-4">
+					<div class="row bottom-margin">
+						<span class="badge badgeLink">
+							<a id="referCnt" ui-sref="oreferees.search"
+								 class="text-center badge">
+								<h3>{{siteData.refereeCount}}</h3></a></span>
+					</div>
+					<div class="row stat-text">
+						<span class="glyphicon glyphicon-flag"></span>
+						&nbsp;<a id="referBtn" ui-sref="oreferees.search"
+										 class="text-center"> <span class="stat-text">{{'Referees'|translate}}</span></a>
+					</div>
+				</div>
+
+			</div>
+
+
+
+		</div>
+
+		<div
+			ng-include="'modules/core/views/templates/search-role.template.html'">
+
+		</div>
+
+
+
+	</div>
+</section>

@@ -1,0 +1,1298 @@
+{
+    "player1_test_team1": {
+        "displayName": "Test player1_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player1_test_team1@gmail.com",
+        "username": "player1_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player2_test_team1": {
+        "displayName": "Test player2_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player2_test_team1@gmail.com",
+        "username": "player2_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player3_test_team1": {
+        "displayName": "Test player3_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player3_test_team1@gmail.com",
+        "username": "player3_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player4_test_team1": {
+        "displayName": "Test player4_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player4_test_team1@gmail.com",
+        "username": "player4_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player5_test_team1": {
+        "displayName": "Test player5_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player5_test_team1@gmail.com",
+        "username": "player5_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player6_test_team1": {
+        "displayName": "Test player6_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player6_test_team1@gmail.com",
+        "username": "player6_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player7_test_team1": {
+        "displayName": "Test player7_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player7_test_team1@gmail.com",
+        "username": "player7_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player8_test_team1": {
+        "displayName": "Test player8_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player8_test_team1@gmail.com",
+        "username": "player8_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player9_test_team1": {
+        "displayName": "Test player9_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player9_test_team1@gmail.com",
+        "username": "player9_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player10_test_team1": {
+        "displayName": "Test player10_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player10_test_team1@gmail.com",
+        "username": "player10_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player11_test_team1": {
+        "displayName": "Test player11_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player11_test_team1@gmail.com",
+        "username": "player11_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player12_test_team1": {
+        "displayName": "Test player12_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player12_test_team1@gmail.com",
+        "username": "player12_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player13_test_team1": {
+        "displayName": "Test player13_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player13_test_team1@gmail.com",
+        "username": "player13_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player14_test_team1": {
+        "displayName": "Test player14_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player14_test_team1@gmail.com",
+        "username": "player14_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player15_test_team1": {
+        "displayName": "Test player15_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player15_test_team1@gmail.com",
+        "username": "player15_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player16_test_team1": {
+        "displayName": "Test player16_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player16_test_team1@gmail.com",
+        "username": "player16_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player17_test_team1": {
+        "displayName": "Test player17_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player17_test_team1@gmail.com",
+        "username": "player17_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player18_test_team1": {
+        "displayName": "Test player18_test_team1",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player18_test_team1@gmail.com",
+        "username": "player18_test_team1",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player1_test_team2": {
+        "displayName": "Test player1_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player1_test_team2@gmail.com",
+        "username": "player1_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player2_test_team2": {
+        "displayName": "Test player2_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player2_test_team2@gmail.com",
+        "username": "player2_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player3_test_team2": {
+        "displayName": "Test player3_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player3_test_team2@gmail.com",
+        "username": "player3_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player4_test_team2": {
+        "displayName": "Test player4_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player4_test_team2@gmail.com",
+        "username": "player4_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player5_test_team2": {
+        "displayName": "Test player5_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player5_test_team2@gmail.com",
+        "username": "player5_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player6_test_team2": {
+        "displayName": "Test player6_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player6_test_team2@gmail.com",
+        "username": "player6_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player7_test_team2": {
+        "displayName": "Test player7_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player7_test_team2@gmail.com",
+        "username": "player7_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player8_test_team2": {
+        "displayName": "Test player8_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player8_test_team2@gmail.com",
+        "username": "player8_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player9_test_team2": {
+        "displayName": "Test player9_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player9_test_team2@gmail.com",
+        "username": "player9_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player10_test_team2": {
+        "displayName": "Test player10_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player10_test_team2@gmail.com",
+        "username": "player10_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player11_test_team2": {
+        "displayName": "Test player11_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player11_test_team2@gmail.com",
+        "username": "player11_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player12_test_team2": {
+        "displayName": "Test player12_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player12_test_team2@gmail.com",
+        "username": "player12_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player13_test_team2": {
+        "displayName": "Test player13_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player13_test_team2@gmail.com",
+        "username": "player13_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player14_test_team2": {
+        "displayName": "Test player14_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player14_test_team2@gmail.com",
+        "username": "player14_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player15_test_team2": {
+        "displayName": "Test player15_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player15_test_team2@gmail.com",
+        "username": "player15_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player16_test_team2": {
+        "displayName": "Test player16_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player16_test_team2@gmail.com",
+        "username": "player16_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player17_test_team2": {
+        "displayName": "Test player17_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player17_test_team2@gmail.com",
+        "username": "player17_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player18_test_team2": {
+        "displayName": "Test player18_test_team2",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player18_test_team2@gmail.com",
+        "username": "player18_test_team2",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player1_test_team3": {
+        "displayName": "Test player1_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player1_test_team3@gmail.com",
+        "username": "player1_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player2_test_team3": {
+        "displayName": "Test player2_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player2_test_team3@gmail.com",
+        "username": "player2_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player3_test_team3": {
+        "displayName": "Test player3_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player3_test_team3@gmail.com",
+        "username": "player3_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player4_test_team3": {
+        "displayName": "Test player4_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player4_test_team3@gmail.com",
+        "username": "player4_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player5_test_team3": {
+        "displayName": "Test player5_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player5_test_team3@gmail.com",
+        "username": "player5_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player6_test_team3": {
+        "displayName": "Test player6_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player6_test_team3@gmail.com",
+        "username": "player6_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player7_test_team3": {
+        "displayName": "Test player7_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player7_test_team3@gmail.com",
+        "username": "player7_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player8_test_team3": {
+        "displayName": "Test player8_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player8_test_team3@gmail.com",
+        "username": "player8_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player9_test_team3": {
+        "displayName": "Test player9_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player9_test_team3@gmail.com",
+        "username": "player9_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player10_test_team3": {
+        "displayName": "Test player10_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player10_test_team3@gmail.com",
+        "username": "player10_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player11_test_team3": {
+        "displayName": "Test player11_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player11_test_team3@gmail.com",
+        "username": "player11_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player12_test_team3": {
+        "displayName": "Test player12_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player12_test_team3@gmail.com",
+        "username": "player12_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player13_test_team3": {
+        "displayName": "Test player13_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player13_test_team3@gmail.com",
+        "username": "player13_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player14_test_team3": {
+        "displayName": "Test player14_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player14_test_team3@gmail.com",
+        "username": "player14_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player15_test_team3": {
+        "displayName": "Test player15_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player15_test_team3@gmail.com",
+        "username": "player15_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player16_test_team3": {
+        "displayName": "Test player16_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player16_test_team3@gmail.com",
+        "username": "player16_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player17_test_team3": {
+        "displayName": "Test player17_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player17_test_team3@gmail.com",
+        "username": "player17_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player18_test_team3": {
+        "displayName": "Test player18_test_team3",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player18_test_team3@gmail.com",
+        "username": "player18_test_team3",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player1_test_team4": {
+        "displayName": "Test player1_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player1_test_team4@gmail.com",
+        "username": "player1_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player2_test_team4": {
+        "displayName": "Test player2_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player2_test_team4@gmail.com",
+        "username": "player2_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player3_test_team4": {
+        "displayName": "Test player3_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player3_test_team4@gmail.com",
+        "username": "player3_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player4_test_team4": {
+        "displayName": "Test player4_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player4_test_team4@gmail.com",
+        "username": "player4_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player5_test_team4": {
+        "displayName": "Test player5_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player5_test_team4@gmail.com",
+        "username": "player5_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player6_test_team4": {
+        "displayName": "Test player6_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player6_test_team4@gmail.com",
+        "username": "player6_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player7_test_team4": {
+        "displayName": "Test player7_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player7_test_team4@gmail.com",
+        "username": "player7_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player8_test_team4": {
+        "displayName": "Test player8_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player8_test_team4@gmail.com",
+        "username": "player8_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player9_test_team4": {
+        "displayName": "Test player9_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player9_test_team4@gmail.com",
+        "username": "player9_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player10_test_team4": {
+        "displayName": "Test player10_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player10_test_team4@gmail.com",
+        "username": "player10_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player11_test_team4": {
+        "displayName": "Test player11_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player11_test_team4@gmail.com",
+        "username": "player11_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player12_test_team4": {
+        "displayName": "Test player12_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player12_test_team4@gmail.com",
+        "username": "player12_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player13_test_team4": {
+        "displayName": "Test player13_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player13_test_team4@gmail.com",
+        "username": "player13_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player14_test_team4": {
+        "displayName": "Test player14_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player14_test_team4@gmail.com",
+        "username": "player14_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player15_test_team4": {
+        "displayName": "Test player15_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player15_test_team4@gmail.com",
+        "username": "player15_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player16_test_team4": {
+        "displayName": "Test player16_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player16_test_team4@gmail.com",
+        "username": "player16_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player17_test_team4": {
+        "displayName": "Test player17_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player17_test_team4@gmail.com",
+        "username": "player17_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player18_test_team4": {
+        "displayName": "Test player18_test_team4",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player18_test_team4@gmail.com",
+        "username": "player18_test_team4",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player1_test_team5": {
+        "displayName": "Test player1_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player1_test_team5@gmail.com",
+        "username": "player1_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player2_test_team5": {
+        "displayName": "Test player2_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player2_test_team5@gmail.com",
+        "username": "player2_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player3_test_team5": {
+        "displayName": "Test player3_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player3_test_team5@gmail.com",
+        "username": "player3_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player4_test_team5": {
+        "displayName": "Test player4_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player4_test_team5@gmail.com",
+        "username": "player4_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player5_test_team5": {
+        "displayName": "Test player5_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player5_test_team5@gmail.com",
+        "username": "player5_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player6_test_team5": {
+        "displayName": "Test player6_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player6_test_team5@gmail.com",
+        "username": "player6_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player7_test_team5": {
+        "displayName": "Test player7_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player7_test_team5@gmail.com",
+        "username": "player7_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player8_test_team5": {
+        "displayName": "Test player8_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player8_test_team5@gmail.com",
+        "username": "player8_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player9_test_team5": {
+        "displayName": "Test player9_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player9_test_team5@gmail.com",
+        "username": "player9_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player10_test_team5": {
+        "displayName": "Test player10_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player10_test_team5@gmail.com",
+        "username": "player10_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player11_test_team5": {
+        "displayName": "Test player11_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player11_test_team5@gmail.com",
+        "username": "player11_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player12_test_team5": {
+        "displayName": "Test player12_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player12_test_team5@gmail.com",
+        "username": "player12_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player13_test_team5": {
+        "displayName": "Test player13_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player13_test_team5@gmail.com",
+        "username": "player13_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player14_test_team5": {
+        "displayName": "Test player14_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player14_test_team5@gmail.com",
+        "username": "player14_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player15_test_team5": {
+        "displayName": "Test player15_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player15_test_team5@gmail.com",
+        "username": "player15_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player16_test_team5": {
+        "displayName": "Test player16_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player16_test_team5@gmail.com",
+        "username": "player16_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player17_test_team5": {
+        "displayName": "Test player17_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player17_test_team5@gmail.com",
+        "username": "player17_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player18_test_team5": {
+        "displayName": "Test player18_test_team5",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player18_test_team5@gmail.com",
+        "username": "player18_test_team5",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player1_test_team6": {
+        "displayName": "Test player1_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player1_test_team6@gmail.com",
+        "username": "player1_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player2_test_team6": {
+        "displayName": "Test player2_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player2_test_team6@gmail.com",
+        "username": "player2_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player3_test_team6": {
+        "displayName": "Test player3_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player3_test_team6@gmail.com",
+        "username": "player3_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player4_test_team6": {
+        "displayName": "Test player4_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player4_test_team6@gmail.com",
+        "username": "player4_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player5_test_team6": {
+        "displayName": "Test player5_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player5_test_team6@gmail.com",
+        "username": "player5_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player6_test_team6": {
+        "displayName": "Test player6_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player6_test_team6@gmail.com",
+        "username": "player6_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player7_test_team6": {
+        "displayName": "Test player7_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player7_test_team6@gmail.com",
+        "username": "player7_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player8_test_team6": {
+        "displayName": "Test player8_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player8_test_team6@gmail.com",
+        "username": "player8_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player9_test_team6": {
+        "displayName": "Test player9_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player9_test_team6@gmail.com",
+        "username": "player9_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player10_test_team6": {
+        "displayName": "Test player10_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player10_test_team6@gmail.com",
+        "username": "player10_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player11_test_team6": {
+        "displayName": "Test player11_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player11_test_team6@gmail.com",
+        "username": "player11_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player12_test_team6": {
+        "displayName": "Test player12_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player12_test_team6@gmail.com",
+        "username": "player12_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player13_test_team6": {
+        "displayName": "Test player13_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player13_test_team6@gmail.com",
+        "username": "player13_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player14_test_team6": {
+        "displayName": "Test player14_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player14_test_team6@gmail.com",
+        "username": "player14_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player15_test_team6": {
+        "displayName": "Test player15_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player15_test_team6@gmail.com",
+        "username": "player15_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player16_test_team6": {
+        "displayName": "Test player16_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player16_test_team6@gmail.com",
+        "username": "player16_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player17_test_team6": {
+        "displayName": "Test player17_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player17_test_team6@gmail.com",
+        "username": "player17_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    },
+    "player18_test_team6": {
+        "displayName": "Test player18_test_team6",
+        "defaultRole": "player",
+        "roles": [
+            "user"
+        ],
+        "email": "player18_test_team6@gmail.com",
+        "username": "player18_test_team6",
+        "password": "12345678",
+        "verificationCode": 1234,
+        "language": "en"
+    }
+}

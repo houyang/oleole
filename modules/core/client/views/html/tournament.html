@@ -1,0 +1,104 @@
+ 
+<div class="container" data-ng-controller='OtournamentsHomeController' data-ng-init="initTournamentHomePage()">
+	<div data-ng-include="'modules/otournaments/views/templates/otournament-profile.template.html'">
+
+	</div>	
+
+
+	<div class="row panel-groups">
+		<div class="col-xs-6 col-sm-3 col-md-3">
+			<div class="panel panel-danger">
+				<div class="panel-heading text-center text-nowrap">
+					{{'lSoccerPlayers'| translate }}
+				</div>
+				<div class="panel-body">
+					<div class="row">
+						<a  ui-sref="ogames.playerGames">
+							<img class="col-xs-12 col-md-12" ng-src="/img/player_sm.jpg" title="{{Player| translate}}"/>
+						</a>
+					</div> 
+				</div>
+
+
+				<div class="panel-footer text-center center-block">
+					<div class="row">
+						<a id="gameBtn" type="btn" ui-sref="ogames.playerGames"
+							 class="text-center btn btn-large btn-primary">{{'Games'| translate }}</a>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		<div class="col-xs-6 col-sm-3 col-md-3">
+			<div class="panel panel-info">
+				<div class="panel-heading text-center text-nowrap">
+					{{'lManagers'| translate }}
+				</div>
+				<div class="panel-body">
+					<div class="row">	
+						<a ui-sref="oteams.myManagedTeams">
+							<img class="col-xs-12 col-md-12" ng-src="/img/team_sm.jpg" title="{{mTeamsManaged| translate}}"/></a>
+					</div>
+				</div>
+
+				<div class="panel-footer text-center center-block" >
+					<div class="row">
+						<a id="teamBtn" type="btn" ui-sref="oteams.myManagedTeams"
+							 class="text-center btn btn-large btn-primary">{{'Teams'| translate }}</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-xs-6 col-sm-3 col-md-3">
+			<div class="panel panel-success">
+				<div class="panel-heading text-center">
+					{{'lTournamentDirectors'| translate }} 
+				</div>
+
+				<div class="panel-body">
+					<div class="row">	
+						<a ui-sref="otournaments.managedTournaments">
+							<img class="col-xs-12 col-md-12" ng-src="/img/tournament_sm.jpg"
+									 title="{{directedTournaments| translate}}"/></a>
+
+					</div> 
+				</div>
+
+				<div class="panel-footer text-center center-block">
+					<div class="row">
+						<a id="tournamentBtn" type="btn" ui-sref="otournaments.directorHome({tournamentId:otournament._id})"
+							 class="text-center btn btn-large btn-primary">{{'Tournaments'| translate }}</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-xs-6 col-sm-3 col-md-3">
+			<div class="panel panel-warning">
+				<div class="panel-heading text-center text-nowrap">
+					{{'lGameReferees'| translate }} 
+				</div>
+				<div class="panel-body">
+
+					<div class="row">	
+						<a ui-sref="ogames.myRefereeGames">
+							<img class="col-xs-12 col-md-12" ng-src="/img/referee_sm.jpg" title="{{mRefereeGames| translate}}"/></a>
+
+					</div> 
+				</div>
+
+				<div class="panel-footer text-center center-block">
+					<div class="row">
+						<a id="refereeBtn" type="btn" ui-sref="ogames.myRefereeGames"
+							 class="text-center btn btn-large btn-primary">{{'lMatches'| translate }}</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+	<div class="row" ng-show="sponsors">
+		<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+		</div>
+	</div>
+</div>

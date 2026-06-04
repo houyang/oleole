@@ -1,0 +1,83 @@
+ <div class="panel panel-info">
+    <div class="panel-heading">
+        <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 ">
+            <h5>
+                <a data-ng-href="/reviews/{{review._id}}" >
+                 {{$index + 1}}. {{review.title}}
+                </a>
+                <span class="glyphicon glyphicon-star" data-ng-show="review.score >= 1"></span>
+                <span class="glyphicon glyphicon-star-empty" data-ng-show="review.score < 1 && review.score > 0.5"></span>
+                <span class="glyphicon glyphicon-star" data-ng-show="review.score >= 2"></span>
+                <span class="glyphicon glyphicon-star-empty" data-ng-show="review.score < 2 && review.score > 1.5"></span>
+                <span class="glyphicon glyphicon-star" data-ng-show="review.score >= 3"></span>
+                <span class="glyphicon glyphicon-star-empty" data-ng-show="review.score < 3 && review.score > 2.5"></span>
+                <span class="glyphicon glyphicon-star" data-ng-show="review.score >= 4"></span>
+                <span class="glyphicon glyphicon-star-empty" data-ng-show="review.score < 4 && review.score > 3.5"></span>
+                <span class="glyphicon glyphicon-star" data-ng-show="review.score >= 5"></span>
+                <span class="glyphicon glyphicon-star-empty" data-ng-show="review.score < 5 && review.score > 4.5"></span>
+             </h5>
+        </div>
+        </div>
+    </div>
+   
+    <div class="panel-body">                            
+        <div class="row">    
+   
+            <div class="col-xs-12 col-sm-12 col-md-12 " g-hide ="!review.pros ">
+                <p class="small" >{{'tr_review_pros' | translate }}: {{review.pros}} </p> 
+            
+            </div>
+        </div>
+        <div class="row">   
+            <div class="col-xs-12 col-sm-12 col-md-12 " ng-hide ="!review.cons ">            
+                    <p class="small" >{{'tr_review_cons' | translate }}: {{review.cons}} </p>
+               
+            </div>
+        </div>       
+        <div class="row">  
+            <div class="col-xs-6 col-sm-4 col-md-4 "> 
+                    <p for="seniorUsers" class="small ">                
+                    {{'tr_reviewer' | translate }}: {{review.reviewer.displayName }}
+                    </p>
+            </div>
+             <div class="col-xs-6 col-sm-4 col-md-4 ">
+                    <p for="createdDate" class="small">{{'lReviewType' | translate }}:
+                     {{review.reviewType| translate}}   </p> 
+                
+            </div>
+            <div class="col-xs-6 col-sm-4 col-md-4 ">
+                    <p for="createdDate" class="small">{{'Date' | translate }}:
+                     {{review.createdDate| date:'shortDate'}}   </p> 
+                
+            </div>     
+            <div class="col-xs-8 col-sm-4 col-md-4 " data-ng-hide="!review.vservice || !review.vservice.name">
+                    <p for="vservice" class="small">{{'vservice' | translate }}:
+                     {{review.vservice.name}}   </p> 
+                
+            </div>        
+            <div class="col-xs-6 col-sm-4 col-md-4 " data-ng-hide="!review.volunteerUser"> 
+                    <p for="volunteer" class="small ">                
+                    {{'volunteer' | translate }}: {{review.volunteerUser.displayName }}
+                    </p>
+            </div>
+            <div class="col-xs-6 col-sm-4 col-md-4 " data-ng-hide="!review.seniorUser"> 
+                    <p for="senior" class="small ">                
+                    {{'senior' | translate }}: {{review.seniorUser.displayName }}
+                    </p>
+            </div>      
+            <div class="col-xs-8 col-sm-4 col-md-4 " data-ng-hide="!review.sorg">
+                    <p for="sorg" class="small">{{'Organization' | translate }}:
+                     {{review.sorg.name}}   </p> 
+                
+            </div>
+            <div class="col-xs-8 col-sm-4 col-md-4 " data-ng-hide="!review.vteam">
+                    <p for="vteam" class="small">{{'vteam' | translate }}:
+                     {{review.vteam.name}}   </p> 
+                
+            </div>
+        
+        </div>
+    </div>
+
+</div>

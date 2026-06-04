@@ -1,0 +1,112 @@
+ 
+
+<div class="form-group"> 
+
+
+	<div class="col-xs-12 col-sm-12 col-md-12">
+		<div class="col-xs-6 col-sm-3 col-md-2">
+			<h5> {{'lAccountComplete'|translate}}</h5>
+
+		</div>
+
+		<div class="col-xs-6 col-sm-9 col-md-10">   
+			<progressbar max="100" value="accountStatus.accountCompletePerc" class="progress-striped active" type="{{(accountStatus.accountCompletePerc >90) ? 'sucess' : ((accountStatus.accountCompletePerc > 60)? 'info' : ((accountStatus.accountCompletePerc > 30) ? 'warning': 'danger'))}}" role="progressbar">
+				<span>{{accountStatus.accountCompletePerc}}%</span>
+			</progressbar>                      
+		</div>     
+
+	</div>    
+</div>
+
+<div class="form-group">
+	<div class="col-xs-12 col-sm-12 col-md-12">
+
+		<div class="col-xs-6 col-sm-3 col-md-2"> 
+			<a data-ui-sref="settings.userinfo">{{'mUserInfo'| translate}}</a>
+		</div>
+		<div class="col-xs-4 col-sm-6 col-md-6">  
+			<progressbar max="100" value="accountStatus.userInfoCompletePert" class="progress-striped active" type="{{(accountStatus.userInfoCompletePert >90) ? 'sucess' : ((accountStatus.userInfoCompletePert > 60)? 'info' : ((accountStatus.userInfoCompletePert > 30) ? 'warning': 'danger'))}}" role="progressbar">
+				<span>{{accountStatus.userInfoCompletePert}}%</span>
+			</progressbar>       
+		</div>
+		<div class="col-xs-2 col-sm-3 col-md-4">  
+			   <a type="btn" class="btn btn-xs btn-primary" data-ui-sref="settings.userinfo">
+						{{'btContinue'| translate}}
+				</a>
+		</div>
+	</div> 
+</div>
+
+	<div class="form-group">
+	<div class="col-xs-12 col-sm-12 col-md-12">
+		<div class="col-xs-6 col-sm-3 col-md-2">
+
+			<a href="/photos/create?type=user">{{'muSetAvatar'| translate}}</a> 
+		</div>
+		<div class="col-xs-6 col-sm-9 col-md-10"> 
+			<span class="label label-warning" data-ng-hide="accountStatus.isAvtarSet">
+				<span class="glyphicon glyphicon-remove-sign" title="{{'iNotCompleted'| translate}}"></span> 
+			</span>
+			<span class="label label-success" data-ng-show="accountStatus.isAvtarSet">
+				<span class="glyphicon glyphicon-ok-sign"  title="{{'iCompleted'| translate}}"></span>
+			</span>  
+			   <a type="btn" class="btn btn-xs btn-primary" href="/photos/create?type=user">
+						{{'btContinue'| translate}}
+				</a>
+		</div>
+	</div>  
+	 
+</div>
+<div class="form-group">                             
+	<div class="col-xs-12 col-sm-12 col-md-12">                                  
+		<div class="col-xs-6 col-sm-3 col-md-2">
+			<a data-ui-sref="settings.verify-email">{{'muSetEmail'| translate}}</a>
+
+		</div>
+		<div class="col-xs-6 col-sm-9 col-md-10">                   
+			<span class="label label-warning" data-ng-hide="accountStatus.isEmailSet">
+				<span class="glyphicon glyphicon-remove-sign" title='{{"iNotCompleted"| translate}}'></span> 
+			</span>
+			<span class="label label-success" data-ng-show="accountStatus.isEmailSet">
+				<span class="glyphicon glyphicon-ok-sign" title="{{'iCompleted'| translate}}"></span></span>
+ 
+			   <a type="btn" class="btn btn-xs btn-primary" data-ui-sref="settings.verify-email">
+						{{'btContinue'| translate}}
+				</a>
+		</div>
+	</div>    
+	
+</div>
+	<div class="form-group">
+	<div class="col-xs-12 col-sm-12 col-md-12">
+		<div class="col-xs-6 col-sm-3 col-md-2">
+			<a data-ui-sref="settings.accounts">{{'muSocialAccounts'| translate}}</a> 
+
+		</div>
+		<div class="col-xs-6 col-sm-9 col-md-10">                             
+			<span class="label label-warning" data-ng-hide="accountStatus.isSocialAccountSet">
+				<span class="glyphicon glyphicon-remove-sign" title='{{"iNotCompleted"| translate}}'></span>
+			</span>
+			<span class="label label-success" data-ng-show="accountStatus.isSocialAccountSet">
+				<span class="glyphicon glyphicon-ok-sign" title="{{'iCompleted'| translate}}"></span>
+			</span>
+ 
+			   <a type="btn" class="btn btn-xs btn-primary" data-ui-sref="settings.accounts">
+						{{'btContinue'| translate}}
+				</a>
+		</div>
+	</div>
+</div>  
+
+
+<div class="form-group">  
+	<div class="col-xs-12 col-sm-12 col-md-12 text-center">  
+		<!-- a  type="btn" class="btn btn-sm btn-primary" ng-click="gotoSetup()" data-ng-hide ="{{(accountStatus.wizardStatus === 'post') || (accountStatus.accountCompletePerc > 90)}}"> {{'btSetup'|translate}} 
+		</a-->
+
+
+		<a type="btn" class="btn btn-primary" data-ng-click="gotoDefaultPage()">
+			{{'btSkip'| translate}}
+		</a>
+	</div>
+</div>

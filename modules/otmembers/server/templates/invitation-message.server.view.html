@@ -1,0 +1,10 @@
+<p>{{'hello' | translate(language)}} {{receiver.displayName}}</p>
+<p>
+    {{ 'invited_to_oteam' | translate(language, {oteam: oteam})}}
+</p>
+<p>{{'visit_url_to_accept_invitation' | translate(language)}}:</p>
+<p><a href="{{baseUrl}}/oteams/{{oteam._id.toString()}}/members/join">{{baseUrl}}/oteams/{{oteam._id.toString()}}/members/join</a></p>
+
+<p>{{'enable_role_player' | translate(language)}}</p>
+
+<br>

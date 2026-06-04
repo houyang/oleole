@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+</head>
+<body>
+<p>{{'hello' | translate(language)}} {{oclubmember.user.displayName}}</p>
+<p>
+    {{ 'invited_to_oclub' | translate(language, {oclub: ocmember.oclub})}}
+</p>
+<p>{{'visit_url_to_accept_invitation' | translate(language)}}:</p>
+<p><a href="{{url}}">{{url}}</a></p>
+<br>
+<br>
+<p>The {{appName}} Support Team</p>
+</body>
+</html>

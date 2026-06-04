@@ -1,0 +1,173 @@
+{
+  "verificationCode": 1234,
+  "user": {
+    "displayName": "User",
+    "defaultRole": "user",
+    "roles":["user"],
+    "email": "test-user@gmail.com",
+    "username": "thisistheuser",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "player": {
+    "displayName": "Test player",
+    "defaultRole": "player",
+    "roles":["user", "player"],
+    "email": "test-player@gmail.com",
+    "username": "test-player",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "player1": {
+    "displayName": "Test player 1",
+    "defaultRole": "player",
+    "roles":["user", "player"],
+    "email": "test-player1@gmail.com",
+    "username": "test-player1",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "player2": {
+    "displayName": "Test player 2",
+    "defaultRole": "player",
+    "roles":["user", "player"],
+    "email": "test-player2@gmail.com",
+    "username": "test-player2",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "manager": {
+    "displayName": "Test manager",
+    "defaultRole": "manager",
+    "roles":["user", "manager"],
+    "email": "test-manager@gmail.com",
+    "username": "test-manager",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "coach": {
+    "displayName": "Test coach",
+    "defaultRole": "coach",
+    "roles":["user", "coach"],
+    "email": "test-coach@gmail.com",
+    "username": "test-coach",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "director": {
+    "displayName": "Test director",
+    "defaultRole": "director",
+    "roles":["user", "director"],
+    "email": "test-director@gmail.com",
+    "username": "test-director",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "referee": {
+    "displayName": "Test referee",
+    "defaultRole": "referee",
+    "roles":["user", "referee"],
+    "email": "test-referee@gmail.com",
+    "username": "test-referee",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+	"coachManager": {
+    "displayName": "Test coach & manager",
+    "defaultRole": "manager",
+    "roles":["user", "coach", "manager"],
+    "email": "test-coach-manager@gmail.com",
+    "username": "test-coach-manager",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+	"playerManager": {
+    "displayName": "Test player & manager",
+    "defaultRole": "player",
+    "roles":["user", "player", "manager"],
+    "email": "test-player-manager@gmail.com",
+    "username": "test-player-manager",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+	"playerDirector": {
+    "displayName": "Test player & director",
+    "defaultRole": "player",
+    "roles":["user", "player", "director"],
+    "email": "test-player-director@gmail.com",
+    "username": "test-player-director",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+	"allRoleUser": {
+    "displayName": "Test allRoleUser",
+    "defaultRole": "player",
+    "roles":["user", "player","manager","coach","referee", "director"],
+    "email": "test-allroleuser@gmail.com",
+    "username": "test-allRoleUser",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "admin": {
+    "displayName": "admin",
+    "email": "admin@test.com",
+    "username": "admin",
+    "password": "12345678",
+    "defaultRole": "admin",
+    "roles":["user", "admin"],
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "operator": {
+    "displayName": "operator",
+    "email": "operator@test.com",
+    "username": "operator",
+    "password": "12345678",
+    "defaultRole": "operator",
+    "roles":["user", "operator"],
+    "verificationCode": 1234,
+    "language": "en"
+  },
+	"hackerOperator": {
+    "displayName": "operator",
+    "email": "hackerOperator@test.com",
+    "username": "hackerOperator",
+    "password": "12345678",
+    "defaultRole": "operator",
+    "roles":["user", "operator"],
+    "verificationCode": 1234,
+    "language": "en"
+  },
+	"hackerAdmin": {
+    "displayName": "admin",
+    "email": "hackerAdmin@test.com",
+    "username": "hackerAdmin",
+    "password": "12345678",
+    "defaultRole": "admin",
+    "roles":["user", "admin"],
+    "verificationCode": 1234,
+    "language": "en"
+  },
+	"falseAdmin": {
+    "displayName": "administrator",
+    "email": "falseAdmin@test.com",
+    "username": "administrator",
+    "password": "12345678",
+    "defaultRole": "player",
+    "roles":["user", "player"],
+    "verificationCode": 1234,
+    "language": "en"
+  }
+}

@@ -1,0 +1,71 @@
+<section class="content" data-ng-controller="EdocsController" data-ng-init="findOne()">
+	        
+        <ol class="breadcrumb">
+						<li  ng-hide="otournament"><a data-ng-click="cancel()"> {{"Back" | translate}} </a></li>
+            <li  ng-show="otournament"><a data-ui-sref="otournaments.directedTournaments">{{'Tournaments' | translate}}</a></li>
+            <li  ng-show="otournament"><a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">{{otournament.title}}</a></li>
+           <li  ng-show="otournament"><a  data-ui-sref="otournaments.edocs({tournamentId: otournament._id})">
+							 {{"btInformation" | translate}}
+            </a>
+					 </li> 
+        </ol>
+   
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <div class="row">
+        
+            <h4 class="page-title">
+                <span data-ng-show="edoc.category ==='news'">
+                    <a data-ng-click="cancel()"> {{"Back" | translate}} </a>
+                </span> 
+                  {{edoc.title}}
+            </h4>
+        </div>
+    
+        <div class="row" ng-show = "edoc.tags && edoc.tags.length > 0">
+            <span ng-repeat="tag in edoc.tags" class="badge">{{tag}}
+            </span>
+        </div>
+        <div class="row">
+                <small>
+                <div class="form-group">
+                    <div class="col-md-4" ng-show="edoc.createdDate">
+                        <span  class="control-label">{{'Date' | translate }}: </span>
+                        <span data-ng-bind="edoc.createdDate | date:'shortDate'"></span>
+                        
+                    </div> 
+                    <div class="col-md-4" ng-show="edoc.author">
+                        <span  class="control-label">{{'lAuthor' | translate }}: </span> 
+                        <span data-ng-bind="edoc.author"></span>
+                        
+                    </div>
+                    <div class="col-md-4" ng-show="edoc.source">
+                        <span  class="control-label">{{'lSource' | translate }}: </span> 
+                        <span data-ng-bind="edoc.source"></span>
+                    </div>
+                </div>
+
+                </small>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-md-12">  
+                <span data-ng-bind-html="edoc.summary"></span>
+                <img class="news-img" ng-src="{{edoc.imagePath.medium}}" ng-show="edoc.imagePath"/>
+            </div> 
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-md-12">  
+                <span class="small" data-ng-bind-html="edoc.content"></span> 
+            </div> 
+        </div>
+    </div> 
+ 
+	
+	<hr>
+		<div class="row" ng-show="sponsors">
+			<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+			</div>
+		</div>
+</section>

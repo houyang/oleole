@@ -1,0 +1,58 @@
+	
+<tr data-ng-repeat="ogame in ogames|filter: filterKeyword | orderBy:sortType:sortReverse ">
+
+	<td> {{$index + 1}}</td>
+
+	<td> <a id="gameTitle" ng-href="/ogames/{{ogame._id}}">{{ogame.title}}</a>  
+	</td>
+	<td> <a   ng-href="/oteams/{{ogame.homeTeam._id}}" ng-show="ogame.homeTeam">
+			<span class="small">
+				{{ogame.homeTeam.shortName}} 
+			</span>
+		</a> 
+	</td>
+	<td> <a ng-href="/oteams/{{ogame.guestTeam._id}}" ng-show="ogame.guestTeam">
+			<span class="small">
+				{{ogame.guestTeam.shortName}} 
+			</span>
+		</a>  
+	</td>
+	<td>{{ogame.homeTeam.homeTeamScore}}
+	</td>
+	<td> {{ogame.guestTeam.guestTeamScore}}
+	</td>
+
+	<td> {{ogame.startDate| date:'yyyy-MM-dd @ h:mma'}}
+	</td>
+	<td><a id="field" ng-href="/ofields/{{ogame.field._id}}"  ng-show="ogame.field">
+			<span class="small">
+				{{ogame.field.name}} 
+			</span>
+		</a>
+	</td>
+ 
+	<td> <a id="profileImg" ng-href="/odivisions/{{ogame.division._id}}"  >
+			<span class="small">
+				{{ogame.division.name}} 
+			</span>
+		</a>  
+	</td> 
+
+	<td> 
+		<span class="badge label label-info"	data-ng-if="ogame.referees"  data-ng-repeat="referee in ogame.referees">
+			{{referee.displayName}}  
+
+		</span>
+	</td> 
+	<td>
+
+		<a class="btn btn-sm" href="/ogames/{{ogame._id}}/edit" >
+			<span class="glyphicon glyphicon-edit"> {{'btEdit'| translate }}</span>
+		</a>
+		<!--a class="btn btn-sm" data-ng-click="recordResult()">
+				<span class="glyphicon glyphicon-pencil"> btResult' | translate }}</span>
+		</a-->
+
+	</td>
+</tr>
+

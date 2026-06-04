@@ -1,0 +1,49 @@
+
+<div class="row">
+
+	<div class="col-xs-12 col-sm-4 col-md-4" ng-show="ogame.imagePath.medium">
+		<h5 class="text-center" >
+			<a id="profileImg" ng-href="/ogames/{{ogame._id}}">
+				<span class="small">
+					<img ng-src="{{ogame.imagePath.medium| trusted}}" class="large-profile-image"
+							 title="{{ogame.name}}" alt="{{ogame.name}}"/>
+				</span>
+			</a>
+		</h5>
+	</div>
+
+	<div class="col-xs-12 col-sm-4 col-md-4">
+		<div ng-include src="'modules/ogames/views/templates/ogame-overview.template.html'">
+    </div>
+	</div>
+	<div class="col-xs-12 col-sm-8 col-md-8" ng-include src="'modules/ogames/views/templates/ogame-data.template.html'">
+	</div>
+
+
+
+	<!-- div class="col-xs-12 col-sm-4 col-md-4">
+	
+			<div class="row">
+					<div ng-include src="'modules/core/views/templates/view-map.template.html'">
+					</div>
+			</div>
+	</div--> 
+</div> 
+
+<div class="row">
+	<div class="col-xs-12 col-sm-12 col-md-12">
+
+		<div class="row">
+			<div class="info-block">
+				<div class="info-text col-xs-12 col-sm-12 col-md-12" style="margin-bottom: 30px; margin-top: 15px;">
+					<p>
+						{{ogame.description}}
+
+					</p>
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+</div>

@@ -1,0 +1,69 @@
+[
+  {
+    "status": "published",
+    "title": " Tournament Agreement", 
+    "summary": "Please respect all of the other players ... ",
+    "content": "The team manager will discuss the problem directly and privately with the player, with the assumption the problem will be corrected immediately", 
+    "contentPath": "",
+    "imagePath": "",
+    "category": "doc",
+    "sourceType": "internal",
+    "source": "",
+    "author": "",
+		"publisherType":"tournament",
+		"tournament":{
+		"$oid": "5633571a922c11ec01091d62"
+	  },
+    "createdDate": {
+      "$date": 1414988020180
+    },
+    "updatedDate": {
+      "$date": 1414988020180
+    }
+  },
+  {
+    "status": "published",
+    "title": "Australia, China sign huge trade deal",
+    "summary": "China has just signed a free trade deal with Australia worth billions of dollars.",
+    "content": "",
+    "contentPath": "http://www.cnn.com/video/data/2.0/video/world/2014/11/17/lok-mckenzie-australia-china-trade-deal.cnn.html",
+    "imagePath": {
+      "small": "http://www.dw.de/image/0,,18068653_303,00.jpg",
+      "medium": "http://www.dw.de/image/0,,18068653_303,00.jpg",
+      "large": "http://www.dw.de/image/0,,18068653_303,00.jpg"
+    },
+    "category": "news",
+    "sourceType": "external",
+    "source": "cnn",
+    "author": "David McKenzie",
+    "createdDate": {
+      "$date": 1414988020180
+    },
+    "updatedDate": {
+      "$date": 1414988020180
+    },
+    "status": "published"
+  },
+  {
+    "status": "published",
+    "title": "高铁列车将实现百分百“中国创造”",
+    "summary": "这是国内首列实现牵引电传动系统和网络控制系统完全自主创新的高速动车组,标志着中国高铁列车核心技术正完成由“国产化”向“自主化”的转变...",
+    "content": "",
+    "contentPath": "http://news.eastday.com/eastday/13news/auto/news/china/u7ai3043204_K4.htmlhigh",
+    "imagePath":{
+      "small": "http://3.bp.blogspot.com/-KM7B_auaBgE/UNr_iYv1v-I/AAAAAAAAAYc/TbxH6EoUYR8/s1600/chinas-high-speed-bullet-trains-at-maintenance-base-in-wuhan.jpg",
+      "medium": "http://3.bp.blogspot.com/-KM7B_auaBgE/UNr_iYv1v-I/AAAAAAAAAYc/TbxH6EoUYR8/s1600/chinas-high-speed-bullet-trains-at-maintenance-base-in-wuhan.jpg",
+      "large": "http://3.bp.blogspot.com/-KM7B_auaBgE/UNr_iYv1v-I/AAAAAAAAAYc/TbxH6EoUYR8/s1600/chinas-high-speed-bullet-trains-at-maintenance-base-in-wuhan.jpg"
+    },
+    "category": "news",
+    "sourceType": "external",
+    "source": "经济日报",
+    "author": "齐慧",
+    "createdDate": {
+      "$date": 1414988020180
+    },
+    "updatedDate": {
+      "$date": 1414988020180
+    }
+  }
+]

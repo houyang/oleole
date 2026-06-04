@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>地址解析</title>
+<style type="text/css">
+*{
+    margin:0px;
+    padding:0px;
+}
+body, button, input, select, textarea {
+    font: 12px/16px Verdana, Helvetica, Arial, sans-serif;
+}
+p{
+    width:603px;
+    padding-top:3px;
+    margin-top:10px;
+    overflow:hidden;
+}
+input#address{
+  width:300px;
+}
+</style>
+<script charset="utf-8" src="http://map.qq.com/api/js?v=2.exp"></script>
+<script>
+var geocoder,map,marker = null;
+var getJsonFromUrl = function() {
+      var query = location.search.substr(1);
+      var result = {};
+      query.split("&").forEach(function(part) {
+        var item = part.split("=");
+        result[item[0]] = decodeURIComponent(item[1]);
+      });
+      return result;
+    };
+    
+var init = function() {
+
+    var params = getJsonFromUrl();
+    var address =  params.address;  
+    if (!address)
+        return;
+
+    var center = new qq.maps.LatLng(39.916527,116.397128);
+    map = new qq.maps.Map(document.getElementById('container'),{
+        center: center,
+        zoom: 15
+    });
+
+    var country = params.country; 
+    country = country ? country : 'CHN';
+
+    var city = params.city; 
+    city = city ? city : '北京市';
+
+
+
+    geocoder = new qq.maps.Geocoder({
+        complete : function(result){
+            map.setCenter(result.detail.location);
+            var marker = new qq.maps.Marker({
+                map:map,
+                position: result.detail.location
+            });
+        }
+    }); 
+    document.getElementById("address").value = address;
+    geocoder.getLocation(address);
+    
+}
+
+function codeAddress() {
+    var address = document.getElementById("address").value;
+    geocoder.getLocation(address);
+}
+</script>
+</head>
+<body onload="init()">
+<div hidden>
+<input id="address" type="textbox" value="中国,北京市">
+<button onclick="codeAddress()">search</button>
+</div>
+<div style="width:603px;height:300px" id="container"></div> 
+</body>
+</html>

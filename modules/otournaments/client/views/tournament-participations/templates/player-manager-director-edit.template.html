@@ -1,0 +1,126 @@
+<div class="form-group col-xs-12 col-sm-6 col-md-6">
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12">
+			<label class="col-xs-4 col-sm-4 col-md-4 control-label">{{'Name'| translate }}</label>
+
+			<div class="col-md-8 controls">
+				{{tournamentPlayer.firstName}}, 
+				{{tournamentPlayer.lastName}}
+
+			</div>
+    </div>
+	</div>
+ 
+	<div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+			<label class="col-xs-4 col-sm-4 col-md-4 control-label">{{'DOB'| translate }}</label>
+			<div class="col-md-8 controls">
+				<p class="input-group"> 
+					<input type="text" class="form-control" datetime-picker="yyyy-MM-dd" name="dob" ng-model="tournamentPlayer.birthday" enableTime="false" is-open="dt.datePickerOpened" max-date="dt.maxDate"  min-date="dt.minDate" init-date="dt.maxDate" datepicker-options="dt.dateOptions" date-disabled="dt.disabled(date, mode)" ng-required="true" />
+					<span class="input-group-btn">
+						<button type="button" class="btn btn-default" ng-click="dt.openDatePicker($event)">
+							<i class="glyphicon glyphicon-calendar"></i></button>
+					</span> 
+				</p>
+				<span class="text-danger" ng-show="otournamentPlayerForm.dob.$error.required" ><br>{{'deDobRequired'| translate}}.</span>
+				<span ng-show="otournamentPlayerForm.dob.$error.invalid">{{"de_date_invalid" | translate}}</span>
+
+			</div>
+
+    </div>
+	</div>
+ 
+<!--div class="form-group">
+
+    <div class="col-xs-12 col-sm-6  col-md-6">
+        <label for="height" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lHeight' | translate }}</label>
+
+        <div class="col-md-8 controls">
+            <input type="number" id="height" name="height" class="form-control" data-ng-model="tournamentPlayer.height"
+								 placeholder="{{'iHeight'| translate }}" ng-min="80" ng-max="250"/>
+					<br/>
+
+					<div data-ng-show="editPlayerInfoForm.height.$invalid && editPlayerInfoForm.height.$touched" class="alert alert-danger">
+						<span data-ng-show="editPlayerInfoForm.height.$invalid">{{'eInvalidData'| translate}}</span>
+					</div>
+        </div>
+ 
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="weight" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lWeight' | translate }}</label>
+
+        <div class="col-md-8 controls">
+					 <input id="weight" type="number" name="weight" class="form-control" data-ng-model="tournamentPlayer.weight" 
+								 placeholder="{{'iWeight'| translate }}" ng-min="30" ng-max="200">  
+						<br/>
+
+					<div data-ng-show="editPlayerInfoForm.weight.$invalid && editPlayerInfoForm.weight.$touched" class="alert alert-danger">
+						<span data-ng-show="editPlayerInfoForm.weight.$invalid">{{'eInvalidData'| translate}}</span>
+					</div>
+        </div>
+    </div>
+</div -->  
+	<div class="row">
+		<div class="col-xs-12 col-sm-12  col-md-12">
+				<label for="idType" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lIdType'| translate }}</label>
+
+				<div class="col-md-8 controls">
+					<select class="form-control" id="idType" data-ng-model="tournamentPlayer.idType">
+						<option data-ng-repeat="idType in ['DL', 'PP', 'SI', 'CI', 'OI']" value="{{idType}}">
+							{{'vIdType' + idType|translate}}
+						</option>
+					</select>
+
+				</div>
+		</div>
+		</div>  
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12">
+				<label for="idLast" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lIdLast'| translate }}</label>
+
+				<div class="col-md-8 controls">
+					<input  id="idLast" type="text" name="idLast" class="form-control" data-ng-model="tournamentPlayer.idLast" maxlength="4">
+
+				</div>
+		</div>
+	</div> 
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12">
+			<label for="jerseyNumber" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'jerseynumber'| translate }}</label>
+
+			<div class="col-md-8 controls">
+				<input  id="jerseyNumber" type="number" name="jerseyNumber" class="form-control" data-ng-model="tournamentPlayer.jerseyNumber">
+
+			</div>
+		</div> 
+	</div>
+	<div class="row">
+			<div class="col-xs-12 col-sm-12 col-md-12">
+			<label for="tournamentPlayerNumber" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'tournamentPlayerNumber'| translate }}</label>
+
+			<div class="col-md-8 controls">
+				<input  id="tournamentPlayerNumber" type="text" name="tournamentPlayerNumber" class="form-control" data-ng-model="tournamentPlayer.tournamentPlayerNumber" maxlength="50">
+
+			</div>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12">
+			<label for="memo" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'memo'| translate }}</label>
+
+			<div class="col-xs-8 col-sm-8 col-md-8 controls">
+				<textarea  id="memo" name="memo" class="form-control" data-ng-model="tournamentPlayer.memo" maxlength="200"></textarea>
+			</div>
+		</div>
+	</div>
+</div> 
+		<div class="col-xs-12 col-sm-6 col-md-6">
+			<div class="row center-block text-center">
+			<a ui-sref="oplayers.viewbyUserId({userId: tournamentPlayer.user._id})">
+				<img alt="{{tournamentPlayer.displayName}}" title="{{tournamentPlayer.displayName}}" class="large-profile-image"  ng-src="{{tournamentPlayer.imagePath.large}}"/>
+			</a>
+			</div>
+		</div>
+	 
+</div>

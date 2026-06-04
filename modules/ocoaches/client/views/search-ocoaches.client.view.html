@@ -1,0 +1,49 @@
+<section data-ng-controller="OcoachesController" ng-init="search()">
+    <div class="page-header">
+        <h4>{{'hAllCoaches' | translate}} </h4>
+    </div>
+	
+    <form data-ng-submit="search()" novalidate>
+
+        <div ng-include src="'modules/core/views/templates/search-box-only.template.html'">
+        </div>
+        <!-- div class="form-group" ng-show="adv.showAdvSearch">
+            <div ng-include src="'modules/core/views/templates/location-search.template.html'"></div>
+        </div -->
+
+    </form>
+
+    <br>
+    <div class="row text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-8">
+            <h5>
+                {{'lFoundCoaches' |translate}} &nbsp;<span class="badge badge-default">{{pagination.totalItems}}</span>
+            </h5>
+
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-4">
+            <pagination items-per-page="pagination.perPage" total-items=" pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+        </div>
+    </div>
+
+    <div class="col-xs-12 col-sm-6 col-md-4" data-ng-repeat="ocoach in coaches">
+        <div ng-include src="'modules/ocoaches/views/templates/ocoach-overview.template.html'">
+        </div>
+    </div>
+
+    <div data-ng-show="coaches.length === 0">
+        <div class="alert alert-info"><h5>{{'no_coach_found' |translate}}</h5></div>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-8">
+
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-4">
+            <pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+        </div>
+    </div>
+</section>

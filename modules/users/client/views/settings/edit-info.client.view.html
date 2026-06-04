@@ -1,0 +1,22 @@
+<section class="row" data-ng-controller="SettingsController" data-ng-init="initProfile()">
+ 	<div class="page-header">
+		<h4 class="col-md-12 text-center">{{'personal_information_header' | translate }}</h4>
+ 
+		<p class="text-center small">{{'personal_information_desc' | translate }} </p>
+ 	</div>
+ 	
+	<div class="row  text-center">
+	        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	</div>
+  	<form name="editUserInfoForm" data-ng-submit="updateUserProfile(editUserInfoForm.$valid, false)" class="form-horizontal" autocomplete="off">
+        <div data-ng-include="'modules/users/views/settings/templates/edit-info.template.html'"></div>
+        <div class="row">
+            <div class="text-center form-group">
+                <button type="submit" ng-click ="submitted=true" class="btn-app btn-circle btn btn-large btn-primary">
+                    {{'Save' | translate }}</button>
+                <a type="btn" ui-sref="myhome" class="btn btn-large btn-primary">{{'Cancel' | translate }}</a>
+            </div>
+        </div>
+	</form>	
+
+</section>

@@ -1,0 +1,33 @@
+<section data-ng-controller="OgameController" data-ng-init="loadEditForm()">
+	<div data-ng-include="'modules/ogames/views/templates/ogame-breadcrumb.template.html'"></div>
+	<!-- div class="page-header">
+		<h4>{{"hEditGame"| translate}}</h4>
+	</div-->
+	<form name="ogameForm" data-ng-submit="update()" class="form-horizontal" role="form">
+		<div class="col-xs-12 col-sm-12 col-md-12">
+			<div class="row  text-center">
+				<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+			</div>
+			<div ng-include src="'modules/ogames/views/templates/ogame-edit.template.html'"></div>
+
+			<div class="form-group">
+				<div class="col-xs-12 col-sm-12 col-md-12 text-center center-block">
+					<button data-ng-disabled="ogameForm.$invalid" type="submit" class="btn btn-large btn-primary"
+									tabindex=101>
+						{{'btUpdate'| translate}}
+					</button>
+					<a ui-sref="photos.create" class="btn btn-large btn-primary" tabindex=102>
+						{{'muSetAvatar'| translate}}
+					</a>
+					
+					<a class="btn btn-large btn-primary" ng-click="remove()" >
+						{{'btDelete' | translate }}
+					</a>	
+					<a class="btn btn-default" type="button" ng-click="cancel();">
+							{{'btCancel' | translate }}
+					</a>
+				</div>
+			</div>
+		</div>
+	</form>
+</section>

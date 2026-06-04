@@ -1,0 +1,35 @@
+<section data-ng-controller="OteamController" data-ng-init="newTeam()">
+	<div class="row">
+	<ol class="breadcrumb">
+            <li><a data-ui-sref="oteams.myManagedTeams">{{'mTeamsManaged' | translate}}</a></li>
+            <li>{{"hTeamAdd"| translate}}</li>
+           
+        </ol> 
+	</div>  
+	  
+	<alert type="warning" data-ng-hide="authentication.isManager()">{{'iTeamManagerRolerRequired'|translate}}
+			<a type="button" class="btn btn-primary" ui-sref="settings.roles" >{{'btEnableRole' | translate}}</a>
+	</alert>
+	 
+    <!-- div class="page-header">
+        <h4>{{"hTeamAdd"| translate}}</h4>
+    </div-->
+    <form name="oteamForm" data-ng-submit="create()" class="form-horizontal" role="form">
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <div ng-include src="'modules/oteams/views/templates/oteam-edit.template.html'">
+            </div>
+
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 text-center center-block">
+                    <button data-ng-disabled="oteamForm.$invalid ||!authentication.user || !authentication.isManager()" type="submit" class="btn btn-large btn-primary"
+                            tabindex=101>
+                        {{'btOk' | translate}}
+                    </button>
+                    <a class="btn btn-default" type="button" ng-click="cancel();">
+                        {{'btCancel' | translate }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>

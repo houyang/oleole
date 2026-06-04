@@ -1,0 +1,26 @@
+<section class="content" data-ng-controller="OfieldController" data-ng-init="searchFields()">
+	
+         
+    <div class="page-header">
+        <h4>{{'hFieldManaged' | translate}}</h4>
+    </div>
+		<div class="row ">
+
+				<span data-ng-show="authentication.user" class="pull-right">
+            <a class="btn btn-sm" data-ui-sref="ofields.create">
+                <span class="glyphicon glyphicon-plus" > {{"btAdd" | translate}}</span>
+            </a>
+				</span>
+		</div>
+    <div class="form-group" >
+        <div class="col-xs-12 col-sm-6 col-md-6" data-ng-repeat="ofield in ofields">
+            <div ng-include src="'modules/ofields/views/templates/ofield-overview.template.html'">
+            </div> 
+        </div>
+        <div data-ng-show="ofields.length === 0">
+            <div class="alert alert-info"><h5>{{'no_ofield_found' |translate}}</h5></div>
+        </div>
+
+    </div>
+
+</section>

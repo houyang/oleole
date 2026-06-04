@@ -1,0 +1,42 @@
+{
+  "referee401": {
+    "displayName": "Test referee 401",
+    "defaultRole": "referee",
+    "roles":["user", "referee"],
+    "email": "referee401@gmail.com",
+    "username": "referee401",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "referee402": {
+    "displayName": "Test referee 402",
+    "defaultRole": "referee",
+    "roles":["user", "referee"],
+    "email": "referee402@gmail.com",
+    "username": "referee402",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "referee403": {
+    "displayName": "Test referee 403",
+    "defaultRole": "referee",
+    "roles":["user", "referee"],
+    "email": "referee403@gmail.com",
+    "username": "referee403",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "referee404": {
+    "displayName": "Test referee 404",
+    "defaultRole": "referee",
+    "roles":["user", "referee"],
+    "email": "referee404@gmail.com",
+    "username": "referee404",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  }
+}

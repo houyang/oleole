@@ -1,0 +1,113 @@
+
+<div class="col-xs-12 col-sm-6 col-md-6">			 
+	<ul class="list-group">
+
+
+		<li class="list-group-item text-center">
+
+			<a id="homeTeam" ng-href="/oteams/{{ogame.homeTeam._id}}" class="pull-left">
+				<span class="small">
+					<img ng-src="{{ogame.homeTeam.imagePath.small| trusted}}" class="header-profile-image"
+							 title="{{ogame.homeTeam.name}}" alt="{{ogame.homeTeam.name}}"/>
+				</span>
+			</a> 
+			{{ogame.homeTeam.shortName || ogame.homeTeam.name ||' '}}
+		</li>
+
+		<li class="list-group-item">
+			<span class="glyphicon glyphicon-globe">{{'Coaches'|translate}}</span>
+			<span class="badge label label-info"  data-ng-if="ogame.homeTeam"  data-ng-repeat="coach in ogame.homeTeam.coaches">
+				{{coach.displayName}}  
+
+			</span>
+		</li>
+		<li class="list-group-item">
+			<span class="glyphicon glyphicon-user">{{'Players'|translate}}</span>
+			<span class="badge label label-info"
+						data-ng-if="ogame.htPlayeds"  data-ng-repeat="player in ogame.htPlayeds">
+				{{player.displayName}}  
+
+			</span> 
+		</li>
+		<li class="list-group-item">
+			<span class="glyphicon glyphicon-record">{{'goalCount'|translate}}</span>
+			<span 
+						ng-if="ogame.goalRecords"   data-ng-repeat="goal in ogame.goalRecords">
+			  
+				<span class="badge label label-info" ng-if="goal.team === 'H'">{{goal.player.displayName}}  </span>
+
+			</span>
+		</li>
+		<li class="list-group-item"> 
+			<span class="glyphicon glyphicon-alert">{{'yellowCount'|translate}}</span>
+			<span  
+						data-ng-if="ogame.yellowRecords"   data-ng-repeat="yc in ogame.yellowRecords">
+				
+				<span class="badge badge-yellow label label-info" ng-if="yc.team === 'H'">{{yc.player.displayName}}   </span>
+			</span>
+		</li>
+		<li class="list-group-item">
+			<span class="glyphicon glyphicon-ban-circle">{{'redCount'|translate}}</span>
+			<span   data-ng-if="ogame.redRecords"  data-ng-repeat="rc in ogame.redRecords">
+				 
+			<span class="badge badge-red label label-info" ng-if="rc.team === 'H'">{{rc.player.displayName}}   </span>
+			
+			</span>
+		</li>
+	</ul>
+</div>
+<div class="col-xs-12 col-sm-6 col-md-6">
+
+	<ul class="list-group">
+
+		<li class="list-group-item text-center">
+
+			<a id="guestTeam" ng-href="/oteams/{{ogame.guestTeam._id}}" class="pull-left">
+				<span class="small">
+					<img ng-src="{{ogame.guestTeam.imagePath.small| trusted}}" class="header-profile-image"
+							 title="{{ogame.guestTeam.name}}" alt="{{ogame.guestTeam.name}}"/>
+				</span>
+			</a>
+			{{ogame.guestTeam.shortName || ogame.guestTeam.name || ' '}}	
+		</li>
+		<li class="list-group-item">
+			<span class="glyphicon glyphicon-globe">{{'Coaches'|translate}}</span>
+			<span class="badge label label-info"
+						data-ng-if="ogame.guestTeam"  data-ng-repeat="coach in ogame.guestTeam.coaches">
+				{{coach.displayName}}  
+
+			</span> 
+		</li>
+		<li class="list-group-item">
+			<span class="glyphicon glyphicon-user">{{'Players'|translate}}</span>
+			<span  
+						data-ng-if="ogame.htPlayeds" data-ng-repeat="player in ogame.gtPlayeds">
+				{{player.displayName}}  
+			</span>
+		</li>
+		<li class="list-group-item">
+			<span class="glyphicon glyphicon-record">{{'goalCount'|translate}}</span>
+			<span 
+						ng-if="ogame.goalRecords"   data-ng-repeat="goal in ogame.goalRecords">
+				<span class="badge label label-info" ng-if="goal.team === 'G'">{{goal.player.displayName}}  </span>
+			</span>
+		</li>
+		<li class="list-group-item"> 
+			<span class="glyphicon glyphicon-alert">{{'yellowCount'|translate}}</span>
+			<span  
+						data-ng-if="ogame.yellowRecords"   data-ng-repeat="yc in ogame.yellowRecords">
+				
+				<span class="badge badge-yellow label label-info" ng-if="yc.team === 'G'">{{yc.player.displayName}}   </span>
+			</span>
+		</li>
+		<li class="list-group-item">
+			<span class="glyphicon glyphicon-ban-circle">{{'redCount'|translate}}</span>
+			<span   data-ng-if="ogame.redRecords"  data-ng-repeat="rc in ogame.redRecords">
+		  
+			<span class="badge badge-red label label-info" ng-if="rc.team === 'G'">{{rc.player.displayName}}   </span>
+			
+			</span>
+		</li>
+	</ul>
+
+</div>

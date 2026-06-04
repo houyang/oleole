@@ -1,0 +1,62 @@
+ <section class="row" data-ng-controller="SettingsController" ng-init="initializeChangeEmail()">
+	<div class="page-header">
+		<h4 class="col-md-12 text-center">{{'email_setting_header' | translate }}</h4>
+		<p class="text-center small">{{'email_setting_desc' | translate }} </p>
+	</div>
+	<div class="col-xs-offset-2 col-xs-8 col-md-offset-2 col-md-8">
+		<form ng-submit="requestEmailVerificationToken(changeEmailForm.$valid)" class="signin form-horizontal" autocomplete="off" name="changeEmailForm" novalidate>
+			<fieldset>
+
+				<div class="form-group" ng-show="currentEmail">
+					<label for="currentEmail" class="col-sm-4 control-label">{{'Current Email Address' | translate }}</label>
+					<div class="col-sm-6">
+						<input type="email" id="currentEmail" disabled="true" name="currentEmail" class="form-control" data-ng-model="currentEmail" placeholder="{{'Current Email Address' | translate }}">
+					</div>
+                    <div class="col-sm-2">
+                        <span class="glyphicon glyphicon-ok" ng-show="user.isEmailVerified" aria-hidden="true" title="{{'email_verified'|translate}}"></span>
+                        <span class="glyphicon glyphicon-remove" ng-hide="user.isEmailVerified" aria-hidden="true" title="{{'email_not_verified'|translate}}"></span>
+                        <a class="btn btn-sm btn-primary" ng-hide="user.isEmailVerified" ng-click="resendVerificationEmail()">{{"btn_resend_verification_email" | translate}}</a>
+                    </div>
+                </div>
+
+				<div class="form-group">
+					<label for="email" class="col-sm-4 control-label">{{'New Email Address' | translate }}</label>
+					<div class="col-sm-6">
+						<input type="email" id="email" name="email" class="form-control" data-ng-model="email" placeholder="{{'New Email Address' | translate }}" data-bv-emailaddress-message="The value is not a valid email address" required>
+					</div>
+                    <div class="col-sm-offset-4 col-sm-8" ng-show="changeEmailForm.$submitted || changeEmailForm.email.$invalid && changeEmailForm.email.$dirty">
+                        <span class="text-warning" ng-show="changeEmailForm.email.$error.required">{{'deEmailRequired' | translate}}.</span>
+                        <span class="text-warning" ng-show="changeEmailForm.email.$error.email">{{'deEmailError' | translate}}.</span>
+                    </div>
+				</div>
+                <div class="form-group" ng-show="user.provider=='local'">
+                    <label for="password" class="col-sm-4 control-label">{{'l_site_pwd' | translate }}</label>
+                    <div class="col-sm-6">
+                        <input type="password" id="password" name="password" class="form-control" data-ng-model="password" placeholder="{{'dhPassword' | translate }}">
+                    </div>
+                    <div class="col-sm-offset-4 col-sm-8" ng-show="changeEmailForm.$submitted">
+                        <span class="text-warning" ng-show="passwordError">{{'dePasswordRequired' | translate}}.</span>
+                    </div>
+                </div>
+
+                <div class="text-center form-group">
+                    <button  class="btn btn-primary " type="submit">{{'Request verification key' | translate}}</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="verificationToken" class="col-sm-4 control-label">{{'Verification Key' | translate }}</label>
+                    <div class="col-sm-6">
+                        <input type="text" id="verificationToken" name="verificationToken" class="form-control" data-ng-model="verificationToken" placeholder="{{'Input verification key' | translate }}">
+                    </div>
+                </div>
+                <div class="text-center form-group">
+                    <a ng-click="updateEmail()" class="btn btn-primary">{{'Submit' | translate }}</a>
+                    <a type="btn" ui-sref="myhome" class="btn btn-default">{{'Cancel' | translate}}</a>
+                </div> 
+                <div class="row  text-center">
+                    <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+                </div> 
+			</fieldset>
+		</form>
+	</div>
+</section>

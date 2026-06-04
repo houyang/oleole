@@ -1,0 +1,58 @@
+ 
+	<div class="btn-toolbar pull-right" role="toolbar" >
+ <div class="btn-group">
+		<div class="btn-group" role="group" >
+			<a  class="btn btn-large" data-ui-sref="otournaments.games({tournamentId: otournament._id})">
+				<span class="glyphicon glyphicon-record"> {{"Games"| translate}}</span>
+			</a></div>
+
+		<div class="btn-group" role="group" >
+			<a  class="btn  btn-large" data-ui-sref="otournaments.standings({tournamentId: otournament._id})">
+				<span class="glyphicon glyphicon-sort"> {{"btTStandings"| translate}}</span>
+			</a>
+		</div>
+    <div class="btn-group" role="group" >
+			<a  class="btn btn-large" data-ui-sref="otournaments.teams({tournamentId: otournament._id})">
+				<span class="glyphicon glyphicon-subscript"> {{"Teams"| translate}}</span>
+			</a> 
+		</div>
+	  <div class="btn-group" role="group" >
+		
+			<a  class="btn btn-large" data-ui-sref="otournaments.edocs({tournamentId: otournament._id})">
+				<span class="glyphicon glyphicon-link"> {{"btInformation"| translate}}</span>
+			</a> 
+		</div>
+	  
+		<div class="btn-group" role="group" >
+			<a  class="btn btn-large" data-ui-sref="otournaments.divisions({tournamentId: otournament._id})">
+				<span class="glyphicon glyphicon-list"> {{"Divisions"| translate}}</span>
+			</a>
+
+		</div>
+
+		<div class="btn-group" role="group" >
+			<a  class="btn  btn-large" data-ui-sref="otournaments.playerStandings({tournamentId: otournament._id})">
+				<span class="glyphicon glyphicon-sort"> {{"btPStandings"| translate}}</span>
+			</a>
+		</div>
+
+		<div class="btn-group" role="group" >
+			<a  class="btn btn-large" data-ui-sref="otournaments.search-players({tournamentId: otournament._id})">
+				<span class="glyphicon glyphicon-user"> {{"Players"| translate}}</span>
+			</a> 
+		</div>
+
+		<div class="btn-group" role="group" >
+			<a  class="btn btn-large" data-ui-sref="otournaments.referees({tournamentId: otournament._id})">
+				<span class="glyphicon glyphicon-flag"> {{"Referees"| translate}}</span>
+			</a>
+		</div>
+
+
+		<div class="btn-group" role="group"  data-ng-show="authentication.user && authentication.isManager() && otournament.signupType === 'O'">
+			<a  class="btn btn-large" data-ui-sref="otournaments.apply({tournamentId: otournament._id})">
+				<span class="glyphicon glyphicon-pencil" > {{"btSignup"| translate}}</span>
+			</a>
+		</div>
+ </div>
+	</div> 

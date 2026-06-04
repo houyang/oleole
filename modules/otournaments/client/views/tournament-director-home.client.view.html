@@ -1,0 +1,47 @@
+<section data-ng-controller="OtournamentsController" data-ng-init="viewTournament()">
+	
+<div class="page-header">
+	<div class="row text-center">
+
+		<h3>{{otournament.title}}
+			<span class="col-xs-4 col-sm-2 col-md-2 text-center pull-right">
+				<span class="small">
+					<img src="{{qrCodePath}}" alt="QR Code"/>
+				</span>
+			</span>
+		</h3>
+	</div>
+
+</div>
+	
+<div class="row text-center">
+
+	<div class="text-center " data-ng-include="'modules/otournaments/views/templates/otournament-director-footer.template.html'"></div>	
+</div>
+	
+ <div class="row">
+	<div class="col-xs-12 col-sm-4 col-md-4 text-center">
+		<div class="row">
+			<img src="{{otournament.imagePath.large||'img/tournaments/tournament_a192.jpg'}}" class="large-profile-image" alt=""/>
+		</div>
+		<div class="row text-center" ng-show ="otournament.agreementLink">
+			<span class="text-center">
+				<a ng-href="{{otournament.agreementLink}}" target="terms" >
+					{{'lAgreementLink'| translate}} 
+				</a>
+			</span> 
+		</div>  
+	</div>
+	<div class="col-xs-12 col-sm-4 col-md-4">
+		<div data-ng-include="'modules/otournaments/views/templates/info-otournament.template.html'"></div>
+	</div>
+	<div class="col-xs-12 col-sm-4 col-md-4">
+		<div data-ng-include="'modules/otournaments/views/templates/statistics-otournament.template.html'"></div>
+	</div>
+</div>
+	
+<div class="row" ng-show="sponsors">
+	<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+	</div>
+</div> 
+</section>

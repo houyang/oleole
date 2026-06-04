@@ -1,0 +1,159 @@
+
+<div class="form-group" ng-show ="pageName === 'edocs.create'">
+    
+    <div class="col-md-6">
+    
+        <label for="sourceType" class="col-md-4 control-label">{{'lSourceType' | translate }}</label>
+        <div class="col-md-8">
+            <select id="sourceType" class="form-control" data-ng-model="edoc.sourceType"> 
+                <option value="internal">{{'vInternalPage' | translate}}</option>
+                <option value="external">{{'vExternalLink' | translate}}</option>
+            </select>
+        </div> 
+    </div>
+
+    <div class="col-md-6" ng-show ="edoc.sourceType === 'external'">
+
+        <label for="contentType" class="col-md-4 control-label">{{'edoc.contentType' | translate }}</label>
+        <div class="col-md-8">
+            <select id="contentType" class="form-control" data-ng-model="edoc.contentType">
+                <option value="doc">{{'vEdocContentTypedoc' | translate}}</option>
+                <option value="video">{{'vEdocContentTypevideo' | translate}}</option>
+                <option value="audio">{{'vEdocContentTypeaudio' | translate}}</option>
+                <option value="image">{{'vEdocContentTypeimage' | translate}}</option>
+            </select>
+        </div>
+
+    </div>
+</div>
+
+<div class="row" ng-hide="pageName === 'edocs.create'">
+    <div class="col-md-6 form-group" >
+        <label class="col-sm-4 control-label">{{'Status' | translate }}</label>
+        <div class="col-sm-8">
+            <label class="radio-inline"> <input type="radio" ng-model="edoc.status" name="status" id="draft" value="draft" checked> {{'vDraft' | translate}} </label>
+            <label class="radio-inline"> <input type="radio" ng-model="edoc.status" name="status" id="published" value="published" checked> {{'vPublished' | translate}} </label>
+            <label class="radio-inline"> <input type="radio" ng-model="edoc.status" name="status" id="inactive" value="inactive" checked> {{'vInactive' | translate}} </label>
+        </div>
+    </div>
+    <div class="col-md-6 form-group">
+        <label class="col-sm-4 control-label">{{'lPromote' | translate }}</label>
+        <div class="col-sm-8">
+            <label class="radio-inline"> <input type="radio" ng-model="edoc.ranking" name="ranking" id="ranking0" value=0 checked> {{'vRegular' | translate}} </label>
+            <label class="radio-inline"> <input type="radio" ng-model="edoc.ranking" name="ranking" id="ranking1" value=100 checked> {{'vTop' | translate}} </label>
+        </div>
+    </div>    
+</div>
+
+
+<div class="form-group">
+	<div class="col-md-6">
+        <label for="type" class="col-md-4 control-label">{{'lDocCategory' | translate }}</label>
+        <div class="col-md-8">
+            <select id="type" class="form-control" data-ng-model="edoc.category">
+                <option value="news">{{'vNews' | translate}}</option>
+                <option value="doc">{{'vDoc' | translate}}</option>
+                <option value="story">{{'vStory' | translate}}</option>
+            </select>
+        </div>
+    </div>    
+
+    <div class="col-xs-12 col-sm-6 col-md-6" data-ng-show = "false">
+        <label for="serviceType" class="col-md-4 control-label">{{'l_s_area' | translate }}</label>
+
+        <div class="col-md-8 controls">
+
+            <select id="serviceType" name="serviceType" class="form-control" data-ng-model="edoc.serviceType" data-ng-options="service | translate for service in vServiceCodeNames">
+                
+            </select>
+  
+
+        </div>
+    </div>   
+	
+    <div class="col-md-6">
+        <label for="author" class="col-md-4 control-label">{{'lAuthor' | translate }}</label>
+        <div class="col-md-8">
+            <input type="text" id="author" name="author" class="form-control" data-ng-model="edoc.author" placeholder="{{'Name' | translate }}">
+        </div>
+    </div>
+	 
+</div>
+
+<div class="form-group required">
+    <div class="col-md-12">
+        <label for="title" class="col-md-2 control-label">{{'Title' | translate }}</label>
+        <div class="col-md-10">
+            <input type="text" id="title" name="title" class="form-control" data-ng-model="edoc.title" placeholder="{{'Title' | translate }}" required>
+        </div>
+    </div>
+    <div class="col-md-offset-2 col-md-10" ng-show="edocForm.$submitted || edocForm.title.$invalid && edocForm.title.$dirty">
+        <span class="text-warning" ng-show="edocForm.title.$error.required">{{'edoc.title.required' | translate}}</span>
+    </div>
+</div>
+
+<div class="form-group required"  data-ng-hide="edoc.sourceType === 'internal'">
+    
+    <div class="col-md-12">
+        <label for="contentPath" class="col-md-2 control-label">{{'lContentPath' | translate }}</label>
+        <div class="col-md-10">
+            <input type="text" id="contentPath" name="contentPath" class="form-control" data-ng-model="edoc.contentPath" placeholder="{{'http:///www.' | translate }}">
+        </div>
+        <div class="col-md-offset-2 col-md-10" ng-show="edocForm.$submitted">
+            <span class="text-warning" ng-show="edoc.sourceType === 'external' && !edoc.contentPath">{{'edoc.contentPath.required' | translate}}</span>
+        </div>
+    </div>
+</div>
+
+<div class="form-group">
+    <div class="col-md-12">
+        <label for="imgPath" class="col-md-2 control-label">{{'lImagePath' | translate }}</label>
+        <div class="col-md-10">
+            <input type="text" id="imgPath" name="imgPath" class="form-control" data-ng-model="edoc.imagePath.medium" placeholder="{{'http://www.... ' | translate }}">
+        </div>
+    </div>
+ 
+</div>
+
+<div class="form-group" ng-show ="edoc.sourceType === 'external'">
+    <div class="col-md-12">
+        <label for="source" class="col-md-2 control-label">{{'lSource' | translate }}</label>
+        <div class="col-md-10">
+            <input type="text" id="source" name="source" class="form-control" data-ng-model="edoc.source" placeholder="{{'lContentFrom' | translate }}">
+        </div>
+    </div>
+
+</div>
+
+<div class="form-group">
+    <div class="col-md-12">
+        <label   class="col-md-2 control-label">{{'lTags' | translate }}</label>
+        <div class="col-md-10">
+            <tags-input id="tags" data-ng-model="edoc.tags"></tags-input>
+        </div>
+    </div>
+	 
+</div>
+
+<div class="form-group">
+    <div class="col-md-12">
+        <label for="summary" class="col-md-2 control-label">{{'lSummary' | translate }}</label>
+        <div class="col-md-10">
+            <input type="text" id="summary" name="summary" rows="3"  class="form-control" data-ng-model="edoc.summary" placeholder="{{'...' | translate }}">
+        </div>
+    </div>
+</div>
+
+
+<div class="form-group" data-ng-show="edoc.sourceType === 'internal'">
+    <div class="col-md-12" >
+        <label for="content" class="col-md-2 control-label">{{'lContent' | translate }}</label>
+        <div class="col-md-10">
+            <textarea id="content" cols="8" rows="6"  name="content" class="form-control" data-ng-model="edoc.content" placeholder="{{'...' | translate }}"></textarea>
+        </div>
+        <div class="col-md-offset-2 col-md-10" ng-show="edocForm.$submitted">
+            <span class="text-warning" ng-show="edoc.sourceType == 'internal' && !edoc.content">{{'edoc.content.required' | translate}}</span>
+        </div>
+    </div> 
+</div>
+ 

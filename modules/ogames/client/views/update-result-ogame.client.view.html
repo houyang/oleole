@@ -1,0 +1,129 @@
+<section data-ng-controller="OgameController" data-ng-init="initUpdateResult()">
+    <div data-ng-include="'modules/ogames/views/templates/ogame-breadcrumb.template.html'"></div>
+    <div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6 form-group">
+					<label for="homeTeam" class="col-md-4 control-label">{{'lHomeTeam' | translate }}</label>
+					<div class="col-md-8">
+											{{ogame.homeTeam.name}} 
+					</div>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-6 form-group">
+					<label for="guestTeam" class="col-md-4 control-label">{{'lGuestTeam' | translate }}</label>
+					<div class="col-md-8"> 
+											{{ogame.guestTeam.name}} 
+					</div>
+			</div>
+		</div> 
+		<form name="ogameResultForm" data-ng-submit="updateResult()" class="form-horizontal" role="form">
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <div class="row  text-center">
+                <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+                    <label for="homeTeamScore" class="col-md-4 control-label">{{'homeTeamScore' | translate }}</label>
+
+                    <div class="col-md-8">
+                        <input type="number" id="homeTeamScore" name="homeTeamScore" class="form-control" data-ng-model="ogame.homeTeamScore"
+                               placeholder="{{'homeTeamScore' | translate }}" ng-change="defaultPoints()" required data-ng-maxlength="50"/>
+                        <br/>
+
+                        <div data-ng-show="ogameResultForm.homeTeamScore.$invalid && ogameResultForm.homeTeamScore.$touched" class="alert alert-danger">
+                            <span ng-show="ogameResultForm.homeTeamScore.$error.required">{{'deFieldRequired' | translate}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+                    <label for="guestTeamScore" class="col-md-4 control-label">{{'guestTeamScore' | translate }}</label>
+
+                    <div class="col-md-8">
+                        <input type="number" id="guestTeamScore" name="guestTeamScore" class="form-control" data-ng-model="ogame.guestTeamScore"
+                               placeholder="{{'guestTeamScore' | translate }}" ng-change="defaultPoints()" required data-ng-maxlength="50"/>
+                        <br/>
+
+                        <div data-ng-show="ogameResultForm.guestTeamScore.$invalid && ogameResultForm.guestTeamScore.$touched" class="alert alert-danger">
+                            <span ng-show="ogameResultForm.guestTeamScore.$error.required">{{'deFieldRequired' | translate}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+                    <label for="homeTeamPoint" class="col-md-4 control-label">{{'homeTeamPoint' | translate }}</label>
+
+                    <div class="col-md-8">
+                        <input type="number" id="homeTeamPoint" name="homeTeamPoint" class="form-control" data-ng-model="ogame.homeTeamPoint"
+                               placeholder="{{'homeTeamPoint' | translate }}" required data-ng-maxlength="50"/>
+                        <br/>
+
+                        <div data-ng-show="ogameResultForm.homeTeamPoint.$invalid && ogameResultForm.homeTeamPoint.$touched" class="alert alert-danger">
+                            <span ng-show="ogameResultForm.homeTeamPoint.$error.required">{{'deFieldRequired' | translate}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+                    <label for="guestTeamPoint" class="col-md-4 control-label">{{'guestTeamPoint' | translate }}</label>
+
+                    <div class="col-md-8">
+                        <input type="number" id="guestTeamPoint" name="guestTeamPoint" class="form-control" data-ng-model="ogame.guestTeamPoint"
+                               placeholder="{{'guestTeamPoint' | translate }}" required data-ng-maxlength="50"/>
+                        <br/>
+
+                        <div data-ng-show="ogameResultForm.guestTeamPoint.$invalid && ogameResultForm.guestTeamPoint.$touched" class="alert alert-danger">
+                            <span ng-show="ogameResultForm.guestTeamPoint.$error.required">{{'deFieldRequired' | translate}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="row">
+
+                    <div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+                        <label for="actualMinutes" class="col-md-4 control-label">{{'actualMinutes' | translate }}</label>
+
+                        <div class="col-md-8">
+                            <input type="number" id="actualMinutes" name="actualMinutes" class="form-control" data-ng-model="ogame.actualMinutes"
+                                   placeholder="{{'actualMinutes' | translate }}" required data-ng-maxlength="50"/>
+                            <br/>
+
+                            <div data-ng-show="ogameResultForm.actualMinutes.$invalid && ogameResultForm.actualMinutes.$touched" class="alert alert-danger">
+                                <span ng-show="ogameResultForm.actualMinutes.$error.required">{{'deFieldRequired' | translate}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div data-ng-include="'modules/ogames/views/templates/ogame-goal-records.template.html'"></div>
+            <div data-ng-include="'modules/ogames/views/templates/ogame-red-records.template.html'"></div>
+            <div data-ng-include="'modules/ogames/views/templates/ogame-yellow-records.template.html'"></div>
+            <div data-ng-include="'modules/ogames/views/templates/ogame-game-comments.template.html'"></div>
+
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 text-center center-block">
+                    <button  type="submit" class="btn btn-large btn-primary"
+                            tabindex=101>
+                        {{'btUpdate'| translate}}
+                    </button>
+					<a data-ng-disabled="ogame.status ==='C'" class="btn btn-large btn-primary"
+                         ng-click="completeGame()"   tabindex=103>
+                        {{'btGameComplete'| translate}}
+                    </a>
+                    <a ui-sref="photos.create" class="btn btn-large btn-primary" tabindex=102>
+                        {{'muSetAvatar'| translate}}
+                    </a>
+                    <a class="btn btn-default" type="button" ng-click="cancel();">
+                        {{'btCancel' | translate }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+    </form>
+</section>

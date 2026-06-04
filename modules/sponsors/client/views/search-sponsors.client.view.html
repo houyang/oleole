@@ -1,0 +1,24 @@
+<section class="content" data-ng-controller="SponsorController" data-ng-init="search()">
+   <div data-ng-show="authentication.user"> 
+        <ul class="nav nav-tabs">
+            <li class="active"><a class="btn">{{'mSponsorSearch' | translate}}</a></li>
+   					<li data-ng-show="authentication.user && authentication.isManager()">  <a class="btn" data-ui-sref="sponsors.myowned">{{'mSponsorManaged' | translate}}</a></li>          
+        </ul> 
+    </div>        
+    <div class="page-header" data-ng-show="!authentication.user">
+        <h4>{{'hSponsorSearch' | translate}}</h4>
+    </div>
+		 <div class="form-group"> 
+    <form data-ng-submit="search()" novalidate>
+
+        <div ng-include src="'modules/core/views/templates/search-box-only.template.html'">
+        </div>
+
+    </form>
+		 </div>
+			<div ng-include="'modules/sponsors/views/templates/sponsors-list.template.html'">
+			</div> 
+    <br>
+
+ 
+</section>

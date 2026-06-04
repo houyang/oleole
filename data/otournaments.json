@@ -1,0 +1,232 @@
+[{
+	"_id": {
+		"$oid": "5633571a922c11ec01091d62"
+	},
+	"createdBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer blandit viverra felis, quis vulputate lectus dictum vitae. Maecenas ullamcorper rutrum varius. Vestibulum tempus purus non sapien egestas ultricies. Nunc eget ornare eros, ac venenatis enim. Aliquam lobortis gravida lorem, ac commodo felis facilisis non. Pellentesque pellentesque interdum dignissim. Nam purus est, commodo sed augue eu, euismod tempus eros.",
+	"imagePath": {
+		"large": "http://www.premierleague.com/content/premierleague/en-gb/about/who-we-are/_jcr_content/bodypsys/image.img.jpg/1321631886033.jpg",
+		"medium": "http://www.premierleague.com/content/premierleague/en-gb/about/who-we-are/_jcr_content/bodypsys/image.img.jpg/1321631886033.jpg",
+		"small": "http://www.premierleague.com/content/premierleague/en-gb/about/who-we-are/_jcr_content/bodypsys/image.img.jpg/1321631886033.jpg"
+	},
+	"lossPoints": 0,
+	"scheduleType": "2RR",
+	"sponsors": [
+		{
+			"$oid": "56cd5e54a9684f7e917960e7"
+		},
+		{
+			"$oid": "56cd5e54a9684f7e917960e8"
+		}
+	],
+	"tiePoints": 1,
+	"title": "Barclays Premier League 2015",
+	"winPoints": 3,
+	"series": "Barclays Premier League",
+	"seasonId":"2015",
+	"gameTimes":["A","P"],
+	"gameDays":["SAT","SUN"],
+	"competenceLevel":5,
+	"visibility":"P",
+	"reviewCount":123,
+	"gameCount":25,		
+	"goalCount":23,
+	"yellowCount":5,
+	"redCount":1,
+	"divisionCount":1,
+	"teamCount":6,
+	"playerCount":125,
+	"signupType":"O",
+	"signupLastDate":{"$date": "2015-03-31T14:00:00.000Z"},
+	"roastSealDate":{"$date": "2015-04-20T14:00:00.000Z"},
+	"startDate":{"$date": "2015-05-01T14:37:18.342Z"},
+	"endDate":{"$date": "2015-11-01T14:37:18.342Z"},
+	"status":"C",
+	"location":{"$oid":"5590c44d8c269b0d2351c3cc"},
+	"liabilityRelease":"P",
+	"referees": [
+		{
+			"$oid": "569d757b48347925224fda6a"
+		},
+		{
+			"$oid": "569d757b48347925224fda6b"
+		}
+	],
+	"organizer":"FA",
+	"organizerUrl":"http://www.thefa.com/",
+	"directors":[{	"$oid": "5635ad8e9a29fbe004e20f8b" }]
+},
+{
+	"_id": {
+		"$oid": "56336744922c11ec01091d63"
+	},
+	"createdBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	}, 
+	"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer blandit viverra felis, quis vulputate lectus dictum vitae. Maecenas ullamcorper rutrum varius. Vestibulum tempus purus non sapien egestas ultricies. Nunc eget ornare eros, ac venenatis enim. Aliquam lobortis gravida lorem, ac commodo felis facilisis non. Pellentesque pellentesque interdum dignissim. Nam purus est, commodo sed augue eu, euismod tempus eros.",
+	"imagePath": {
+		"large": "http://www.thefa.com/~/media/images/thefaportal/pillars/the-emirates-fa-cup-2015-16/general/the-emirates-fa-cup-2.ashx",
+		"medium": "http://www.thefa.com/~/media/images/thefaportal/pillars/the-emirates-fa-cup-2015-16/general/the-emirates-fa-cup-2.ashx",
+		"small": "http://www.thefa.com/~/media/images/thefaportal/pillars/the-emirates-fa-cup-2015-16/general/the-emirates-fa-cup-2.ashx"
+	},
+	"lossPoints": 0,
+	"scheduleType": "GP",
+	"sponsors": [
+		{
+			"$oid": "56cd5e54a9684f7e917960e8"
+		}
+	],
+	"title": "NJ FA Cup 2016",
+	"visibility": "public",
+	"winPoints": 3,
+	"series": "NJ NB League",
+	"seasonId":"2016",
+	"gameTimes":["A","P"],
+	"gameDays":["SAT","SUN"],
+	"competenceLevel":5,
+	"visibility":"P",
+	"reviewCount":3,
+	"gameCount":0,		
+	"goalCount":0,
+	"yellowCount":0,
+	"redCount":0,
+	"divisionCount":2,
+	"teamCount":0,
+	"playerCount":0,
+	"signupType":"O",
+	"signupLastDate":{"$date": "2016-03-31T14:00:00.000Z"},
+	"roastSealDate":{"$date": "2016-04-20T14:00:00.000Z"},
+	"startDate":{"$date": "2016-05-01T14:37:18.342Z"},
+	"endDate":{"$date": "2016-11-01T14:37:18.342Z"},
+	"status":"S",
+	"location":{"$oid":"5590c44d8c269b0d2351c3cb"},
+	"liabilityRelease":"P"
+},
+{
+	"_id": {
+		"$oid": "56336744922c11ec01091d64"
+	},
+	"createdBy": {
+		"$oid": "5635ad8e9a29fbe004e20f8b"
+	},
+	"description": "2016 Soccer Tournament for North American Chinese(East Coast) ",
+	"imagePath": {
+		"large": "http://www.thefa.com/~/media/images/thefaportal/pillars/the-emirates-fa-cup-2015-16/general/the-emirates-fa-cup-2.ashx",
+		"medium": "http://www.thefa.com/~/media/images/thefaportal/pillars/the-emirates-fa-cup-2015-16/general/the-emirates-fa-cup-2.ashx",
+		"small": "http://www.thefa.com/~/media/images/thefaportal/pillars/the-emirates-fa-cup-2015-16/general/the-emirates-fa-cup-2.ashx"
+	},
+	"lossPoints": 0, 
+	"sponsors": [
+		{
+			"$oid": "56cd5e54a9684f7e917960e8"
+		}
+	],
+	"tiePoints": 1,
+	"title": "美东杯2016",
+	"visibility": "public",
+	"winPoints": 3,
+	"status":"S",
+	"scheduleType": "GP", 
+	
+	"series": "美东杯",
+	"seasonId":"2016",
+	"gameTimes":["A","P"],
+	"gameDays":["SAT","SUN"],
+	"competenceLevel":5,
+	"visibility":"P",
+	"reviewCount":0,
+	"gameCount":0,		
+	"goalCount":0,
+	"yellowCount":0,
+	"redCount":0,
+	"divisionCount":0,
+	"teamCount":0,
+	"playerCount":0,
+	"signupType":"I",
+	"signupLastDate":{"$date": "2016-03-31T14:00:00.000Z"},
+	"roastSealDate":{"$date": "2016-04-30T14:00:00.000Z"},
+	"startDate":{"$date": "2016-05-27T14:37:18.342Z"},
+	"endDate":{"$date": "2016-05-28T14:37:18.342Z"},
+	"status":"C",
+	"location":{"$oid":"5590c44d8c269b0d2351c3cd"},
+	"liabilityRelease":"P",
+	"referees": [
+		{
+			"$oid": "569d757b48347925224fda6a"
+		},
+		{
+			"$oid": "569d757b48347925224fda6b"
+		}
+	],
+	"directors":[{	"$oid": "5635ad8e9a29fbe004e20f8b" }]
+	
+},	
+{
+	"_id": {
+		"$oid": "56336744922c11ec01091d65"
+	},
+	"createdBy": {
+		"$oid": "5635ad8e9a29fbe004e20f8a"
+	},
+	"description": "2016 Jersey Cup Soccer Tournament",
+	"imagePath": {
+		"large": "http://www.thefa.com/~/media/images/thefaportal/pillars/the-emirates-fa-cup-2015-16/general/the-emirates-fa-cup-2.ashx",
+		"medium": "http://www.thefa.com/~/media/images/thefaportal/pillars/the-emirates-fa-cup-2015-16/general/the-emirates-fa-cup-2.ashx",
+		"small": "http://www.thefa.com/~/media/images/thefaportal/pillars/the-emirates-fa-cup-2015-16/general/the-emirates-fa-cup-2.ashx"
+	},
+	"lossPoints": 0,
+	"sponsors": [
+		{
+			"$oid": "56cd5e54a9684f7e917960e8"
+		}
+	],
+	"tiePoints": 0,
+	"title": "Jersey Cup",
+	"winPoints": 0,
+	"status":"S",
+	"scheduleType": "GP",
+	
+	"series": "NJ Cup",
+	"seasonId":"2016",
+	"gameTimes":["A","P"],
+	"gameDays":["SAT","SUN"],
+	"competenceLevel":5,
+	"visibility":"P",
+	"reviewCount":0,
+	"gameCount":0,		
+	"goalCount":0,
+	"yellowCount":0,
+	"redCount":0,
+	"divisionCount":1,
+	"teamCount":0,
+	"playerCount":0,
+	"signupType":"O",
+	"signupLastDate":{"$date": "2016-05-31T14:00:00.000Z"},
+	"roastSealDate":{"$date": "2016-06-20T14:00:00.000Z"},
+	"startDate":{"$date": "2016-07-01T14:37:18.342Z"},
+	"endDate":{"$date": "2016-08-01T14:37:18.342Z"},
+	"location":{"$oid":"5590c44d8c269b0d2351c3cb"},
+
+	"liabilityRelease":"P",
+	"referees": [
+		{
+			"$oid": "569d757b48347925224fda6a"
+		},
+		{
+			"$oid": "569d757b48347925224fda6b"
+		}
+	],
+	"sponsors":[{
+		"$oid": "56cd5e54a9684f7e917960e8"
+	},{
+			"$oid": "56cd5e54a9684f7e917960e7"
+		}],
+	"organizer":"Jersey Cup Committee", 
+	"directors":[{	"$oid": "5635ad8e9a29fbe004e20f8a" }]
+} 
+
+
+
+] 

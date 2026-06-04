@@ -1,0 +1,35 @@
+<section class="content" data-ng-controller="EdocsController" data-ng-init="new()">
+    <div class="row">
+          
+        <ol class="breadcrumb" ng-if="edoc.publisherType === 'tournament'">
+					 
+            <li  ng-show="otournament"><a data-ui-sref="otournaments.directedTournaments">{{'Tournaments' | translate}}</a></li>
+            <li  ng-show="otournament"><a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">{{otournament.title}}</a></li>
+            <li  ng-show="otournament"><a  data-ui-sref="otournaments.managedDocs({tournamentId: otournament._id})">
+							 {{"hTournamenDocsManagement" | translate}}
+            </a>
+					 </li> 
+						<li class="active">{{"hNewEdoc"|translate}}</li>
+        </ol>
+  
+    </div> 
+		<div class="page-header" ng-if="edoc.publisherType !== 'tournament'">
+        <h4>{{'hNewEdoc' | translate}}</h4>
+    </div>
+
+    <div class="row  text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div>      
+    <div class="col-md-12">
+        <form name="edocForm" class="form-horizontal" data-ng-submit="create(edocForm.$valid)" novalidate unsaved-warning-form>
+            <fieldset>
+                <div ng-include src="'modules/edocs/views/templates/edit-edoc.template.html'"></div>
+                <div ng-include src="'modules/edocs/views/templates/file-upload.template.html'"></div>
+                <div class="form-group text-center">
+                    <button type="submit" class="btn btn-primary" >{{'Save' | translate}}</button>
+                    <a ng-click="cancel();" class="btn btn-default">{{'Cancel' | translate}}</a>
+                </div> 
+            </fieldset>
+        </form>
+    </div>
+</section>

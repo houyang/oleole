@@ -1,0 +1,6 @@
+<p>{{'hello' | translate(language)}} {{user.displayName}}</p>
+<p>
+    {{ 'invited_to_oclub' | translate(language, {oclub: oclub})}}
+</p>
+<p>{{'visit_url_to_accept_invitation' | translate(language)}}:</p>
+<p><a href="{{baseUrl}}/oclubs/{{oclub._id.toString()}}">{{baseUrl}}/oclubs/{{oclub._id.toString()}}</a></p>

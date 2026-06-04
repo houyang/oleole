@@ -1,0 +1,4 @@
+<span data-ng-show="review && authentication.user">
+        <a data-ng-show="checkUpdateAuth(review)" class="btn btn-primary" data-ng-href="/reviews/{{review._id}}/edit">{{"btUpdate" | translate}}</a>
+        <a data-ng-show="checkDeleteAuth(review)" class="btn btn-default" data-ng-click="remove(review)">{{"btDelete" | translate}}</a>
+</span>

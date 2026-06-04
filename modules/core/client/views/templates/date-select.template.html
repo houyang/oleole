@@ -1,0 +1,39 @@
+<div class="row">
+    <br/>
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <!-- label class="control-label">{{'Status' | translate }}</label-->
+        <div  class="checkbox-inline" data-ng-repeat="status in adv.statusList">
+            <input id="status{{$index}}" type="checkbox" checklist-model="adv.selectedStatuses" checklist-value="status" />
+            {{ status | translate }}
+        </div>
+    </div> 
+</div>
+    <div class="row">
+        
+
+        <div class="col-xs-10 col-sm-4 col-md-4">
+            <label for="dob" class="control-label">{{'Start Date' | translate }}</label>
+            <div class="controls">
+                <p class="input-group">
+                    <input type="text" class="form-control" datepicker-popup="{{date.dateFormat}}" ng-model="adv.selectedStartDate" is-open="date.startDatePickerOpened" min-date="date.minDate" datepicker-options="date.dateOptions" date-disabled="date.disabled(date, mode)" close-text="Close" />
+                  <span class="input-group-btn">
+                    <button type="button" class="btn btn-default" ng-click="date.openStartDatePicker($event)"><i class="glyphicon glyphicon-calendar"></i></button>
+                  </span>
+                </p>
+            </div>
+        </div>
+
+        <div class="col-xs-10 col-sm-4 col-md-4">
+            <label for="dob" class="control-label">{{'End Date' | translate }}</label>
+            <div class="controls">
+                <p class="input-group">
+                    <input id="dob" type="text" class="form-control" datepicker-popup="{{date.dateFormat}}" ng-model="adv.selectedEndDate" is-open="date.endDatePickerOpened" min-date="date.minDate" datepicker-options="date.dateOptions" date-disabled="date.disabled(date, mode)" close-text="Close" />
+                        <span class="input-group-btn">
+                            <button type="button" class="btn btn-default" ng-click="date.openEndDatePicker($event)"><i class="glyphicon glyphicon-calendar"></i></button>
+                        </span>
+                </p>
+            </div>
+        </div> 
+    </div>
+
+

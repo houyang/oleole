@@ -1,0 +1,211 @@
+ 
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
+		<script src="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+	</head>
+	<body>  
+		<div class="panel-group">
+			<div class="panel panel-info">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<a data-toggle="collapse" href="#Overview">OleOle Overview</a>
+					</h4>
+				</div>
+				<div id="Overview" class="panel-collapse collapse">
+					<div class="panel-body"> A web platform for the soccer players, team and club managers, coaches, tournament directors and referees.</div>
+					<div class="panel-footer"></div>
+				</div>
+			</div> 
+			<div class="panel panel-info">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<a data-toggle="collapse" href="#ousers">Guest Users</a>
+					</h4>
+				</div>
+				<div id="ousers" class="panel-collapse collapse">
+					<div class="panel-body">  
+						User can sign up to create an account. It is completely free.
+						You can also associate the account with your social network accounts so you can login with your social network accounts.
+						You can also communicate through site messages with your teammates.
+						<ul class="list-group"> 
+						<li class="list-group-item"> 
+							<a href="/authentication/signup" target="site"> Sign up</a>
+						</li>
+						<li class="list-group-item"> 
+							<a href="/settings/profile" target="site"> Change your display name to whatever you like.</a>
+						</li>
+						</ul>
+
+
+					</div>
+					<div class="panel-footer"></div>
+				</div>
+			</div> 
+
+			<div class="panel panel-info">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<a data-toggle="collapse" href="#oplayers">Soccer Players</a>
+					</h4>
+				</div>
+				<div id="oplayers" class="panel-collapse collapse">
+					<div class="panel-body"> As a soccer player, you can create your player profile and find a team to join.
+						<ul class="list-group"> 
+						<li class="list-group-item"> 
+							<a href="/authentication/signup" target="site"> Sign up with "Player" role.</a>
+						</li> 
+						<li class="list-group-item"> 
+							<a href="/photos/create?type=user" target="site"> Upload/take the profile picture if the tournament requires you to have a photo.</a>
+						<br>You may have issue if you use Firefox. If there is an issue on this, try it again with different browser like Chrome.
+						</li>
+						<li class="list-group-item"> 
+							<a href="/settings/userinfo" target="site"> Update personal information required by the tournaments.  </a>
+						</li>
+						
+						<li class="list-group-item"> 
+							<a href="/oteams/search" target="site"> Search for the right team to join. </a>
+							<br> You need to sign in.
+						</li>
+						
+						<li class="list-group-item"> 
+							<a href="/messages?unread&type=received" target="site"> Check your email or site message inbox for the invitation from the team manger.</a>
+						</li>
+						
+						</ul>
+					</div>
+					<div class="panel-footer"></div>
+				</div>
+			</div> 
+
+			<div class="panel panel-info">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<a data-toggle="collapse" href="#oteammanagers">Team Managers</a>
+					</h4>
+				</div>
+				<div id="oteammanagers" class="panel-collapse collapse">
+					<div class="panel-body">
+						<h3>
+						As a team manager, you can setup a team profile, manage the team players and sign the team up for the tournaments.<br>
+						<a href="/oteams/managed" target="site" class="small">Start from here. </a>
+						</h3>
+						<div class="row"> 
+							<ul class="list-group">
+
+                <li class="list-group-item">  
+									<h4> Create or edit team profile -- Click </h4> <a href="/oteams/create" target="site" class="small">"Setup a team"	</a> or <a href="/oteams/managed" target="site" class="small"> Teams Managed	</a>
+									
+									
+                </li>
+								<li class="list-group-item"> 
+									<h4> Invite players to join your team -- Click</h4>  "Invite" button from <a href="/oteams/managed" target="site" class="small">here </a> 
+                </li>
+								<li class="list-group-item"> 
+									<h4>Add players to your team directly if you have the players' e-mails and usernames -- Click </h4>"Members" from <a href="/oteams/managed" target="site" class="small"> here</a>, then "Bulk Add" button.  
+									<br>In the "Bulk Add Members" page, pleas choose the "Non Website Users" if the players do not have the website accounts.
+
+                 </li>
+                </li>
+								
+								<li class="list-group-item">
+									<h4>Set the jersey numbers for the team players  -- Click </h4>"Members" button from  <a href="/oteams/managed" target="site" class="small"> here</a>, then "Edit" button.  
+                </li>
+								<li class="list-group-item">
+									<h4> Manage the tournament registration -- Click </h4>"Tournaments" button from <a href="/oteams/managed" target="site" class="small"> here</a>
+                </li>
+							 
+								
+								<li class="list-group-item">
+									<h4> Manage the team players for the tournament  -- Click  </h4> "Tournaments" button from <a href="/oteams/managed" target="site" class="small"> here</a>, then "Members" button. </a>   
+									<br>You can add all your team players to the tournament with one click. You can also add a non team player to the tournament team as a guest player.
+									If the players have incomplete personal information, they may not be accepted by the tournament. You can remove the players form the tournament team and
+									add them back after the players complete the required information.<br>
+									No more player can be added after the tournament roaster cutoff date or the tournament director has approved the roaster.
+
+                 </li>                
+								<li class="list-group-item"> 
+									<a href="/messages?unread&type=received" target="site" class="small"> Check your email or site message inbox sent by the players or the tournament directors.</a>
+								</li>
+							</ul> 
+						</div>
+					</div>
+					<div class="panel-footer"></div>
+				</div>
+			</div> 
+
+			<div class="panel panel-info">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<a data-toggle="collapse" href="#odirectors">Tournament Directors</a>
+					</h4>
+				</div>
+				<div id="odirectors" class="panel-collapse collapse">
+					<div class="panel-body"> 	
+						As a tournament director
+						<ul class="list-group">
+
+                <li class="list-group-item">  
+									<a href="/otournaments/managed-tournaments" target="site"> Post or update tournament information -- Click "Add" or "Edit" button. </a>
+                </li>
+								<li class="list-group-item">  
+									<a href="/otournaments/managed-tournaments" target="site"> Setup divisions for the tournament -- Click "Divisions", then "Add" or "Edit" button. </a>
+                </li>
+								<li class="list-group-item"> 
+									<a href="/otournaments/managed-tournaments" target="site"> Invite teams to join. -- Click "Teams", then "Invite" button. </a> 
+									<br>Invitation tournaments can be joined only through email or site message invitation. 
+                </li>
+								<li class="list-group-item"> 
+									<a href="/otournaments/managed-tournaments" target="site"> Accept/reject team registration -- Click "Teams", then "Accept"/"Reject" button.  </a>  
+                </li>
+								<li class="list-group-item">
+									<a href="/otournaments/managed-tournaments" target="site"> Check/accept team player list -- Click "Teams", then "Team Members" button.  </a>   
+                </li>
+								<li class="list-group-item"> 
+									<a href="/messages?unread&type=received" target="site"> Check your email or site message inbox sent by the team managers.</a>
+								</li>
+							</ul> </div>
+					<div class="panel-footer"></div>
+				</div>
+			</div> 
+
+			<div class="panel panel-info">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<a data-toggle="collapse" href="#oclubmangers">Club Managers</a>
+					</h4>
+				</div>
+				<div id="oclubmangers" class="panel-collapse collapse">
+					<div class="panel-body">  </div>
+					<div class="panel-footer"></div>
+				</div>
+			</div> 
+			<div class="panel panel-info">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<a data-toggle="collapse" href="#oreferees">Referees</a>
+					</h4>
+				</div>
+				<div id="oreferees" class="panel-collapse collapse">
+					<div class="panel-body">  </div>
+					<div class="panel-footer"></div>
+				</div>
+			</div> 
+
+			<div class="panel panel-info">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<a data-toggle="collapse" href="#ocoaches">Coaches</a>
+					</h4>
+				</div>
+				<div id="ocoaches" class="panel-collapse collapse">
+					<div class="panel-body">  </div>
+					<div class="panel-footer"></div>
+				</div>
+			</div>   	  
+		</div> 
+	</body>
+</html>

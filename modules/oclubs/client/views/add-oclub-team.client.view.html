@@ -1,0 +1,38 @@
+<section class="content" data-ng-controller="OclubController" data-ng-init="viewClub()">
+
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="oclubs.search"> {{'Clubs'| translate}} </a></li>
+			<li><a data-ui-sref="oclubs.view({clubId: oclub._id})">{{oclub.name}}</a></li>
+			<li class="active">{{'Add Club Team'|translate}}</li>
+		</ol>  
+  </div> 
+	<!-- div class="page-header">
+		<h4>{{'hClubTeams'| translate}}: {{oclub.name}}</h4>
+	</div-->
+	
+	<div class="page-body">
+	<div class="row">
+
+		<ui-select multiple ng-model="teams.selectedTeams" theme="bootstrap">
+			<ui-select-match placeholder="Select Team...">{{$item.name}} &lt;{{$item.shortName}}&gt;</ui-select-match>
+			<ui-select-choices repeat="oteam in oteams | filter:$select.search"  refresh="searchTeams($select.search)"
+							   refresh-delay="300">
+
+				<img alt="{{oteam.name}}" title="{{oteam.name}}" class="header-profile-image" width="48" height="48" ng-src="{{oteam.imagePath.small}}"/>
+				<span ng-bind-html="oteam.name"></span>
+				<br />
+				<small>
+					<b>{{team.name}}</b>
+					{{team.statement}}
+				</small>
+				<br />
+			</ui-select-choices>
+		</ui-select>
+	</div>
+	<hr>
+	</div>
+	<div class="page-footer">
+		<button class="btn btn-success" data-ng-click="addTeamToClub()">{{'Add' | translate}}</button>
+	</div>
+</section>

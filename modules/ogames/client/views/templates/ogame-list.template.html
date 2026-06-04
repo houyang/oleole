@@ -1,0 +1,25 @@
+    <div class="row">
+       
+
+        <div class="row text-center">
+        <div class="col-xs-12 col-sm-6 col-md-6" data-ng-repeat="ogame in ogames">
+            <div ng-include src="'modules/ogames/views/templates/ogame-overview.template.html'">
+            </div>
+        </div>
+				</div>
+        <div data-ng-show="ogames.length === 0">
+            <div class="alert alert-info"><h5>{{'no_ogame_found' |translate}}</h5></div>
+        </div>
+ 
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-8">
+
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4">
+                <pagination items-per-page="pagination.perPage"
+                            total-items="(pagination.totalItems <= CoreService.maxItems) ? pagination.totalItems: CoreService.maxItems"
+                            ng-model="pagination.currentPage" ng-change="pagination.pageChanged()"
+                            class="pagination-sm pull-right" boundary-links="true"></pagination>
+            </div>
+        </div>
+    </div>

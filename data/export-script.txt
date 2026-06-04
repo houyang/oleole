@@ -1,0 +1,15 @@
+mongoexport --db ole-dev --collection users --out data/users.json --jsonArray --pretty
+mongoexport --db ole-dev --collection oclubs --out data/oclubs.json --jsonArray --pretty
+mongoexport --db ole-dev --collection ocmembers --out data/ocmembers.json --jsonArray --pretty
+mongoexport --db ole-dev --collection ocoachs --out data/ocoaches.json --jsonArray --pretty
+mongoexport --db ole-dev --collection odivisions --out data/odivisions.json --jsonArray --pretty
+mongoexport --db ole-dev --collection ofields --out data/ofields.json --jsonArray --pretty
+mongoexport --db ole-dev --collection ogames --out data/ogames.json --jsonArray --pretty
+mongoexport --db ole-dev --collection oplayers --out data/oplayers.json --jsonArray --pretty
+mongoexport --db ole-dev --collection oreferees --out data/.json --jsonArray --pretty
+mongoexport --db ole-dev --collection oteams --out data/oteams.json --jsonArray --pretty
+mongoexport --db ole-dev --collection otmembers --out data/otmembers.json --jsonArray --pretty
+mongoexport --db ole-dev --collection otournamentplayers --out data/otournamentplayers.json --jsonArray --pretty
+mongoexport --db ole-dev --collection otournaments --out data/otournaments.json --jsonArray --pretty
+mongoexport --db ole-dev --collection otournamentteams --out data/otournamentteams.json --jsonArray --pretty
+mongoexport --db ole-dev --collection sponsors --out data/sponsors.json --jsonArray --pretty

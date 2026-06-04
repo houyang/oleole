@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+</head>
+<body>
+<p>{{'hello' | translate(language)}} {% if user %} {{user.displayName}} {% endif %}</p>
+<p>
+    {{ 'invited_to_oteam' | translate(language, {oteam: oteam})}}
+</p>
+<p>{{'visit_url_to_apply' | translate(language)}}:</p>
+<p><a href="{{baseUrl}}/oteams/{{oteam._id.toString()}}/members/join">{{baseUrl}}/oteams/{{oteam._id.toString()}}/members/join</a></p>
+<br>
+
+<p>{{'signup_as_player' | translate(language)}}</p> 
+<p>{{'enable_role_player' | translate(language)}}</p>
+
+<br>
+<p>{{'support_team' | translate(language, {appName: appName})}}</p>
+</body>
+</html>

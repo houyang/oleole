@@ -1,0 +1,20 @@
+
+<section data-ng-controller="OcmembersController" data-ng-init="clubMembers()">
+	<div class="row">
+        <ol class="breadcrumb">
+            <li><a data-ui-sref="oclubs.mymanaged">{{'hClubManaged' | translate}}</a></li>
+            <li class="active">{{'hClubMembers'| translate}}</li>
+            <li><a data-ui-sref="oclubs.members({clubId: oclub._id})">{{'hClubMembers'| translate}}</a></li>
+            <li class="active">{{'hClubMemberAdd'| translate}}</li>
+        </ol>  
+    </div> 
+	 
+	  <!-- div class="page-header col-xs-12 col-sm-offset-1 col-sm-10 col-md-offset-1 col-md-10 text-center">
+        <h4>{{'heading.add_members' | translate }}</h4>
+    </div--> 
+	
+    <div ng-include src="'modules/users/views/templates/add-member-user.template.html'"></div> 
+	 
+
+
+</section>

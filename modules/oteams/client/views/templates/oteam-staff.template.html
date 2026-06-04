@@ -1,0 +1,24 @@
+ 
+			<ul class="list-group">
+
+					<li class="list-group-item">
+						{{'Coaches'| translate}}: 
+						<span>{{oteam.headCoach.displayName}} </span>
+						<span ng-repeat="coach in oteam.coaches" >{{coach.displayName}} </span>
+					</li>
+					<li class="list-group-item">
+						{{'lTeamManagers'| translate}}:  
+						<span ng-repeat="manager in oteam.managers">
+							{{manager.displayName}} </span>
+					</li>
+					<li class="list-group-item">
+						{{'Captains'| translate}}:  
+						<span ng-repeat="captain in oteam.captains" >{{captain.displayName}} </span>
+					</li>
+					<li class="list-group-item">
+						{{'Players'| translate}}:  
+						<span ng-repeat="player in oteam.players" >{{player.user.displayName}} </span>
+					</li>
+			</ul> 
+
+ 

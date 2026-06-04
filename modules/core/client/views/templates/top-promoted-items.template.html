@@ -1,0 +1,20 @@
+<div class="top-promoted-items text-center center-block">
+    <div class="col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 ">
+        <carousel interval="3000">
+            <slide ng-repeat="topItem in promotedItems.topItems" active="slide.active" ng-style="{height: topItemHeight + 'px'}">
+                <img ng-src="{{topItem.image}}" class="img-responsive" style="margin:auto; height: 100%">
+              
+                <div class="carousel-caption">
+                    <h3 class="pull-left">{{topItem.name}}</h3>
+
+                    <p>{{topItem.description}}</p> <br>
+
+                    <p><a class="btn btn-primary pull-right" href="{{topItem.url}}" role="button">{{'btDetails'|translate}} &raquo;</a>
+                    </p>
+
+                </div>
+            </slide>
+        </carousel>
+    </div>
+</div>
+  

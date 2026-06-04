@@ -1,0 +1,116 @@
+[{
+	"_id": {
+		"$oid": "5635b0659a29fbe004e20f8d"
+	},
+	"createdBy": {
+		"$oid": "56321e913bbd15a82a53ff0e"
+	},
+	"name": "Anfield"
+},
+{
+	"_id": {
+		"$oid": "5635b08d9a29fbe004e20f8e"
+	},
+	"createdBy": {
+		"$oid": "56332e1a922c11ec01091d57"
+	},
+	"name": "Stamford Bridge"
+},
+{
+	"_id": {
+		"$oid": "5635b19a9a29fbe004e20f8f"
+	},
+	"createdBy": {
+		"$oid": "56332ee1922c11ec01091d59"
+	},
+	"name": "Old Trafford"
+},
+{
+	"_id": {
+		"$oid": "5635b19a9a29fbe004e20f90"
+	},
+	"createdBy": {
+		"$oid": "56332ee1922c11ec01091d59"
+	},
+	"name": "Edison High School Turf",
+	"grassTpe":"T",
+	"address":{
+		"$oid": "5590c44d8c269b0d2351c3c9"
+	},
+	"direction":"",
+	"mapUrl":"",
+	"imagePath":{
+		"small":"",
+		"medium":"",
+		"large":""
+	},
+	"description":""
+	
+},
+{
+	"_id": {
+		"$oid": "5635b19a9a29fbe004e20f91"
+	},
+	"createdBy": {
+		"$oid": "56332ee1922c11ec01091d59"
+	},
+	"name": "Highland Park Turf",
+	"grassTpe":"T",
+	"address":{
+		"$oid": "5590c44d8c269b0d2351c3ca"
+	},
+	"direction":"Municipal Turf Field aka Highland Park High School Turf Field. This field is behind the high school.",
+	"mapUrl":"https://www.google.com/maps/dir//40.5017916,-74.4245303/@40.538395,-74.369513,12z?hl=en-US",
+	"imagePath":{
+		"small":"",
+		"medium":"",
+		"large":""
+	},
+	"description":""
+	
+},
+{
+	"_id": {
+		"$oid": "5635b19a9a29fbe004e20f92"
+	},
+	"createdBy": {
+		"$oid": "56332ee1922c11ec01091d59"
+	},
+	"name": "East Brunswick High Turf",
+	"grassTpe":"T",
+	"address":{
+		"$oid": "5590c44d8c269b0d2351c3cb"
+	},
+	"direction":"From New Jersey Turnpike (Southbound): From NJ Turnpike, take Exit #9. After toll booth, keep LEFT onto Route 18 South, toward East Brunswick.", 	"mapUrl":"",
+	"imagePath":{
+		"small":"",
+		"medium":"",
+		"large":""
+	},
+	"description":""
+	
+},
+{
+	"_id": {
+		"$oid": "5635b19a9a29fbe004e20f93"
+	},
+	"createdBy": {
+		"$oid": "56332ee1922c11ec01091d59"
+	},
+	"name": "New Brunswick High Turf",
+	"grassTpe":"T",
+	"address":{
+		"$oid": "5590c44d8c269b0d2351c3cc"
+	},
+	"direction":"",
+	"mapUrl":"",
+	"imagePath":{
+		"small":"",
+		"medium":"",
+		"large":""
+	},
+	"description":""
+	
+}
+]
+

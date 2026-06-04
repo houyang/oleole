@@ -1,0 +1,18 @@
+{
+    "field1": {
+        "name": "Field 1",
+        "code": "field1"
+    },
+    "field2": {
+        "name": "Field 2",
+        "code": "field2"
+    },
+    "field3": {
+        "name": "Field 3",
+        "code": "field3"
+    },
+    "field4": {
+        "name": "Field 4",
+        "code": "field4"
+    }
+}

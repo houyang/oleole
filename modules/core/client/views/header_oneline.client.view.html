@@ -1,0 +1,122 @@
+<div class="container" data-ng-controller="HeaderController">
+	<div class="navbar-header">
+		<button class="navbar-toggle" type="button" data-ng-click="toggleCollapsibleMenu()">
+			<span class="sr-only">Toggle navigation</span>
+			<span class="icon-bar"></span>
+			<span class="icon-bar"></span>
+			<span class="icon-bar"></span>
+		</button>
+		<a data-ui-sref="home" class="navbar-brand"><span><img width="48" height="36" src='/modules/core/img/brand/logo_yi48.png'/></span>
+		<!--{{'site_name'  | translate}} -->
+		</a>
+
+	</div>
+	<nav class="collapse navbar-collapse" collapse="!isCollapsed" role="navigation">
+		<!-- ul class="nav navbar-nav" data-ng-if="menu.shouldRender(authentication.user);"-->
+		<ul class="nav navbar-nav" data-ng-if="menu.shouldRender(authentication.user);">
+			<li data-ng-repeat="item in menu.items | orderBy: 'position'" data-ng-if="item.shouldRender(authentication.user);" ng-switch="item.type" data-ng-class="{active: $state.includes(item.state)}" class="{{item.class}}" dropdown="item.type === 'dropdown'">
+				<a ng-switch-when="dropdown" class="dropdown-toggle">
+
+					<span>{{item.title | translate}}</span>
+					<b class="caret"></b>
+				</a>
+				<ul ng-switch-when="dropdown" class="dropdown-menu">
+					<li data-ng-repeat="subitem in item.items | orderBy: 'position'" data-ng-if="subitem.shouldRender(authentication.user);" data-ui-sref-active="active">
+						<a data-ui-sref="{{subitem.state}}"> {{subitem.title | translate}}</a>
+					</li>
+				</ul>
+				<a ng-switch-default data-ui-sref="{{item.state}}">{{item.title | translate}}</a>
+			</li>
+		</ul>
+		<ul class="nav navbar-nav navbar-right" data-ng-hide="authentication.user" >
+			<li class="dropdown">
+				<a href="#" class="dropdown-toggle" data-toggle="dropdown">
+					<span class="small">{{localeDisplay}}</span> <b class="caret"></b>
+				</a>
+				<ul class="dropdown-menu">
+		        	<li><a href="javascript:void(0);" ng-click="setEn()" ><small>English</small></a></li>
+		        	<li><a href="javascript:void(0);" ng-click="setZh()" ><small>中文</small></a></li>
+				 </ul>
+			</li>
+			<li data-ui-sref-active="active" data-ng-hide="authentication.user">
+				<a data-ui-sref="authentication.signup">{{'Sign up' | translate}}</a>
+			</li>
+			<li class="divider-vertical" data-ng-hide="authentication.user"></li>
+			<li data-ui-sref-active="active" data-ng-hide="authentication.user">
+				<a data-ui-sref="authentication.signin">{{'Sign in' | translate}}</a>
+			</li>
+		</ul>
+		<ul class="nav navbar-nav navbar-right" data-ng-show="authentication.user">
+			<li class="dropdown">
+				<a href="#" class="dropdown-toggle" data-toggle="dropdown">
+					<span class="small">{{localeDisplay}}</span> 
+					<b class="caret"></b>
+				</a>
+				<ul class="dropdown-menu">
+		        	<li><a href="javascript:void(0);" ng-click="setEn()" ><small>English</small></a></li>
+		        	<li><a href="javascript:void(0);" ng-click="setZh()" ><small>中文</small></a></li>
+				 </ul>
+			</li>
+			<li class="dropdown">
+				<a href="#" class="dropdown-toggle" data-toggle="dropdown">
+				
+					<span class="glyphicon glyphicon-envelope"></span>
+								<sup><span class="text-danger" ng-show="newTotalMessages > 0">{{newTotalMessages}}</span></sup>
+								<b class="caret"></b>
+				</a>
+				<ul class="dropdown-menu">
+					<li>
+                        <a data-ui-sref="threads.list" class="small">
+                            {{'mu_message'|translate}}
+                            <span class="pull-right" ng-show="newMessages > 0">{{newMessages}}</span>
+                        </a>
+					</li>
+				    <li>
+                		<a ui-sref="chat.threads" class="small" >
+                            {{'mu_chat' | translate}}
+                            <span class="pull-right" ng-show="newChatMessages > 0">{{newChatMessages}}</span>
+                		</a>
+                	</li>
+            	</ul>
+            </li>
+
+			<li class="dropdown">
+				<a href="#" class="dropdown-toggle user-header-dropdown-toggle" data-toggle="dropdown">
+					<img data-ng-src="{{authentication.user.imagePath.small}}" alt="{{authentication.user.displayName}}" class="header-profile-image" title="{{authentication.user.username}}"/>
+					<span class="small" data-ng-bind="authentication.user.displayName"></span> <b class="caret"></b>
+				</a>
+				<ul class="dropdown-menu">
+					<li data-ui-sref-active="active">
+						<a data-ui-sref="settings.profile">{{'Edit Profile' | translate}}</a>
+					</li>
+					<li data-ui-sref-active="active">
+						<a data-ui-sref="settings.userinfo">{{'mUserInfo' | translate}}</a>
+					</li>
+					<li data-ui-sref-active="active" >
+						<a data-ui-sref="settings.email">{{'muSetEmail' | translate}}</a>
+					</li>
+					<!-- li data-ui-sref-active="active" data-ng-show="authentication.user.provider === 'local'">
+						<a data-ui-sref="settings.cellphone">{{'Set Cellphone' | translate}}</a>
+					</li-->
+
+					<li data-ui-sref-active="active" data-ng-show="authentication.user.provider === 'local'">
+						<a data-ui-sref="settings.accounts">{{'muSocialAccounts' | translate}}</a>
+					</li>
+					<li data-ui-sref-active="active">
+						<a href="/photos/create?type=user">{{'muSetAvatar' | translate}}</a>
+					</li>
+					<li data-ui-sref-active="active" data-ng-show="authentication.user.provider === 'local'">
+						<a data-ui-sref="settings.password">{{'Change Password' | translate}}</a>
+					</li>
+					<li data-ui-sref-active="active" >
+						<a data-ui-sref="settings.roles">{{'mu_roles' | translate}}</a>
+					</li>
+					<li class="divider"></li>
+					<li>
+						<a ng-click="logout()">{{'Signout' | translate }}</a>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</nav>
+</div>

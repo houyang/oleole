@@ -1,0 +1,16 @@
+<section class="content" data-ng-controller="SponsorController" data-ng-init="sponsorsByOwner()">
+	    
+    <div class="page-header">
+        <h4>{{'mSponsorManaged' | translate}}</h4>
+    </div>
+		<div class="row ">
+
+				<span data-ng-show="authentication.user && (authentication.isDirector() || authentication.isManager() || authentication.isCoach())" class="pull-right">
+            <a class="btn btn-primary" data-ui-sref="sponsors.create">
+                <span class="glyphicon glyphicon-plus" > {{"btAdd" | translate}}</span>
+            </a>
+				</span>
+		</div>
+   	<div ng-include="'modules/sponsors/views/templates/sponsors-list.template.html'">
+		</div> 
+</section>

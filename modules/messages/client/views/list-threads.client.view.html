@@ -1,0 +1,117 @@
+    <section data-ng-controller="MessagesController" data-ng-init="loadThreadsListPage()">
+    <div class="page-header">
+     
+            <div class="row" >
+                <div class="col-md-6">
+                    <h4>{{'hm_message' | translate}} </h4>
+                </div>
+            </div>
+    </div>
+     <div class="row">      
+        <div class="col-xs-8 col-sm-8 col-md-4">
+             <label for="type" class="control-label">{{'tm_msg_type' | translate }}</label>
+
+            <select class="form-control" id="type" data-ng-model="query.type"  data-ng-change="changeMessageType(query.type)">
+                <option value="received">{{"message_type.received" | translate}}</option>
+                <option value="sent">{{"message_type.sent" | translate}}</option>
+                <option value="all">{{"message_type.all" | translate}}</option>
+            </select>
+            <label for="filterUnread">{{"lFilterUnread" | translate}}</label>
+            <input type="checkbox" data-ng-model="query.unread" id="filterUnread"
+                   data-ng-true-value="true" data-ng-false-value="false"
+                   data-ng-change="changeUnreadFlag(query.unread)">
+        </div>
+        <div class="col-xs-4 col-sm-4 col-md-8">
+            <a ng-href="/messages/create?type=user&method=offline" class="btn btn-small btn-primary pull-right ">{{'New' | translate }}</a>
+        </div>
+    </div>
+    <br />
+    <div class="">
+        <div class="message-thread" >            
+            <div class="list-group">                
+                <div data-ng-repeat="thread in threads" class="list-group-item row" data-ng-class="thread.isViewed ? 'thread-read' : 'thread-unread'">
+                    <div class="col-xs-8 col-sm-9 col-md-9">
+                        <div class="row">
+                            <div class="col-xs-4 col-sm-2 col-md-2">
+
+                                    <span data-ng-show="thread.createdBy._id == authentication.user._id" class="small glyphicon glyphicon-arrow-right" aria-hidden="true"></span>
+                                    <span data-ng-hide="thread.createdBy._id == authentication.user._id" class="small glyphicon glyphicon-arrow-left" aria-hidden="true"></span>
+
+                                    <span data-ng-show="thread.category == 'user' && thread.createdBy._id != authentication.user._id">
+                                        <!-- the message sender is not the current user -->
+                                        <img data-ng-src="{{thread.createdBy.imagePath.small}}" alt="Profile Image" class="header-profile-image" title="{{thread.createdBy.username}}">
+                                    </span>
+                                    <span data-ng-show="thread.category == 'user' && thread.createdBy._id == authentication.user._id && thread.receivers.length == 1">
+                                        <!-- only one receiver -->
+                                        <img data-ng-src="{{thread.receivers[0].imagePath.small}}" alt="Profile Image" class="header-profile-image" title="{{thread.receivers[0].username}}">
+                                    </span>
+                                    <span data-ng-show="thread.category == 'oteam'"> 
+                                        <img data-ng-src="{{thread.oteam.imagePath.small}}" alt="Profile Image" class="header-profile-image" title="{{thread.oteam.name}}">
+                                    </span>
+                                    <span data-ng-show="thread.category == 'oclub'">
+                                        <img data-ng-src="{{thread.oclub.imagePath.small}}" alt="Profile Image" class="header-profile-image" title="{{thread.oclub.name}}">
+                                    </span>
+                                    <span data-ng-show="thread.category == 'user' && thread.createdBy._id == authentication.user._id && thread.receivers.length > 1 && thread.lastMessageSender && thread.lastMessageSender._id != authentication.user._id">
+                                        <!-- more than one receiver and last message sender is not the current user -->
+                                        <img data-ng-src="{{thread.lastMessageSender.imagePath.small}}" alt="Profile Image" class="header-profile-image" title="{{thread.lastMessageSender.username}}">
+                                    </span>
+                                    <span data-ng-show="thread.category == 'user' && thread.createdBy._id == authentication.user._id && thread.receivers.length > 1 && thread.lastMessageSender && thread.lastMessageSender._id == authentication.user._id">
+                                        <!-- more than one receiver and last message sender is the current user -->
+                                        <img data-ng-src="{{thread.receivers[0].imagePath.small}}" alt="Profile Image" class="header-profile-image" title="{{thread.receivers[0].username}}">
+                                    </span>
+                                    <span data-ng-show="thread.category == 'user' && thread.createdBy._id == authentication.user._id && thread.receivers.length > 1 && !thread.lastMessageSender">
+                                        <!-- more than one receiver and the last message sender field is not present-->
+                                        <img data-ng-src="{{thread.receivers[0].imagePath.small}}" alt="Profile Image" class="header-profile-image" title="thread.receivers[0].username}}">
+                                    </span>
+                            </div>
+                            <div class="col-xs-5 col-sm-8 col-md-8">
+                               
+                                <div class="row">
+                                     <span class="label label-info">{{thread.category}}</span>
+                                    <a href="/messages/{{thread._id}}" class="thread-subject">
+                                        {{thread.subject}}
+                                    </a>
+                                </div>
+                                            
+                                <div class="row">
+
+                                        <p class="list-group-item-text">
+                                                <span data-ng-show="thread.category == 'user'">
+                                                    {{thread.user.displayName}}
+                                                </span>
+                                                <span class="" ng-show="thread.category == 'oteam'">
+                                                    {{thread.oteam.name}}
+                                                </span>
+                                                <span class="" ng-show="thread.category == 'oclub'">
+                                                    {{thread.oclub.name}}
+                                                </span>
+                                                <span class="" ng-show="thread.category == 'oturnament'">
+                                                    {{thread.oturnament.title}}
+                                                </span>
+                                                <span class="" ng-show="thread.category == 'ogame'">
+                                                    {{thread.ogame.title}}
+                                                </span>
+                                        </p>
+                                </div>
+                            
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-3 col-sm-2 col-md-2">
+                        <div class="row">
+                            <span class="text-muted pull-right" am-time-ago="thread.updatedDate"></span>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-8">
+
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-4">
+            <pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+        </div>
+    </div>
+</section>

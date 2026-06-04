@@ -1,0 +1,46 @@
+		<div class="row">
+			<ul class="list-group"> 
+
+				<li class="list-group-item">
+					<span class="glyphicon glyphicon-map-marker"></span> {{"Location"|translate}}
+				<span class="badge badgeLink">
+					<a ng-href="{{otournament.location |mapUrl}}" target="map" >
+						{{otournament.location.city.city| translate}}<br>
+					{{otournament.location.state.state| translate}} 
+					</a>
+				</span></li>
+				<li class="list-group-item">
+				<span class="glyphicon glyphicon-time"></span> {{"Time"|translate}}
+				<span class="badge wrap-details"> {{otournament.startDate| date:'MM/dd'}} -  {{otournament.endDate| date:'MM/dd/yyyy'}}
+					<br>
+					<span class="small" data-ng-repeat="gameDay in otournament.gameDays"> 
+						{{'vWd' + gameDay|translate}}  &nbsp;
+					</span></span>
+				</li>
+				
+				<li class="list-group-item">
+					<span class="glyphicon glyphicon-random"></span> 
+					<span class="badge"> {{'vTs' + otournament.scheduleType |translate}}</span> 
+					  {{'lTscheduleType'|translate}}
+				</li>
+				<li class="list-group-item">
+					<span class="glyphicon glyphicon-sort"></span>
+					<span class="badge">{{otournament.competenceLevel}}</span> {{'competenceLevel'|translate}}
+				</li> 
+
+				<li class="list-group-item">
+					<span class="glyphicon glyphicon-th"></span>
+					<span class="badge">{{"vSIGNUP_"+otournament.signupType|translate}}</span> {{'lSignupType'|translate}}
+				</li>
+				<li class="list-group-item">
+					<span class="glyphicon glyphicon-time"></span>
+					<span class="badge">{{otournament.signupLastDate | date:'MM/dd/yyyy'}}</span> {{'lSignupLastDate'|translate}}
+				</li>
+				<li class="list-group-item">
+					<span class="glyphicon glyphicon-time"></span>
+					<span class="badge ">{{otournament.roastSealDate | date:'MM/dd/yyyy'}}</span> {{'lRoastSealDate'|translate}}
+				</li>
+				
+			</ul>
+		</div>
+ 

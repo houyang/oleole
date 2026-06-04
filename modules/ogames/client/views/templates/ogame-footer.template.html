@@ -1,0 +1,29 @@
+  
+        <div class="col-sm-11 pull-right">
+            <div class="pull-right" data-ng-show="true"  data-ng-show="authentication.user">
+
+                <a class="btn btn-primary" href="/ogames/{{ogame._id}}/edit" ng-show="ogame.isGranted">
+                    <span class="glyphicon glyphicon-edit"> {{'btEdit' | translate }}</span>
+                </a>
+
+                <a class="btn btn-primary" ui-sref="ogames.updateResult({gameId: ogame._id})" ng-show="ogame.isGranted">
+									<span class="glyphicon glyphicon-pencil"> {{'btResult' | translate }}</span>
+                </a>
+
+                <a class="btn btn-primary" ui-sref="ogames.coachDetails({gameId: ogame._id, teamSymbol:'H'})" ng-show="ogame.homeTeam.isGranted || ogame.isGranted">
+                    <span class="glyphicon glyphicon-align-center"> {{'btUpdateHTeamDetails' | translate}}  </span>
+                </a>
+							  <a class="btn btn-primary" ui-sref="ogames.coachDetails({gameId: ogame._id, teamSymbol:'G'})" ng-show="ogame.isGranted || ogame.guestTeam.isGranted">
+                    <span class="glyphicon glyphicon-align-center"> {{'btUpdateGTeamDetails' | translate}}  </span>
+                </a>
+ 
+
+
+
+            </div>
+					      <a class="btn btn-primary" href="/ogames/{{ogame._id}}/timeline"  >
+									  <span class="glyphicon glyphicon-indent-left"> {{'btDetails' | translate}}  </span>
+                  
+                </a>
+        </div> 
+			

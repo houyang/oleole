@@ -1,0 +1,306 @@
+<div class="row">
+	
+    <div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+        <label for="title" class="col-md-4 control-label">{{'Title' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" id="title" name="title" class="form-control" data-ng-model="ogame.title"
+                   placeholder="{{'Title' | translate }}" required data-ng-maxlength="50"/>
+            <br/>
+
+            <div data-ng-show="ogameForm.title.$invalid && ogameForm.title.$touched" class="alert alert-danger">
+                <span ng-show="ogameForm.title.$error.required">{{'deOgameNameRequired' | translate}}</span>
+                <span ng-show="ogameForm.title.$error.maxlength">{{'deMaxLength' | translate}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6 form-group">
+        <label for="ofield" class="col-md-4 control-label">{{'field' | translate }}</label>
+
+        <div class="col-md-8">
+
+            <ui-select ng-model="ogame.field" theme="bootstrap" id="ofield">
+                <ui-select-match placeholder="{{'dhSelects'|translate}}">
+                    <span ng-bind="$select.selected.name"></span>
+                </ui-select-match>
+                <ui-select-choices repeat="ofield._id as ofield in ofields | filter:$select.search"
+                                   refresh="searchOfields($select.search)"
+                                   refresh-delay="300">
+                    {{ofield.name}}
+                    <br/>
+                </ui-select-choices>
+            </ui-select>
+						
+        <!--button class="btn btn-default">
+            {{'btAdd' | translate}}
+        </button-->
+        </div>
+    
+    </div>
+</div>
+<div class="row">
+   
+    <div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+        <label class="col-md-4 control-label">{{'lStartTime' | translate }}</label>
+
+        <div class="col-md-8 controls">
+            <p class="input-group">
+                <input type="text" class="form-control" datetime-picker="dd MMM yyyy HH:mm" ng-model="ogame.startDate" is-open="isOpen.startDate"  />
+                <span class="input-group-btn">
+                    <button type="button" class="btn btn-default" ng-click="openCalendar($event, 'startDate')">{{'openCalender' | translate}}</button>
+                </span>
+                <!--timepicker hour-step="1" minute-step="5" ng-model="ogame.startDate" show-meridian="true"></timepicker-->
+            </p>
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+        <label for="gameLength" class="col-md-4 control-label">{{'gameLength' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="number" id="gameLength" name="gameLength" class="form-control" data-ng-model="ogame.gameLength"
+                   placeholder="{{'gameLength' | translate }}" required step="5"/>
+            <br/>
+
+            <div data-ng-show="ogameForm.gameLength.$invalid && gameLength.title.$touched" class="alert alert-danger">
+                <span ng-show="ogameForm.gameLength.$error.required">{{'deOgameLengthRequired' | translate}}</span>
+            </div>
+        </div>
+	 </div>
+     
+</div>
+
+<div class="row" ng-if="!newGameMode">
+
+    <div class="col-xs-12 col-sm-6 col-md-6 form-group">
+        <label class="col-md-4 control-label">{{'lStartedTime' | translate }}</label>
+
+        <div class="col-md-8 controls">
+            <p class="input-group">
+                <input type="text" class="form-control" datetime-picker="dd MMM yyyy HH:mm" ng-model="ogame.startedDate" is-open="isOpen.startedDate"  />
+                <span class="input-group-btn">
+                    <button type="button" class="btn btn-default" ng-click="openCalendar($event, 'startedDate')">{{'openCalender' | translate}}</button>
+                </span>
+
+            </p>
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6 form-group">
+        <label class="col-md-4 control-label">{{'lEndedTime' | translate }}</label>
+
+        <div class="col-md-8 controls">
+            <p class="input-group">
+                <input type="text" class="form-control" datetime-picker="dd MMM yyyy HH:mm" ng-model="ogame.endedDate" is-open="isOpen.endedDate"/>
+                <span class="input-group-btn">
+                    <button type="button" class="btn btn-default" ng-click="openCalendar($event, 'endedDate')">{{'openCalender' | translate}}</button>
+                </span>
+
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+    
+    <div class="col-xs-12 col-sm-6 col-md-6 form-group">
+        <label for="homeTeam" class="col-md-4 control-label">{{'lHomeTeam' | translate }}</label>
+
+        <div class="col-md-8">
+
+            <ui-select ng-model="ogame.homeTeam" theme="bootstrap" id="homeTeam">
+                <ui-select-match placeholder="{{'dhSelects'|translate}}">
+                    <span ng-bind="$select.selected.name"></span>
+                </ui-select-match>
+                <ui-select-choices repeat="oteam._id as oteam in oteams | filter:$select.search"
+                                   refresh="searchOfTeams($select.search)"
+                                   refresh-delay="300">
+                    {{oteam.name}}
+                    <br/>
+                </ui-select-choices>
+            </ui-select>
+        </div>
+    </div>
+		
+    <div class="col-xs-12 col-sm-6 col-md-6 form-group">
+        <label for="guestTeam" class="col-md-4 control-label">{{'lGuestTeam' | translate }}</label>
+
+        <div class="col-md-8">
+
+            <ui-select ng-model="ogame.guestTeam" theme="bootstrap" id="guestTeam">
+                <ui-select-match placeholder="{{'dhSelects'|translate}}">
+                    <span ng-bind="$select.selected.name"></span>
+                </ui-select-match>
+                <ui-select-choices repeat="oteam._id as oteam in oteams | filter:$select.search"
+                                   refresh="searchOfTeams($select.search)"
+                                   refresh-delay="300">
+                    {{oteam.name}}
+                    <br/>
+                </ui-select-choices>
+            </ui-select>
+        </div>
+    </div>
+</div>   
+<div class="row" ng-hide="tournamentGame">
+    <div class="col-xs-12 col-sm-6 col-md-6 form-group">
+        <label for="gameType" class="col-md-4 control-label">{{'lGameType' | translate }}</label>
+
+        <div class="col-md-8">
+					<select id="gameType" name="visibility" class="form-control"
+                    data-ng-model="ogame.gameType" required>
+                <option data-ng-repeat="gameType in gameTypes" value="{{gameType}}">
+                    {{'vGameType'+ gameType | translate}}
+                </option>
+            </select>
+            <br/>
+            <div data-ng-show="ogameForm.gameType.$invalid && ogameForm.gameType.$touched" class="alert alert-danger">
+                <span data-ng-show="ogameForm.gameType.$error.required">{{'ogame.gameType.required' | translate}}</span>
+            </div> 
+						
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6 form-group">
+        <label for="scope" class="col-md-4 control-label">{{'lGameScope' | translate }}</label>
+
+        <div class="col-md-8">
+            <select id="scope" name="scope" class="form-control"
+                    data-ng-model="ogame.scope" required>
+                <option data-ng-repeat="scope in gameScopes" value="{{scope}}">
+                    {{'vGameScope'+ scope | translate}}
+                </option>
+            </select>
+            <br/>
+            <div data-ng-show="ogameForm.scope.$invalid && ogameForm.scope.$touched" class="alert alert-danger">
+                <span data-ng-show="ogameForm.scope.$error.required">{{'ogame.scope.required' | translate}}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+	  <div class="col-xs-12 col-sm-6 col-md-6 form-group">
+        <label class="col-md-4 control-label">{{'lGameSignupType' | translate }}</label>
+
+        <div  class="radio-inline col-md-8">
+            <label class="radio-inline">
+                <input type="radio" name="signupY" id="signupY" ng-model="ogame.signinType" value="Y" />
+                {{ 'vGameSigninY'| translate }}
+            </label>
+            <label class="radio-inline">
+                <input type="radio" name="signupN" id="signupN"  ng-model="ogame.signinType" value="N" />
+                {{ 'vGameSigninN'| translate }}
+            </label>
+        </div>
+
+    </div>
+	<div class="col-xs-12 col-sm-6 col-md-6 form-group">
+        <label class="col-md-4 control-label">{{'lGameCheckinType' | translate }}</label>
+
+        <div  class="radio-inline col-md-8">
+            <label class="radio-inline">
+                <input type="radio" name="checkinY" id="checkinY" ng-model="ogame.checkinType" value="Y" />
+                {{ 'vGameCheckinY'| translate }}
+            </label>
+            <label class="radio-inline">
+                <input type="radio" name="checkinN" id="checkinN"  ng-model="ogame.checkinType" value="N" />
+                {{ 'vGameCheckinN'| translate }}
+            </label>
+        </div>
+
+    </div>
+</div>
+
+<div class="form-group">
+    <div class="col-xs-12 col-sm-12 col-md-12 form-group">
+        <label for="sponsors" class="col-md-2 control-label">{{'Sponsors' | translate }}</label>
+
+        <div class="col-md-10">
+
+            <ui-select multiple name="sponsors" ng-model="ogame.sponsors" theme="bootstrap" id="sponsors">
+                <ui-select-match placeholder="{{'dhSelects' | translate}}">
+                    <b>{{$item.name}}</b>
+                </ui-select-match>
+                <ui-select-choices repeat="sponsor._id as sponsor in sponsors | filter:$select.search"
+                                   refresh="searchSponsors($select.search)"
+                                   refresh-delay="300">
+                    {{sponsor.name}} 
+                    <br/>
+                </ui-select-choices>
+            </ui-select>
+        </div>
+    </div>
+</div>
+
+<div class="row" ng-if="tournamentGame">
+
+    <div class="col-xs-12 col-sm-12 col-md-12 form-group">
+        <label class="col-md-2 control-label">{{'Referees' | translate }}</label>
+
+        <div class="col-md-10 controls">
+            <p class="input-group">
+                <span
+                        isteven-multi-select
+                        input-model="tournamentReferees"
+                        output-model="ogame.referees"
+                        button-label="name"
+                        item-label="name"
+                        tick-property="ticked"
+                        >
+                </span>
+            </p>
+        </div>
+    </div>
+</div>
+<div class="row" ng-if="tournamentGame">
+		<div class="col-xs-12 col-sm-6 col-md-6 form-group" ng-show="odivision.groups.length">
+        <label class="col-md-4 control-label">{{'lGameRound' | translate }}</label>
+        <div class="col-md-8 controls"> 
+					<select name="round" id="group" class="form-control" data-ng-model="ogame.gameRound" ng-options="round.id as round.name for round in roundOptions">
+          </select> 
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6 form-group" ng-show="odivision.groups.length && ogame.gameRound === 'G'">
+        <label class="col-md-4 control-label">{{'lGameGroup' | translate }}</label>
+        <div class="col-md-8 controls"> 
+					<select name="group" id="group" class="form-control" data-ng-model="ogame.group" ng-options="group for group in groupOptions">
+               
+          </select>            
+        </div>
+    </div>
+
+</div>
+
+<div class="row" ng-hide="tournamentGame">
+    <div class="form-group">
+        <div class="col-xs-12 col-sm-12 col-md-12 form-group">
+            <label for="referees" class="col-md-2 control-label">{{'Referees' | translate }}</label>
+
+            <div class="col-md-10">
+
+                <ui-select multiple name="referees" ng-model="ogame.referees" theme="bootstrap" id="referees">
+                    <ui-select-match placeholder="{{'dhSelects' | translate}}">
+                        <b>{{$item.displayName}}</b>
+                    </ui-select-match>
+                    <ui-select-choices repeat="referee in referees | filter:$select.search"
+                                       refresh="searchReferees($select.search)"
+                                       refresh-delay="300">
+                        {{referee.displayName}}
+                        <br/>
+                    </ui-select-choices>
+                </ui-select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="form-group">
+    <div class="col-xs-12 col-sm-12 col-md-12 form-group">
+        <label for="description" class="col-md-2 control-label">{{'Description' | translate }}</label>
+
+        <div class="col-md-10">
+            <textarea rows="6" id="description" name="description" class="form-control" data-ng-model="ogame.description"
+                      maxlength="4000">
+            </textarea>
+        </div>
+    </div>
+
+</div>

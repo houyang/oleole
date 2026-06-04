@@ -1,0 +1,86 @@
+    <section data-ng-controller="MessagesController" data-ng-init="onMessageCreate()">
+			<div class="row">
+				<ol class="breadcrumb">
+					<li><a data-ui-sref="threads.list">{{'hm_message'| translate}}</a></li>
+	 					<li class="active">{{'hm_send_message' | translate}}</li>
+				</ol>
+			</div>
+        <!-- div class="page-header">
+            <h4 class="text-center">{{'hm_send_message' | translate }}</h4>
+        </div-->
+            <p class="text-center small">{{'' | translate }} </p>
+        <form data-ng-submit="send(createThreadForm.$valid)" class="form-horizontal" autocomplete="off" name="createThreadForm" novalidate>
+
+            <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+            <!--div class="form-group">
+                <div class="col-xs-12  col-sm-12  col-md-12">
+                    <label for="contactMethod" class="col-xs-12 col-sm-2  col-md-2 control-label">{{'tm_contact_method' | translate }}</label>
+                    <div class="col-xs-8 col-sm-10  col-md-10 control">
+                        <label class="radio-inline">
+                        <input type="radio" id="offlinemessage" name="contactMethod"  value='offline' data-ng-model="contactMethod" ng-change="resetReceivers()"></input>{{'tm_offline'|translate}}</label>
+
+                        <label class="radio-inline">
+                        <input type="radio" id="onlinechat" name="contactMethod"  value='online' data-ng-model="contactMethod" ng-change="resetReceivers()">  </input>{{'tm_online'|translate}} </label>
+                    </div>
+                </div>
+
+            </div-->
+            <div class="form-group" ng-show="showToElement">
+                <div class="col-xs-12 col-md-12">
+                    <label class="col-xs-2 control-label">{{'tm_to' | translate }}</label>
+                    <div class="col-xs-8 col-sm-8 col-md-8 ">
+                        <ui-select name="receivers" multiple ng-model="thread.receivers" theme="bootstrap">
+                            <ui-select-match placeholder="{{'dhSelectUsers'|translate}}">{{$item.displayName}} &lt;{{$item.email}}&gt;</ui-select-match>
+                            <ui-select-choices repeat="user._id as user in users | filter:$select.search"  refresh="searchUsers($select.search)"
+                                               refresh-delay="300">
+                                <div ng-bind-html="user.displayName"></div>
+                                <small>
+                                    <b>{{user.displayName}}</b><span>&lt;{{user.email}}&gt;</span>
+                                    {{user.username}}
+                                </small>
+                                <br />
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group" ng-show="contactMethod === 'offline'">
+                <div class="col-xs-12 col-md-12">
+                    <label for="subject" class="col-xs-2  col-md-2 control-label">{{'tm_subject' | translate }}</label>
+                    <div class="col-xs-8  col-md-8">
+                        <input type="text" id="subject" name="subject" class="form-control" data-ng-model="thread.subject" data-ng-maxlength="50" />
+                        <div ng-show="createThreadForm.$submitted || createThreadForm.subject.$invalid && createThreadForm.subject.$dirty">
+                            <br />
+
+                            <div class="alert alert-warning" ng-show="createThreadForm.subject.$error.required">{{'deNoMsgSubjectRequired' | translate}}.</div>
+                            <div class="alert alert-warning" ng-show="createThreadForm.subject.$error.maxlength">{{'deMaxLength' | translate}}</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-group">
+                <div class="col-xs-12 col-md-12">
+                    <label for="description" class="col-xs-2 col-md-2 control-label">{{'tm_content' | translate }}</label>
+                    <div class="col-sm-8">
+                        <textarea rows="6"  id="description" name="messageBody" class="form-control" data-ng-model="message.body" required maxlength="4000">
+                        </textarea>
+                        <br/>
+                        <div ng-show="createThreadForm.$submitted || createThreadForm.messageBody.$invalid && createThreadForm.messageBody.$dirty">
+                         
+                            <div class="alert alert-warning" ng-show="createThreadForm.messageBody.$error.required">{{'deNoMsgContentRequired' | translate}}.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="text-center col-xs-12">
+                    <button type="submit" class="btn btn-large btn-primary">
+                        {{'btSend' | translate }}</button>
+
+                    <a type="btn" ng-click="cancelSendMessage()" class="btn btn-large btn-primary">{{'Cancel' | translate }}</a>
+                </div>
+            </div>
+        </form>
+    </section>

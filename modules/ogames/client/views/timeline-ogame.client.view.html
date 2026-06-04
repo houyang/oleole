@@ -1,0 +1,115 @@
+<section data-ng-controller="OgameController" data-ng-init="viewTimeline()">
+	
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="ogames.search">{{'Games'| translate}}</a></li>
+			<li class="active">{{ogame.homeTeam.shortName}}  - {{ogame.guestTeam.shortName}}</li>
+		</ol>
+	</div>
+
+	<div class="page-header">
+		<div class="row text-center">
+			<h4>{{'hGameTimeline'| translate }} </h4>
+
+				<div class="col-xs-4 col-sm-2 col-md-2 pull-left"> 
+					<a id="profile" ng-href="/ogames/{{ogames._id}}">
+						{{ogame.shortName}} 
+					</a>
+					<div ng-repeat="score in [ogame.score]" ng-include="'modules/core/views/templates/item-rating.template.html'"
+							 style="margin-bottom: 10px;"></div>
+
+				</div>
+				<div class="col-xs-4 col-sm-2 col-md-2 pull-right">
+					<span class="small">
+						<img src="{{qrCodePath}}" alt="QR Code"/>
+					</span>
+				</div>
+		</div>
+	</div>
+
+	<div class="row" >
+
+		<div class="col-xs-12 col-sm-4 col-md-4" ng-show="ogame.imagePath.medium">
+			<h5 class="text-center" >
+				<a id="profileImg" ng-href="/ogames/{{ogame._id}}">
+			<span class="small">
+				<img ng-src="{{ogame.imagePath.medium| trusted}}" class="large-profile-image"
+					 title="{{ogame.name}}" alt="{{ogame.name}}"/>
+			</span>
+				</a>
+			</h5>
+		</div>
+
+	</div>
+	<div class="row">
+		<div class="col-md-6 col-sm-6 border-right">
+			<h3 class="pull-right">{{ogame.homeTeam.shortName}} - {{ogame.homeTeamScore}}</h3>
+			<span data-ng-repeat ="player in ogame.startingTeam.homeTeam">
+				{{player.displayName}} {{player.jerseyNumber}} ({{player.lastName}}, {{player.firstName}}) 
+			</span>
+		</div>
+		<div class="col-md-6 col-sm-6">
+			<h3>{{ogame.guestTeamScore}} - {{ogame.guestTeam.shortName}}</h3>
+			<span data-ng-repeat ="player in ogame.startingTeam.guestTeam">
+				{{player.displayName}} {{player.jerseyNumber}} ({{player.lastName}}, {{player.firstName}}) 
+			</span>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-offset-3 col-md-6 col-sm-offset-3 col-sm-6">
+			<hr />
+			<div class="timeline">
+				<div data-ng-repeat="record in timelineItems | orderBy:'time':true">
+					<div data-ng-class="record.team">
+						<div data-ng-class="" > 
+							<span data-ng-if="record.time">{{(record.time)}}' </span>
+							 
+							<span class="glyphicon glyphicon-record badge badge-success" data-ng-if="timelineItemTypes[record.timelineType] ==='goal'"> 
+								{{'vRt' + timelineItemTypes[record.timelineType]|translate}}</span>
+							<span class="glyphicon glyphicon-alert badge badge-yellow" data-ng-if="timelineItemTypes[record.timelineType] ==='yellowcard'"> 
+								{{'vRt' + timelineItemTypes[record.timelineType]|translate}}</span>
+							<span class="glyphicon glyphicon-ban-circle badge badge-red" data-ng-if="timelineItemTypes[record.timelineType] ==='redcard'"> 
+								{{'vRt' + timelineItemTypes[record.timelineType]|translate}}</span>
+							<span class="glyphicon glyphicon-resize-horizontal badge badge-info" data-ng-if="timelineItemTypes[record.timelineType] ==='substitution'"> 
+								{{'vRt' + timelineItemTypes[record.timelineType]|translate}}</span>
+						  
+						</div>
+						 
+						<div data-ng-class="" ng-if="record.player"> 
+							 
+								{{record.player.displayName}} {{record.player.jerseyNumber}} ({{record.player.lastName}}, {{record.player.firstName}})
+							 
+						</div>
+						<div data-ng-class="" ng-if="record.replaced">
+							<!--label>{{'replaced'| translate }}</label-->
+							<div>
+								{{record.replaced.displayName}} {{record.replaced.jerseyNumber}} ({{record.replaced.lastName}}, {{record.replaced.firstName}})
+							</div>
+						</div>
+
+						<div data-ng-class="" data-ng-if="record.assistedBy">
+							<label>{{'assistedBy'| translate }}</label>
+							<div>
+								<span>{{record.assistedBy.displayName}} {{record.assistedBy.jerseyNumber}} ({{record.assistedBy.lastName}}, {{record.assistedBy.firstName}})</span>
+							</div>
+						</div>
+						<div data-ng-class="" data-ng-if="record.replacedBy">
+							<label>{{'replacedBy'| translate }}</label>
+							<div>
+								<span>{{record.replacedBy.displayName}} {{record.replacedBy.jerseyNumber}} ({{record.replacedBy.lastName}}, {{record.replacedBy.firstName}})</span>
+							</div>
+						</div>
+						<!--div data-ng-class="" data-ng-if="record.time">
+							<label>{{'Time'| translate }}</label>
+							<div>
+								{{getTimeStamp(record.time)}}
+							</div>
+						</div-->
+						<hr />
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

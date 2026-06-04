@@ -1,0 +1,12 @@
+<section data-ng-controller="ReviewsController" data-ng-init="loadReview()">
+    <div class="page-header">
+        <h3 class=" text-center">{{'Review' | translate }}</h3>
+        <p class="text-center small">{{'' | translate }} </p>
+    </div>
+    <div class="page-body">
+        <form data-ng-submit="update()" class="signin form-horizontal" >
+             <div ng-include src="'modules/reviews/views/templates/edit-review.template.html'">
+             </div> 
+        </form>         
+    </div>        
+</section>

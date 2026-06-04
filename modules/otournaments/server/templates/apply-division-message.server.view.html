@@ -1,0 +1,10 @@
+<p>{{'hello' | translate(language)}}</p>
+<p>
+    {{ 'applied_to_division' | translate(language, {oteam: otournamentTeam.team, otournament: otournamentTeam.tournament})}}
+</p>
+<p>{{'visit_url_to_accept_application' | translate(language)}}:</p>
+<p>
+    <a href="{{baseUrl}}/odivisions/{{otournamentTeam.division._id.toString()}}/teams/edit">
+        {{baseUrl}}/odivisions/{{otournamentTeam.division._id.toString()}}/teams/edit
+    </a>
+</p>

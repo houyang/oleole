@@ -1,0 +1,48 @@
+[
+	{
+	"_id": {
+		"$oid": "56cd5e54a9684f7e917960e7"
+	},
+	"createdBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"owners":[{
+		"$oid": "563355d0922c11ec01091d60"
+	}],
+	"name": "Barclays",
+	"statement":"Over 325 years of history and expertise in banking",
+	"url":"http://www.barclays.co.uk/PersonalBanking/P1242557947640",
+	"contactName":"David B.",
+	"email":"email@barclays.com",
+	"phone":"1233241235",
+	"website":"http://www.barclays.co.uk", 
+	"imagePath":{"small":"http://www.barclays.co.uk/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1367524209607&ssbinary=true",
+	"medium":"http://www.barclays.co.uk/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1367524209607&ssbinary=true",
+	"large":"http://www.barclays.co.uk/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1367524285313&ssbinary=true"},
+	"description":"Barclays /ˈbɑːrkliz/ is a British multinational banking and financial services company headquartered in London.."
+},
+{
+	"_id": {
+		"$oid": "56cd5e54a9684f7e917960e8"
+	},
+	"createdBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"owners":[{
+		"$oid": "563355d0922c11ec01091d60"
+	}],
+	"name": "Lee Sports",
+	"statement":"oneline Soccer uniform",
+	"url":"https://soccershirtsonline.com/",
+	"contactName":"David B.",
+	"email":"email@soccershirtsonline.com",
+	"phone":"99933241235",
+	"website":"https://soccershirtsonline.com/",
+	"address":{"$oid":"5590c44d8c269b0d2351c3cc"},
+	"imagePath":{"small":"https://dz0995rhbg4bh.cloudfront.net/images/thumbnails/3ODHyMrso3fApKOWkcTg5pfe4aHQ0cw=_800x600.jpg",
+	"medium":"https://dz0995rhbg4bh.cloudfront.net/images/thumbnails/3ODHyMrso3fApKOWkcTg5pfe4aHQ0cw=_800x600.jpg",
+	"large":"https://dz0995rhbg4bh.cloudfront.net/images/thumbnails/3ODHyMrso3fApKOWkcTg5pfe4aHQ0cw=_800x600.jpg"},
+	"description":"Buy your uniform from our selection of Football Shirts, Soccer Shorts, and Team Socks."
+}
+]
+

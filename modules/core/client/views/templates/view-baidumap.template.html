@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="initial-scale=1.0, user-scalable=no" />
+  <style type="text/css">
+    
+   body, html,#allmap {width: 100%;height: 100%;overflow: hidden;margin:0;font-family:"微软雅黑";max-width:none;}  
+  </style>
+  <script type="text/javascript" src="http://api.map.baidu.com/api?v=2.0&ak=fvG1c9qDncC9YG37yRcevbPL"></script>
+<script src="/lib/angular/angular.min.js"></script>
+  <title>地址</title>
+</head>
+<body>
+  <div id="allmap" ng-app="map" ng-controller="mapCtrl" ng-init="showMap()"></div>
+</body>
+</html>
+<script type="text/javascript">
+    var app = angular.module('map', []);
+    var getJsonFromUrl = function() {
+      var query = location.search.substr(1);
+      var result = {};
+      query.split("&").forEach(function(part) {
+        var item = part.split("=");
+        result[item[0]] = decodeURIComponent(item[1]);
+      });
+      return result;
+    };
+
+    app.controller('mapCtrl', function($scope, $location) { 
+
+      $scope.showMap = function (){  
+        var params = getJsonFromUrl(); 
+        var city = params.city; 
+        if (!city)
+          return;
+
+        var country = params.country; 
+        country = country ? country : 'CHN';
+
+        var map = new BMap.Map("allmap");
+        var point = new BMap.Point(116.331398,39.897445);
+
+        var address =  params.address; 
+        map.centerAndZoom(point,12); 
+        var myGeo = new BMap.Geocoder();  
+        myGeo.getPoint(address, function(point){
+          if (point) {
+            if (!address)
+              map.centerAndZoom(point, 2);
+            else
+              map.centerAndZoom(point, 16);
+           // point.icon = 'img/mappiont.png';
+           // point.title = city;
+           // point.content = address;
+            map.addOverlay(new BMap.Marker(point));
+          } 
+        }, city);
+      };
+  }); 
+</script>

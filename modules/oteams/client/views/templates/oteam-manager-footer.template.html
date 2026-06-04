@@ -1,0 +1,33 @@
+ 
+<div class="pull-right" >  
+	<span data-ng-show="authentication.user && isTeamManager(oteam)"> 
+		 
+		<a class="btn btn-sm" data-ui-sref="oteams.edit({teamId:oteam._id})" >
+			<span class="glyphicon glyphicon-edit"> {{"btEdit" | translate}}</span>
+		</a>  
+
+		<a class="btn btn-sm" data-ui-sref="oteams.managedMembers({teamId:oteam._id})" >
+				<span class="glyphicon glyphicon-user"> {{"btMembers" | translate}}</span>
+	</a>
+		<a class="btn btn-sm" data-ui-sref="oteams.invite({teamId:oteam._id})"  >
+			<span class="glyphicon glyphicon-send"> {{"btInvite" | translate}}</span>
+		</a>
+
+		<!--a class="btn btn-sm" data-ui-sref="oteams.participatingTournaments({teamId: oteam._id})" >
+			{{'participatingTournaments'| translate }}
+		</a-->
+		<a class="btn btn-sm" data-ui-sref="oteams.managedgames({teamId:oteam._id})" >
+		<span class="glyphicon glyphicon-record"> {{"Games" | translate}}</span>
+	</a>
+	
+	<a class="btn btn-sm" data-ui-sref="oteams.managedtournaments({teamId:oteam._id})" >
+		<span class="glyphicon glyphicon-th-list"> {{"Tournaments" | translate}}</span>
+	</a>
+		   <a class="btn btn-sm"  data-ng-click="remove(oteam, $index)">
+			   <span class="glyphicon glyphicon-trash" > {{"btRemove" | translate}}</span>
+		   </a>
+		
+	</span>
+	
+</div> 
+

@@ -1,0 +1,17 @@
+[{
+		"_id": {
+			"$oid": "578b7b71178bb780d5faca4e"
+		},
+		"city": "Toronto",
+		"state": {
+			"$oid": "578b7896178bb780d5faca48"
+		}
+	}, {
+		"_id": {
+			"$oid": "578b7b71178bb780d5faca4f"
+		},
+		"city": "Vancouver",
+		"state": {
+			"$oid": "578b7896178bb780d5faca46"
+		}
+	}]

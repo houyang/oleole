@@ -1,0 +1,37 @@
+<section data-ng-controller="EdocsController" data-ng-init="edit()">
+   
+	 <div class="row">
+          
+        <ol class="breadcrumb" ng-if="edoc.publisherType === 'tournament'">
+					 
+            <li  ng-show="otournament"><a data-ui-sref="otournaments.directedTournaments">{{'Tournaments' | translate}}</a></li>
+            <li  ng-show="otournament"><a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">{{otournament.title}}</a></li>
+            <li  ng-show="otournament"><a  data-ui-sref="otournaments.managedDocs({tournamentId: otournament._id})">
+							 {{"hTournamenDocsManagement" | translate}}
+            </a>
+					 </li> 
+						<li class="active">{{"hEditEdoc"|translate}}</li>
+        </ol>
+  
+    </div> 
+	<div class="page-header" ng-if="edoc.publisherType !== 'tournament'">
+      
+        <h4>{{'hEditEdoc' | translate}}</h4>
+    </div>
+
+    <div class="row  text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div>  
+    <div class="col-md-12">
+        <form name="edocForm" class="form-horizontal" data-ng-submit="update()" novalidate unsaved-warning-form>
+            <div ng-include src="'modules/edocs/views/templates/edit-edoc.template.html'"></div>
+            <div class="form-group text-center">
+                <a type="button" href="/photos/create?type=edoc&id={{edoc._id}}" class="btn btn-primary">{{'btn_image_upload' | translate}}</a>
+                <button type="submit" value="Update" class="btn btn-primary">{{'Save' | translate}}</button>
+								
+                <!-- a data-ng-click="remove()" class="btn btn-default">{{'btDelete' | translate}}</a-->
+                <a data-ng-click="cancel(edoc)" class="btn btn-default">{{'Cancel' | translate}}</a>
+            </div> 
+        </form>
+    </div>
+</section>

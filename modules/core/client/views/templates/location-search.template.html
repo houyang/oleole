@@ -1,0 +1,38 @@
+<div class="row">
+    <div class="col-xs-10 col-sm-4 col-md-4">
+        <label for="country" class="control-label">{{'Country' | translate }}</label>
+        <div class="control">
+            <select class="form-control" id="country" data-ng-model="adv.selectedCountry" data-ng-change="loadStates(adv.selectedCountry)">
+                <option value="" selected>{{'all' | translate}}</option>
+                <option value="CHN">{{'C_CHN' | translate}}</option>
+                <option value="USA" >{{'C_USA' | translate}}</option>
+								<option value="CAN" >{{'C_CAN' | translate}}</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xs-10 col-sm-4 col-md-4">
+        <label for="state" class="control-label">{{'l_State' | translate }}</label>
+
+        <div class="control">
+            <select class="form-control" id="state" data-ng-model="adv.selectedState"  data-ng-options="state.state for state in adv.statesOfCountry |orderBy:'state' track by state._id" data-ng-change="loadCities(adv.selectedState._id)">
+            </select>
+        </div>
+    </div>
+    <div class="col-xs-10 col-sm-4 col-md-4">
+        <label for="city" class="control-label">{{'l_city' | translate }}</label>
+        <div class="control">
+            <select class="form-control" id="city" data-ng-model="adv.selectedCity"  data-ng-options="city.city for city in adv.citiesOfCountry | orderBy:'city' track by city._id " data-ng-change="loadDistricts(adv.selectedCity._id)">
+            </select>
+        </div>
+    </div>
+    <div class="col-xs-10 col-sm-4 col-md-4">
+        <label for="district" class="control-label">{{'l_district' | translate }}</label>
+        <div class="control">
+            <select class="form-control" id="district" data-ng-model="adv.selectedDistrict"  data-ng-options="district.district for district in adv.districtsOfCountry track by district._id">
+            </select>
+        </div>
+    </div>
+</div>

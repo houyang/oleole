@@ -1,0 +1,638 @@
+[
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "55b04ad3ccee4f8766343f78"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "admin",
+    "displayName": "Admininistrator",
+    "email": "admin@yigongyun.org",
+    "firstName": "Admin",
+    "lastName": "Yigongyun",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "admin"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "admin"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "55b1766d208402086abdf353"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "operator",
+    "displayName": "Operator",
+    "email": "operator@yigongyun.org",
+    "firstName": "Operator",
+    "lastName": "Yigongyun",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "operator"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "operator"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "56321e913bbd15a82a53ff0e"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "manager",
+    "displayName": "Fenway Sports Group",
+    "email": "contact@fsg.org",
+    "firstName": "Fenway",
+    "imagePath": {
+      "large": "modules/users/img/default/256/f.png",
+      "medium": "modules/users/img/default/128/f.png",
+      "small": "modules/users/img/default/48/f.png"
+    },
+    "lastName": "Sports Group",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "manager"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "fsg"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "56332e1a922c11ec01091d57"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "manager",
+    "displayName": "Roman Abramovich",
+    "email": "roman@gmail.org",
+    "firstName": "Fenway",
+    "imagePath": {
+      "large": "modules/users/img/default/256/r.png",
+      "medium": "modules/users/img/default/128/r.png",
+      "small": "modules/users/img/default/48/r.png"
+    },
+    "lastName": "Abramovich",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "manager"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "roman"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "56332ee1922c11ec01091d59"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "manager",
+    "displayName": "Ed Woodward",
+    "email": "edwoodward@gmail.org",
+    "firstName": "Ed",
+    "imagePath": {
+      "large": "modules/users/img/default/256/e.png",
+      "medium": "modules/users/img/default/128/e.png",
+      "small": "modules/users/img/default/48/e.png"
+    },
+    "lastName": "Woodward",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "manager"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "edwoodward"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "56333af9922c11ec01091d5b"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "player",
+    "displayName": "Jordan Henderson",
+    "email": "henderson@gmail.com",
+    "firstName": "Jordan",
+    "imagePath": {
+      "large": "modules/users/img/default/256/h.png",
+      "medium": "modules/users/img/default/128/h.png",
+      "small": "modules/users/img/default/48/h.png"
+    },
+    "lastName": "Henderson",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "player"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "henderson"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "56333c9d922c11ec01091d5c"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "manager",
+    "displayName": "Pep Lijnders",
+    "email": "lijnders@gmail.com",
+    "firstName": "Pep",
+    "imagePath": {
+      "large": "modules/users/img/default/256/l.png",
+      "medium": "modules/users/img/default/128/l.png",
+      "small": "modules/users/img/default/48/l.png"
+    },
+    "lastName": "Lijnders",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "coach",
+			"manager"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "lijnders"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "56333dc4922c11ec01091d5e"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "player",
+    "displayName": "Cameron Brannagan",
+    "email": "brannagan@gmail.com",
+    "firstName": "Cameron",
+    "imagePath": {
+      "large": "modules/users/img/default/256/b.png",
+      "medium": "modules/users/img/default/128/b.png",
+      "small": "modules/users/img/default/48/b.png"
+    },
+    "lastName": "Brannagan",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "player"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "brannagan"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "563355d0922c11ec01091d60"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "displayName": "Barclays",
+    "email": "barclays@gmail.com",
+    "firstName": "Barclays",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "barclays"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "563389c0922c11ec01091d66"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "player",
+    "displayName": "John Terry",
+    "email": "terry@gmail.com",
+    "firstName": "John",
+    "imagePath": {
+      "large": "modules/users/img/default/256/t.png",
+      "medium": "modules/users/img/default/128/t.png",
+      "small": "modules/users/img/default/48/t.png"
+    },
+    "lastName": "Terry",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "player"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "terry"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "56338a7c922c11ec01091d67"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "coach",
+    "displayName": "Jose Mourinho",
+    "email": "mourinho@gmail.com",
+    "firstName": "Jose",
+    "imagePath": {
+      "large": "modules/users/img/default/256/m.png",
+      "medium": "modules/users/img/default/128/m.png",
+      "small": "modules/users/img/default/48/m.png"
+    },
+    "lastName": "Mourinho",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "coach"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "mourinho"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "56339172922c11ec01091d6a"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "player",
+    "displayName": "Wayne Rooney",
+    "email": "rooney@gmail.com",
+    "firstName": "Wayne",
+    "imagePath": {
+      "large": "modules/users/img/default/256/r.png",
+      "medium": "modules/users/img/default/128/r.png",
+      "small": "modules/users/img/default/48/r.png"
+    },
+    "lastName": "Rooney",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "player"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "rooney"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "56339259922c11ec01091d6b"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "coach",
+    "displayName": "Louis Van Gaal",
+    "email": "lvg@gmail.com",
+    "firstName": "Louis",
+    "imagePath": {
+      "large": "modules/users/img/default/256/l.png",
+      "medium": "modules/users/img/default/128/l.png",
+      "small": "modules/users/img/default/48/l.png"
+    },
+    "lastName": "Van Gaal",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "coach"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "lvg"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "56358f829a29fbe004e20f66"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "player",
+    "displayName": "Christian Benteke",
+    "email": "benteke@gmail.com",
+    "firstName": "Christian",
+    "imagePath": {
+      "large": "modules/users/img/default/256/b.png",
+      "medium": "modules/users/img/default/128/b.png",
+      "small": "modules/users/img/default/48/b.png"
+    },
+    "lastName": "benteke",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "player"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "benteke"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "563596e29a29fbe004e20f69"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "player",
+    "displayName": "Juan Mata",
+    "email": "mata@gmail.com",
+    "firstName": "Juan",
+    "imagePath": {
+      "large": "modules/users/img/default/256/m.png",
+      "medium": "modules/users/img/default/128/m.png",
+      "small": "modules/users/img/default/48/m.png"
+    },
+    "lastName": "Mata",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "player"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "mata"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "56359bed9a29fbe004e20f6c"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "player",
+    "displayName": "Philippe Coutinho",
+    "email": "coutinho@gmail.com",
+    "firstName": "Philippe",
+    "imagePath": {
+      "large": "modules/users/img/default/256/c.png",
+      "medium": "modules/users/img/default/128/c.png",
+      "small": "modules/users/img/default/48/c.png"
+    },
+    "lastName": "Coutinho",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "player"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "updatedDate": {
+      "$date": "2014-11-01T14:37:18.342Z"
+    },
+    "username": "coutinho"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "5635ad599a29fbe004e20f88"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "referee",
+    "displayName": "Martin Atkinson",
+    "email": "martin@gmail.com",
+    "firstName": "martin",
+    "imagePath": {
+      "large": "modules/users/img/default/256/a.png",
+      "medium": "modules/users/img/default/128/a.png",
+      "small": "modules/users/img/default/48/a.png"
+    },
+    "lastName": "Atkinson",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "referee"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "username": "martin"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "5635ad8e9a29fbe004e20f89"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "referee",
+    "displayName": "Mark Clattenburg",
+    "email": "clattenburg@gmail.com",
+    "firstName": "Mark",
+    "imagePath": {
+      "large": "modules/users/img/default/256/c.png",
+      "medium": "modules/users/img/default/128/c.png",
+      "small": "modules/users/img/default/48/c.png"
+    },
+    "lastName": "Clattenburg",
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "referee"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "username": "clattenburg"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "5635ad8e9a29fbe004e20f8a"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "director",
+    "displayName": "Mr. R ",
+    "email": "rong@oleole.com",
+    "firstName": "Meng",
+    "lastName": "Rong",
+    "imagePath": {
+      "large": "modules/users/img/default/256/r.png",
+      "medium": "modules/users/img/default/128/r.png",
+      "small": "modules/users/img/default/48/r.png"
+    },
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "director", 
+			"manager",
+			"player"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "username": "rongm"
+  },
+  {
+    "__v": 0,
+    "_id": {
+      "$oid": "5635ad8e9a29fbe004e20f8b"
+    },
+    "createdDate": {
+      "$date": "2014-10-30T02:51:17.058Z"
+    },
+    "defaultRole": "director",
+    "displayName": "Mike",
+    "email": "mike@oleole.com",
+    "firstName": "Mike",
+    "lastName": "Ren",
+    "imagePath": {
+      "large": "modules/users/img/default/256/r.png",
+      "medium": "modules/users/img/default/128/r.png",
+      "small": "modules/users/img/default/48/r.png"
+    },
+    "location": {
+      "$oid": "54602fd8ea9d84dd8b33bd8e"
+    },
+    "password": "hYSUkxF3XnNXPKdEeB4NKkH9/Cfy54QATHPeBzTOO9XJAOP3zeI2IS8sgovWrvc0kMQM/3CJSlxt/v46VYdcwg==",
+    "provider": "local",
+    "roles": [
+      "user",
+      "director",
+			"manager",
+			"player"
+    ],
+    "salt": "Z#����\u000e1$\u0009���ʖC",
+    "username": "miker"
+  }
+]
+

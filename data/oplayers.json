@@ -1,0 +1,177 @@
+[{
+	"_id": {
+		"$oid": "56358f919a29fbe004e20f67"
+	},
+	"statement":"Soccer is fun",
+	"description":"Played in major leagure",
+	"score":3.6,
+	"preferPosition": "F",
+	"reviewCount":123,
+	"gameCount":325,
+	"tournamentCount":24,
+	"teamCount":6,
+	"goalCount":423,
+	"redCount":10,
+	"yellowCount":5,
+	"playerLevel":"P",
+	"favoritePlayer":"Messi",
+	"profileScope":"P",
+	"favoriteTeam":"Barcelona",
+	"playerStatus":"A",
+	"profileStatus":"V",
+	"user": {
+		"$oid": "56358f829a29fbe004e20f66"
+	}
+},
+{
+	"_id": {
+		"$oid": "563597299a29fbe004e20f6a"
+	},
+	"statement":"Soccer is fun",
+	"description":"Played in major leagure",
+	"score":3.6,
+	"preferPosition": "F",
+	"reviewCount":123,
+	"gameCount":325,
+	"tournamentCount":24,
+	"teamCount":6,
+	"goalCount":423,
+	"redCount":10,
+	"yellowCount":5,
+	"playerLevel":"P",
+	"favoritePlayer":"Messi",
+	"profileScope":"P",
+	"favoriteTeam":"Barcelona",
+	"playerStatus":"A",
+	"profileStatus":"V",
+	"preferPosition": "M",
+	"user": {
+		"$oid": "563596e29a29fbe004e20f69"
+	}
+},
+{
+	"_id": {
+		"$oid": "56359bfe9a29fbe004e20f6d"
+	},
+	"statement":"踢者玩",
+	"description":"以球会友",
+	"score":3.2,
+	"preferPosition": "G",
+	"reviewCount":12,
+	"gameCount":33,
+	"tournamentCount":0,
+	"teamCount":1,
+	"goalCount":3,
+	"redCount":0,
+	"yellowCount":1,
+	"playerLevel":"C",
+	"favoritePlayer":"Messi",
+	"profileScope":"P",
+	"favoriteTeam":"Barcelona",
+	"playerStatus":"A",
+	"profileStatus":"V",
+	"user": {
+		"$oid": "56359bed9a29fbe004e20f6c"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a80d9a29fbe004e20f7c"
+	},
+	"statement":"Soccer is my passion",
+	"description":"Having played for last 30 years",
+	"score":3.4,
+	"preferPosition": "M",
+	"reviewCount":3,
+	"gameCount":125,
+	"tournamentCount":14,
+	"teamCount":5,
+	"goalCount":42,
+	"redCount":1,
+	"yellowCount":15,
+	"playerLevel":"C",
+	"favoritePlayer":"David Beckham",
+	"profileScope":"P",
+	"favoriteTeam":"Manchester United",
+	"playerStatus":"A",
+	"profileStatus":"V",
+	"user": {
+		"$oid": "56333af9922c11ec01091d5b"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a8209a29fbe004e20f7d"
+	},
+	"statement":"To play in college",
+	"description":"Starter in high school versity team and club team",
+	"score":3.0,
+	"preferPosition": "D",
+	"reviewCount":1,
+	"gameCount":25,
+	"tournamentCount":4,
+	"teamCount":1,
+	"goalCount":2,
+	"redCount":2,
+	"yellowCount":6,
+	"playerLevel":"L",
+	"favoritePlayer":"",
+	"profileScope":"P",
+	"favoriteTeam":"Italy",
+	"playerStatus":"A",
+	"profileStatus":"V",
+	"user": {
+		"$oid": "563389c0922c11ec01091d66"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a83b9a29fbe004e20f7e"
+	},
+	"statement":"To be a professional",
+	"description":"Played in college",
+	"score":3.1,
+	"preferPosition": "M",
+	"reviewCount":13,
+	"gameCount":32,
+	"tournamentCount":14,
+	"teamCount":4,
+	"goalCount":12,
+	"redCount":3,
+	"yellowCount":4,
+	"playerLevel":"C",
+	"favoritePlayer":"Pele",
+	"profileScope":"P",
+	"favoriteTeam":"Brazil",
+	"playerStatus":"A",
+	"profileStatus":"V", 
+	"user": {
+		"$oid": "56339172922c11ec01091d6a"
+	}
+},
+{
+	"_id": {
+		"$oid": "5649e20d101e38e424680932"
+	},
+	"statement":"Never stop playing soccer ",
+	"description":"Played in major leagure",
+	"score":3.2,
+	"preferPosition": "D",
+	"reviewCount":12,
+	"gameCount":35,
+	"tournamentCount":4,
+	"teamCount":3,
+	"goalCount":3,
+	"redCount":9,
+	"yellowCount":8,
+	"playerLevel":"C",
+	"favoritePlayer":"Diego Maradona",
+	"profileScope":"P",
+	"favoriteTeam":"Argentina",
+	"playerStatus":"A",
+	"profileStatus":"V", 
+	"user": {
+		"$oid": "56333dc4922c11ec01091d5e"
+	}
+}]
+

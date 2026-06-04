@@ -1,0 +1,168 @@
+<div class="row  text-center">
+    <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+</div>
+<div class="form-group">
+    <div data-ng-show="reviewType === 'oteam'" class="col-md-6">
+        <label class="col-md-4 control-label">{{'Team' | translate }}</label>
+
+        <div class="col-md-8 input-group">
+            <p class="form-control-static"> {{review.team.name || oteam.name }} </p>
+        </div>
+    </div>
+    <div data-ng-show="reviewType === 'oclub'" class="col-md-6">
+        <label class="col-md-4 control-label">{{'Club' | translate }}</label>
+
+        <div class="col-md-8">
+            <p class="form-control-static"> {{review.club.name || oclub.name }} </p>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+    <div data-ng-show="reviewType === 'oplayer'" class="col-md-6">
+        <label class="col-md-4 control-label">{{'Player' | translate }}</label>
+
+        <div class="col-md-8 input-group">
+            <p class="form-control-static"> {{review.player.user.displayName }} </p>
+
+        </div>
+    </div>
+    <div data-ng-show="reviewType === 'oreferee'" class="col-md-6">
+        <label class="col-md-4 control-label">{{'Referee' | translate }}</label>
+
+        <div class="col-md-8 input-group">
+            <p class="form-control-static"> {{review.oreferee.user.displayName }} </p>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+    <div class="col-md-12 text-center">
+        <label class="control-label">{{'tr_service_title' | translate }}</label>
+    </div>
+    <div class="col-md-12 input-group text-center review-title">
+        <p class="form-control-static"> {{review.otournament.title || otournament.title}} </p>
+    </div>
+    <div class="col-md-12 text-center">
+        <label class="control-label">{{'tr_service_date' | translate }}</label>
+    </div>
+    <div class="col-md-12 input-group text-center review-title">
+        <p class="form-control-static"> {{review.otournament.startDate || otournament.startDate | date:'shortDate' }} -
+            {{review.otournament.endDate || otournament.endDate | date:'shortDate'}}
+
+        <p/>
+    </div>
+</div>
+<div class="form-group" ng-hide="reviewType ===  'senior' || reviewType ===  'sorg' ">
+    <div class="col-sm-6 col-md-6 center-block">
+        <label for="qualityScore" class="col-md-4 control-label">{{'tr_qualityScore' | translate }}</label>
+
+        <div class="col-md-8 input-group">
+            <label class="radio-inline" data-ng-repeat="qualityScore in [1,2,3,4,5]"> <input type="radio"
+                                                                                             ng-model="review.qualityScore"
+                                                                                             name="qualityScore"
+                                                                                             id="qualityScore"
+                                                                                             value="{{qualityScore}}">
+                {{qualityScore}} </label>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-6">
+        <label for="skillScore" class="col-md-4 control-label">{{'tr_skillScore' | translate }}</label>
+
+        <div class="col-md-8 input-group">
+            <label class="radio-inline" data-ng-repeat="skillScore in [1,2,3,4,5]"> <input type="radio"
+                                                                                           ng-model="review.skillScore"
+                                                                                           name="skillScore"
+                                                                                           id="skillScore"
+                                                                                           value="{{skillScore}}">
+                {{skillScore}} </label>
+        </div>
+    </div>
+</div>
+<div class="form-group" ng-hide="reviewType ===  'senior' || reviewType ===  'sorg' ">
+    <div class="col-sm-6 col-md-6">
+        <label for="attitudeScore" class="col-md-4 control-label">{{'tr_attitudeScore' | translate }}</label>
+
+        <div class="col-md-8 input-group">
+            <label class="radio-inline" data-ng-repeat="attitudeScore in [1,2,3,4,5]"> <input type="radio"
+                                                                                              ng-model="review.attitudeScore"
+                                                                                              name="attitudeScore"
+                                                                                              id="attitudeScore"
+                                                                                              value="{{attitudeScore}}">
+                {{attitudeScore}} </label>
+        </div>
+    </div>
+    <div class="col-sm-6  col-md-6">
+        <label for="timeScore" class="col-md-4 control-label">{{'tr_timeScore' | translate }}</label>
+
+        <div class="col-md-8 input-group">
+            <label class="radio-inline" data-ng-repeat="timeScore in [1,2,3,4,5]"> <input type="radio"
+                                                                                          ng-model="review.timeScore"
+                                                                                          name="timeScore"
+                                                                                          id="timeScore"
+                                                                                          value="{{timeScore}}">
+                {{timeScore}} </label>
+        </div>
+    </div>
+</div>
+<div class="form-group" ng-show="reviewType ===  'senior' || reviewType ===  'sorg' ">
+    <div class="col-sm-6 col-md-6">
+        <label for="difficultyScore" class="col-md-4 control-label">{{'tr_difficultyScore' | translate }}</label>
+
+        <div class="col-md-8 input-group">
+            <label class="radio-inline" data-ng-repeat="difficultyScore in [1,2,3,4,5]"> <input type="radio"
+                                                                                                ng-model="review.difficultyScore"
+                                                                                                name="difficultyScore"
+                                                                                                id="difficultyScore"
+                                                                                                value="{{difficultyScore}}">
+                {{difficultyScore}} </label>
+        </div>
+    </div>
+    <div class="col-md-6">
+
+    </div>
+</div>
+<div class="form-group">
+    <label for="title" class="col-md-2 control-label">{{'tr_review_title' | translate }}</label>
+
+    <div class="col-md-8">
+        <input type="text" id="title" name="title" class="form-control" data-ng-model="review.title"/>
+    </div>
+
+
+</div>
+<div class="form-group" ng-hide="reviewType ===  'senior' || reviewType ===  'sorg' ">
+    <label for="pros" class="col-md-2 control-label">{{'tr_review_pros' | translate }}</label>
+
+    <div class="col-md-8">
+            <textarea rows="3" id="pros" name="pros" class="form-control" data-ng-model="review.pros" maxlength="4000">
+            </textarea>
+    </div>
+</div>
+<div class="form-group" ng-hide="reviewType ===  'senior' || reviewType ===  'sorg' ">
+    <label for="cons" class="col-md-2 control-label">{{'tr_review_cons' | translate }}</label>
+
+    <div class="col-md-8">
+            <textarea rows="3" id="cons" name="cons" class="form-control" data-ng-model="review.cons" maxlength="4000">
+            </textarea>
+    </div>
+</div>
+<div class="form-group">
+    <label for="feedback" class="col-md-2 control-label">{{'tr_review_details' | translate }}</label>
+
+    <div class="col-md-8">
+            <textarea rows="3" id="feedback" name="feedback" class="form-control" data-ng-model="review.feedback"
+                      maxlength="4000">
+            </textarea>
+    </div>
+</div>
+<div class="form-group">
+    <div class="text-center col-md-12">
+
+        <button type="submit" class="btn btn-large btn-primary">
+            {{'Save' | translate }}
+        </button>
+        <a type="btn" class="btn btn-large btn-primary" data-ng-click="preview()">
+            {{'Preview' | translate }}</a>
+
+        <a type="btn" ng-click="cancel()" class="btn btn-large btn-default">{{'Cancel' | translate }}</a>
+    </div>
+</div>

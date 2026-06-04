@@ -1,0 +1,55 @@
+<div class="panel panel-info">
+	
+	<div class="panel-heading">
+		<div class="row text-center">
+			<h5>
+			<span> {{$index + 1}}.</span>
+			<a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">
+				{{otournament.title}}
+			</a>
+			</h5>
+			
+				<a id="otournamentimg" ng-href="/otournaments/{{otournament._id}}">
+					<span class="small">
+						<img ng-src="{{otournament.imagePath.small||'img/tournaments/tournament_a48.jpg' | trusted}}" class="header-profile-image"
+								 title="{{otournament.title}}" alt="{{otournament.title}}"/>
+					</span>
+				</a>
+		</div>
+	</div>	
+	<div class="panel-body">
+		
+		<div class="row text-center">
+			<span class="glyphicon glyphicon-map-marker"></span>
+				{{otournament.location.state.state | translate}} {{otournament.location.city.city | translate}}
+		</div>
+		<div class="row text-center">
+			<span class="glyphicon glyphicon-time"></span>
+				{{otournament.startDate | date:'MM/dd'}} -  {{otournament.endDate | date:'MM/dd/yyyy'}}
+				
+				<span class="small" data-ng-repeat="gameDay in otournament.gameDays">
+									 {{'vWd' + gameDay |translate}}  &nbsp;
+				</span>
+		</div>
+		<div class="row text-center"> 
+			<span class="glyphicon glyphicon-random"></span>
+				{{'vTs' + otournament.scheduleType |translate}}
+
+		</div>
+		<div class="row text-center">
+			<span class="glyphicon glyphicon-home"></span>
+			 
+			<span ng-show="!otournament.organizerUrl">{{otournament.organizer}} </span>
+			<a class="form-control-static" ng-show="otournament.organizerUrl" target="organizer" ng-href="{{otournament.organizerUrl}}">{{otournament.organizer}} </a>
+	
+		</div>
+		 
+		<!--div class="col-sm-12 col-sm-6 col-md-6" >
+	  <div  data-ng-include="'modules/otournaments/views/templates/info-otournament.template.html'"></div>
+		</div>
+		
+		<div class="col-sm-12 col-sm-6 col-md-6" >
+		<div data-ng-include="'modules/otournaments/views/templates/statistics-otournament.template.html'"></div>
+		</-->
+	</div>
+</div>

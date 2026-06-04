@@ -1,0 +1,157 @@
+<div class="form-group required">
+	<div class="row">
+		<div class="col-xs-12 col-sm-6 col-md-6">
+			<label for="firstName" class="col-md-3 control-label">{{'First Name'| translate }}</label>
+			<div class="col-md-8 controls">
+				<input type="text" id="firstName" name="firstName" class="form-control" data-ng-model="tournamentPlayer.firstName" placeholder="{{'First Name'| translate }}" required data-ng-maxlength="30">
+				<span class="text-warning" ng-show="editPlayerInfoForm.firstName.$error.maxlength">{{'deNameMaxLength'| translate}}</span>
+				<span class="text-danger" ng-show="editPlayerInfoForm.firstName.$error.required && editPlayerInfoForm.firstName.$touched">{{'deFirstNameRequired'| translate}}.</span>
+			</div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6">
+			<label for="lastName" class="col-md-3 control-label">{{'Last Name'| translate }}</label>
+			<div class="col-md-8 controls">
+				<input type="text" id="lastName" name="lastName" class="form-control" data-ng-model="tournamentPlayer.lastName" placeholder="{{'Last Name'| translate }}" required data-ng-maxlength="30">
+				<span class="text-warning" ng-show="editPlayerInfoForm.lastName.$error.maxlength">{{'deNameMaxLength'| translate}}</span>
+				<span class="text-danger" ng-show="editPlayerInfoForm.lastName.$error.required && editPlayerInfoForm.lastName.$touched">{{'deLastNameRequired'| translate}}.</span>
+			</div>
+    </div>
+	</div>
+
+</div>
+<div class="form-group">
+	<div class="row">
+    <div class="col-xs-12 col-sm-6 col-md-6">
+			<label class="col-md-3 control-label">{{'DOB'| translate }}</label>
+			<div class="col-md-8 controls">
+				<p class="input-group"> 
+					<input type="text" class="form-control" datetime-picker="yyyy-MM-dd" name="dob" ng-model="tournamentPlayer.birthday" enableTime="false" is-open="dt.datePickerOpened" max-date="dt.maxDate"  min-date="dt.minDate" init-date="dt.maxDate" datepicker-options="dt.dateOptions" date-disabled="dt.disabled(date, mode)" ng-required="true" />
+					<span class="input-group-btn">
+						<button type="button" class="btn btn-default" ng-click="dt.openDatePicker($event)">
+							<i class="glyphicon glyphicon-calendar"></i></button>
+					</span> 
+				</p>
+				<span class="text-danger" ng-show="editPlayerInfoForm.dob.$error.required" ><br>{{'deDobRequired'| translate}}.</span>
+				<span ng-show="editPlayerInfoForm.dob.$error.invalid">Invalid start date.</span>
+
+			</div>
+
+    </div> 
+    <div class="col-xs-12 col-sm-6 col-md-6">
+			<label class="col-md-3 control-label">{{'Sex'| translate }}</label>
+			<div class="col-md-8">
+
+				<label class="radio-inline"> <input type="radio" ng-model="tournamentPlayer.gender" name="sex" id="sexM" value="male" checked> {{'Male'| translate}} </label>
+				<label class="radio-inline"> <input type="radio" ng-model="tournamentPlayer.gender" name="sex" id="sexF" value="female" checked> {{'Female'| translate}} </label>
+			</div>
+
+    </div>
+	</div>
+</div> 
+<!--div class="form-group">
+
+    <div class="col-xs-12 col-sm-6  col-md-6">
+        <label for="height" class="col-md-3 control-label">{{'lHeight' | translate }}</label>
+
+        <div class="col-md-8 controls">
+            <input type="number" id="height" name="height" class="form-control" data-ng-model="tournamentPlayer.height"
+								 placeholder="{{'iHeight'| translate }}" ng-min="80" ng-max="250"/>
+					<br/>
+
+					<div data-ng-show="editPlayerInfoForm.height.$invalid && editPlayerInfoForm.height.$touched" class="alert alert-danger">
+						<span data-ng-show="editPlayerInfoForm.height.$invalid">{{'eInvalidData'| translate}}</span>
+					</div>
+        </div>
+ 
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="weight" class="col-md-3 control-label">{{'lWeight' | translate }}</label>
+
+        <div class="col-md-8 controls">
+					 <input id="weight" type="number" name="weight" class="form-control" data-ng-model="tournamentPlayer.weight" 
+								 placeholder="{{'iWeight'| translate }}" ng-min="30" ng-max="200">  
+						<br/>
+
+					<div data-ng-show="editPlayerInfoForm.weight.$invalid && editPlayerInfoForm.weight.$touched" class="alert alert-danger">
+						<span data-ng-show="editPlayerInfoForm.weight.$invalid">{{'eInvalidData'| translate}}</span>
+					</div>
+        </div>
+    </div>
+</div --> 
+<div class="form-group">
+	<div class="row">
+    <div class="col-xs-12 col-sm-6  col-md-6">
+			<label for="idType" class="col-md-3 control-label">{{'lIdType'| translate }}</label>
+
+			<div class="col-md-8 controls">
+				<select class="form-control" id="idType" data-ng-model="tournamentPlayer.idType">
+					<option data-ng-repeat="idType in ['DL', 'PP', 'SI', 'CI', 'OI']" value="{{idType}}"> 
+						{{'vIdType' + idType|translate}}
+					</option> 
+				</select>
+
+			</div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6">
+			<label for="idLast" class="col-md-3 control-label">{{'lIdLast'| translate }}</label>
+
+			<div class="col-md-8 controls">
+				<input  id="idLast" type="text" name="idLast" class="form-control" data-ng-model="tournamentPlayer.idLast" maxlength="4">  
+
+			</div>
+    </div>
+	</div>
+</div> 
+
+<div class="form-group">
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12  col-xs-offset-1 col-sm-offset-1 col-md-offset-1x" >
+			<input type="checkbox" checklist-model="tournamentPlayer.insuranceAcceptance" ng-checked="tournamentPlayer.insuranceAcceptance" checklist-value="true"> {{'iAccept_insurance'| translate}} 
+			<b> ({{('vInsurancePolicy' + otournament.insurancePolicy)|translate}}) </b>
+		</div> 
+	</div>
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12  col-xs-offset-1 col-sm-offset-1 col-md-offset-1" >
+			<input type="checkbox" checklist-model="tournamentPlayer.liabilityAcceptance" ng-checked="tournamentPlayer.liabilityAcceptance" checklist-value="true"> {{'iAccept_liability'| translate}} 
+			<b> ({{('vLiabilityRelease' + otournament.liabilityRelease)|translate}}) </b>
+		</div> 
+	</div>
+	<div class="row" >
+		<div class="col-xs-12 col-sm-12 col-md-12  col-xs-offset-1 col-sm-offset-1 col-md-offset-1" >
+			<input type="checkbox" checklist-model="tournamentPlayer.aggreementAcceptance" ng-checked="tournamentPlayer.aggreementAcceptance" checklist-value="true"> {{'iAccept_agreenment'| translate}}
+
+			<span class="text-center" ng-if="otournament.agreementLink">
+				(<a ng-href="{{otournament.agreementLink}}" target="terms" >
+					{{'lAgreementLink'| translate}} 
+				</a>)
+			</span> 
+
+		</div> 
+	</div>
+
+</div> 
+
+<div class="form-group">
+	<div class="row"  ng-repeat="affirmation in otournament.affirmations">
+
+		<label class="col-xs-12 col-sm-12 col-md-12  col-xs-offset-1 col-sm-offset-1 col-md-offset-1">
+			<input 
+				type="checkbox"
+				name="tournamentPlayer.affirmations[]"
+				value="{{affirmation}}"
+				checklist-model="tournamentPlayer.affirmations" checklist-value="affirmation"
+				ng-checked="tournamentPlayer.affirmations.indexOf(affirmation) > -1"
+				>
+			{{affirmation}}
+		</label>
+	</div> 
+</div>
+
+<div class="form-group">
+	<div class="row"> 
+		<div class="col-xs-4 col-sm-2 col-md-2 pull-right"> 
+			<span class="badge">{{('vPlayerTournament' + tournamentPlayer.status )| translate}}</span>
+		</div> 
+	</div>
+
+</div>

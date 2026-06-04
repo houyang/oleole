@@ -1,0 +1,61 @@
+<div class="panel panel-info">
+		 
+	<div class="panel-heading">
+		<div class="row text-center">
+			<h5> 
+			   <span>{{$index + 1}}.</span>
+            <a data-ui-sref="odivisions.profile({divisionId: odivision._id})">
+                {{odivision.title}}
+            </a>
+				 
+			</h5>
+			
+				<a id="otournamentimg" ng-href="/otournaments/{{otournament._id}}">
+					<span class="small">
+						<img ng-src="{{otournament.imagePath.small||'img/tournaments/tournament_a48.jpg'| trusted}}" class="header-profile-image"
+								 title="{{otournament.title}}" alt="{{otournament.title}}"/>
+					</span>
+				</a>
+		</div>
+	</div>	
+    <div class="panel-body">
+       
+       
+            <ul class="list-group">
+							 
+								<li class="list-group-item">
+                    
+									<span class="badge">{{'vTs' + odivision.scheduleType |translate}}</span>
+										 {{'scheduleType' | translate }}
+                </li>
+								<li class="list-group-item" data-ng-if="odivision.scheduleType==='GP'">
+                    <span class="badge" data-ng-repeat="group in odivision.groups | orderBy :'' :true ">{{group}}</span>
+                    {{ 'lGameGroups' |translate}}
+                </li>
+							 
+                <li class="list-group-item">
+                    <span class="badge">{{ 'vGENDER_' + odivision.genderCondition |translate}}</span>
+                    {{'lGenderCondition' | translate}}
+                </li>
+                <li class="list-group-item" ng-show="odivision.minDOB || odivision.maxDOB">
+                    <span class="badge"> {{odivision.minDOB | date:'shortDate'}} - {{odivision.maxDOB | date: 'shortDate'}}</span>
+                    {{'lAgeCondition' | translate}}
+                </li>
+                <li class="list-group-item" ng-show="!odivision.minDOB && !odivision.maxDOB">
+                    <span class="badge"> {{'vAgeCondition_None' | translate}}</span>
+                    {{'lAgeCondition' | translate}}
+                </li>
+                <li class="list-group-item">
+                    <span class="badge">{{odivision.maxTeamNum}}</span>
+                    {{'lMaxTeamNum' | translate}}
+                </li>
+                <li class="list-group-item">
+                    <span class="badge">{{odivision.teamPlayerMaxNum}}</span>
+                    {{'lTeamPlayerMaxNum' | translate}}
+                </li>
+                
+						</ul>
+             
+    </div>
+ 
+</div>

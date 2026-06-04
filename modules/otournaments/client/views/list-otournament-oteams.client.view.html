@@ -1,0 +1,48 @@
+<section class="content" data-ng-controller="OtournamentTeamController" data-ng-init="teamsByTournament(false)">
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="otournaments.search">{{'Tournaments'| translate}}</a></li>
+			<li><a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">{{otournament.title}}</a></li>
+			<li ng-show="odivision && !hideDivision"><a data-ui-sref="odivisions.profile({divisionId: odivision._id})">{{odivision.title}}</a></li>
+			<li class="active">{{'Teams'| translate}}</li>
+		</ol>
+	</div> 	  
+	<div class="page-body">
+		 
+		<div class="row">
+			<div class="col-xs-12 col-sm-4 col-md-4">
+				<div class="form-group" >
+					{{'lMatchedTeamCount'| translate }}: &nbsp; <span class="badge badge-default">{{pagination.totalItems}}</span>
+				</div>
+
+			</div>
+			<form>		
+				<div class="col-xs-6 col-sm-4 col-md-4">
+					<div class="form-group" >
+						<label class="radio-inline"> <input type="radio" ng-model="viewMode" name="viewMode" id="viewMode" value="panel" checked> {{'lPanel'| translate}} </label> 
+						<label class="radio-inline"> <input type="radio" ng-model="viewMode" name="viewMode" id="viewMode" value="grid" checked> {{'lGrid'| translate}} </label>                  
+					</div>
+				</div>
+		<div class="form-group"> 
+			<div class="col-xs-12 col-sm-12 col-md-12 input-group">
+        <div class="input-group-addon"><i class="glyphicon glyphicon-search"></i></div>
+
+        <input type="text" class="form-control" placeholder="{{'Search'|translate}} " ng-model="filterKeyword">
+			</div>    
+
+		</div>
+			</form>
+		</div>
+		
+    <div class="row">
+			<div ng-include="'modules/oteams/views/templates/oteam-filterview.template.html'">
+			</div>
+		</div>
+
+		<hr>
+		<div class="row" ng-show="sponsors">
+			<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+			</div>
+		</div>
+	</div>
+</section>

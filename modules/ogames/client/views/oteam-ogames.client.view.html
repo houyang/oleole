@@ -1,0 +1,39 @@
+<section class="content" >
+	<div class="row" data-ng-controller="OteamController" data-ng-init="viewTeam()">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="oteams.search">{{'mAllTeams'| translate}}</a></li>
+			<li><a data-ui-sref="oteams.view({teamId: oteam._id})">{{oteam.shortName}}</a></li>
+
+			<li class="active">{{'hTeamGames'| translate}}</li>
+		</ol>  
+	</div>  
+
+	<!-- div class="page-header">
+			<h4>{{'hTeamGames' | translate}}</h4>
+	</div-->
+	<div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-8">
+                <h5>
+                    {{'lMatchedGameCount' | translate }}: &nbsp; <span class="badge badge-default">{{pagination.totalItems}}</span>
+                </h5>
+
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4">
+                <pagination items-per-page="pagination.perPage"
+                            total-items="(pagination.totalItems <= CoreService.maxItems) ? pagination.totalItems: CoreService.maxItems"
+                            ng-model="pagination.currentPage" ng-change="pagination.pageChanged()"
+                            class="pagination-sm pull-right" boundary-links="true"></pagination>
+            </div>
+  </div>
+
+	<br>
+	<div data-ng-controller="OgameController" data-ng-init="teamGames()" >
+		<div class="row" ng-if="isTeamManager(oteam)">
+
+    </div>
+
+		<div
+			ng-include src="'modules/ogames/views/templates/ogame-list.template.html'"></div>
+	</div>
+
+</section>

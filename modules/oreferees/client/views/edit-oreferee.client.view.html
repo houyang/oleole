@@ -1,0 +1,77 @@
+<section data-ng-controller="OrefereesController" ng-init="loadEditForm()">
+	<div class="page-header">
+		<h4>{{'hRefereeProfile'| translate}} - {{oreferee.user.displayName}}</h4>
+	</div>
+	<div class="row text-center">
+		<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	</div> 
+	<alert type="warning"  data-ng-hide="authentication.isReferee()">{{'iRefereeRolerRequired'|translate}}
+		<a type="button" class="btn btn-primary" ui-sref="settings.roles">{{'btEnableRole' | translate}}</a>
+	</alert>
+	<form name="editRefereeForm" data-ng-submit="update(editRefereeForm.$valid)" class="form-horizontal" autocomplete="off" novalidate>
+		<div class="form-group required">
+			<label for="licenses" class="col-md-2 control-label">{{'lLicenses'| translate }}</label>
+
+			<div class="col-md-10">
+				<input name="licenses" class="form-control" id="licenses" data-ng-model="oreferee.licenses"
+							 placeholder="{{'lLicenses'| translate }}" required data-ng-maxlength="50"/>
+			</div>
+			<div class="col-md-offset-2 col-md-10 alert alert-danger" data-ng-show="editRefereeForm.$submitted && editRefereeForm.licenses.$invalid && editRefereeForm.licenses.$touched">
+				<span ng-show="editRefereeForm.licenses.$error.required">{{'deRefereeLicensesEmpty'| translate}}</span>
+				<span ng-show="editRefereeForm.licenses.$error.maxlength">{{'deMaxLength50'| translate}}</span>
+			</div>
+
+		</div>	
+		<div class="form-group">
+			<label for="statement" class="col-md-2 control-label">{{'lStatement'| translate }}</label>
+
+			<div class="col-md-10">
+				<input name="statement" class="form-control" id="statement" data-ng-model="oreferee.statement"
+							 placeholder="{{'lStatement'| translate }}" required data-ng-maxlength="100"/>
+			</div>
+			<div class="col-md-offset-2 col-md-10 alert alert-danger" data-ng-show="editRefereeForm.$submitted && editRefereeForm.statement.$invalid && editRefereeForm.statement.$touched">
+				<span ng-show="editRefereeForm.statement.$error.required">{{'deRefereeStatementEmpty'| translate}}</span>
+				<span ng-show="editRefereeForm.statement.$error.maxlength">{{'deMaxLength100'| translate}}</span>
+			</div>
+
+		</div>   
+
+		
+		<div class="form-group">
+			<label for="qualification" class="col-md-2 control-label">{{'lQualification'| translate }}</label>
+
+			<div class="col-md-10">
+				<input name="qualification" class="form-control" id="qualification" data-ng-model="oreferee.qualification"
+							 placeholder="{{'lQualification'| translate }}" required data-ng-maxlength="50"/>
+			</div>
+			<div class="col-md-offset-2 col-md-10 alert alert-danger" data-ng-show="editRefereeForm.$submitted && editRefereeForm.qualification.$invalid && editRefereeForm.qualification.$touched">
+				<span ng-show="editRefereeForm.qualification.$error.required">{{'deRefereeQualificationEmpty'| translate}}</span>
+				<span ng-show="editRefereeForm.qualification.$error.maxlength">{{'deMaxLength50'| translate}}</span>
+			</div>
+
+		</div>
+		<div class="form-group">
+			<label for="description" class="col-md-2 control-label">{{'lDescription'| translate }}</label>
+
+			<div class="col-md-10">
+				<textarea name="description" id="description" cols="8" rows="6" class="form-control" data-ng-maxlength="250"
+									data-ng-model="oreferee.description" placeholder="{{'lDescription'| translate }}"></textarea>
+			</div>   
+			<div class="col-md-offset-2 col-md-10 alert alert-danger" data-ng-show="editRefereeForm.$submitted && editRefereeForm.description.$invalid && editRefereeForm.description.$touched">
+
+				<span ng-show="editRefereeForm.description.$error.maxlength">{{'deMaxLength250'| translate}}</span>
+			</div>
+
+		</div>
+		<div class="row">
+			<div class="text-center form-group">
+				<button type="submit" class="btn btn-success" data-ng-disabled="oteamForm.$invalid ||!authentication.user || !authentication.isReferee()"   >
+					{{'btSave'| translate }}
+				</button>
+				<a class="btn btn-default" type="button" ng-click="cancel();">
+						{{'btCancel' | translate }}
+				</a> 
+			</div>
+		</div>
+	</form>
+</section>

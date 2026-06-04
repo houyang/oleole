@@ -1,0 +1,1429 @@
+[{
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bb3"
+	},
+	"area": null,
+	"asciiName": "Alaska",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5879092"
+	},
+	"id": {
+		"$numberLong": "5879092"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "660633"
+	},
+	"regionCode": null,
+	"stateCode": "AK",
+	"stateDesc": null,
+	"state": "Alaska",
+	"subdivisionType": "st",
+	"timeZone": "1052",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bb4"
+	},
+	"area": null,
+	"asciiName": "Alabama",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4829764"
+	},
+	"id": {
+		"$numberLong": "4829764"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "4530315"
+	},
+	"regionCode": null,
+	"stateCode": "AL",
+	"stateDesc": null,
+	"state": "Alabama",
+	"subdivisionType": "st",
+	"timeZone": "1113",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bb5"
+	},
+	"area": null,
+	"asciiName": "Arkansas",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4099753"
+	},
+	"id": {
+		"$numberLong": "4099753"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "2757631"
+	},
+	"regionCode": null,
+	"stateCode": "AR",
+	"stateDesc": null,
+	"state": "Arkansas",
+	"subdivisionType": "st",
+	"timeZone": "1113",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bb6"
+	},
+	"area": null,
+	"asciiName": "Arizona",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5551752"
+	},
+	"id": {
+		"$numberLong": "5551752"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "5863809"
+	},
+	"regionCode": null,
+	"stateCode": "AZ",
+	"stateDesc": null,
+	"state": "Arizona",
+	"subdivisionType": "st",
+	"timeZone": "1156",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bb7"
+	},
+	"area": null,
+	"asciiName": "California",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5332921"
+	},
+	"id": {
+		"$numberLong": "5332921"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "36354327"
+	},
+	"regionCode": null,
+	"stateCode": "CA",
+	"stateDesc": null,
+	"state": "California",
+	"subdivisionType": "st",
+	"timeZone": "1128",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bb8"
+	},
+	"area": null,
+	"asciiName": "Colorado",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5417618"
+	},
+	"id": {
+		"$numberLong": "5417618"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "4678630"
+	},
+	"regionCode": null,
+	"stateCode": "CO",
+	"stateDesc": null,
+	"state": "Colorado",
+	"subdivisionType": "st",
+	"timeZone": "1093",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bb9"
+	},
+	"area": null,
+	"asciiName": "Connecticut",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4831725"
+	},
+	"id": {
+		"$numberLong": "4831725"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "3527249"
+	},
+	"regionCode": null,
+	"stateCode": "CT",
+	"stateDesc": null,
+	"state": "Connecticut",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bba"
+	},
+	"area": null,
+	"asciiName": "District of Columbia",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4138106"
+	},
+	"id": {
+		"$numberLong": "4138106"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "552433"
+	},
+	"regionCode": null,
+	"stateCode": "DC",
+	"stateDesc": null,
+	"state": "District of Columbia",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bbb"
+	},
+	"area": null,
+	"asciiName": "Delaware",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4142224"
+	},
+	"id": {
+		"$numberLong": "4142224"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "838549"
+	},
+	"regionCode": null,
+	"stateCode": "DE",
+	"stateDesc": null,
+	"state": "Delaware",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bbc"
+	},
+	"area": null,
+	"asciiName": "Florida",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4155751"
+	},
+	"id": {
+		"$numberLong": "4155751"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "17671452"
+	},
+	"regionCode": null,
+	"stateCode": "FL",
+	"stateDesc": null,
+	"state": "Florida",
+	"subdivisionType": "st",
+	"timeZone": "1125",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bbd"
+	},
+	"area": null,
+	"asciiName": "Georgia",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4197000"
+	},
+	"id": {
+		"$numberLong": "4197000"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "8975842"
+	},
+	"regionCode": null,
+	"stateCode": "GA",
+	"stateDesc": null,
+	"state": "Georgia",
+	"subdivisionType": "st",
+	"timeZone": "1125",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bbe"
+	},
+	"area": null,
+	"asciiName": "Hawaii",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5855797"
+	},
+	"id": {
+		"$numberLong": "5855797"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "1284220"
+	},
+	"regionCode": null,
+	"stateCode": "HI",
+	"stateDesc": null,
+	"state": "Hawaii",
+	"subdivisionType": "st",
+	"timeZone": "1380",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bbf"
+	},
+	"area": null,
+	"asciiName": "Iowa",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4862182"
+	},
+	"id": {
+		"$numberLong": "4862182"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "2955010"
+	},
+	"regionCode": null,
+	"stateCode": "IA",
+	"stateDesc": null,
+	"state": "Iowa",
+	"subdivisionType": "st",
+	"timeZone": "1085",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bc0"
+	},
+	"area": null,
+	"asciiName": "Idaho",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5596512"
+	},
+	"id": {
+		"$numberLong": "5596512"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "1416564"
+	},
+	"regionCode": null,
+	"stateCode": "ID",
+	"stateDesc": null,
+	"state": "Idaho",
+	"subdivisionType": "st",
+	"timeZone": "1078",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bc1"
+	},
+	"area": null,
+	"asciiName": "Illinois",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4896861"
+	},
+	"id": {
+		"$numberLong": "4896861"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "12772888"
+	},
+	"regionCode": null,
+	"stateCode": "IL",
+	"stateDesc": null,
+	"state": "Illinois",
+	"subdivisionType": "st",
+	"timeZone": "1085",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bc2"
+	},
+	"area": null,
+	"asciiName": "Indiana",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4921868"
+	},
+	"id": {
+		"$numberLong": "4921868"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "6265933"
+	},
+	"regionCode": null,
+	"stateCode": "IN",
+	"stateDesc": null,
+	"state": "Indiana",
+	"subdivisionType": "st",
+	"timeZone": "1112",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bc3"
+	},
+	"area": null,
+	"asciiName": "Kansas",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4273857"
+	},
+	"id": {
+		"$numberLong": "4273857"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "2740759"
+	},
+	"regionCode": null,
+	"stateCode": "KS",
+	"stateDesc": null,
+	"state": "Kansas",
+	"subdivisionType": "st",
+	"timeZone": "1151",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bc4"
+	},
+	"area": null,
+	"asciiName": "Kentucky",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "6254925"
+	},
+	"id": {
+		"$numberLong": "6254925"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "4206074"
+	},
+	"regionCode": null,
+	"stateCode": "KY",
+	"stateDesc": null,
+	"state": "Kentucky",
+	"subdivisionType": "st",
+	"timeZone": "1117",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bc5"
+	},
+	"area": null,
+	"asciiName": "Louisiana",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4331987"
+	},
+	"id": {
+		"$numberLong": "4331987"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "4515939"
+	},
+	"regionCode": null,
+	"stateCode": "LA",
+	"stateDesc": null,
+	"state": "Louisiana",
+	"subdivisionType": "st",
+	"timeZone": "1113",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bc6"
+	},
+	"area": null,
+	"asciiName": "Massachusetts",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "6254926"
+	},
+	"id": {
+		"$numberLong": "6254926"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "6433422"
+	},
+	"regionCode": null,
+	"stateCode": "MA",
+	"stateDesc": null,
+	"state": "Massachusetts",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bc7"
+	},
+	"area": null,
+	"asciiName": "Maryland",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4361885"
+	},
+	"id": {
+		"$numberLong": "4361885"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "5624246"
+	},
+	"regionCode": null,
+	"stateCode": "MD",
+	"stateDesc": null,
+	"state": "Maryland",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bc8"
+	},
+	"area": null,
+	"asciiName": "Maine",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4971068"
+	},
+	"id": {
+		"$numberLong": "4971068"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "1325518"
+	},
+	"regionCode": null,
+	"stateCode": "ME",
+	"stateDesc": null,
+	"state": "Maine",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bc9"
+	},
+	"area": null,
+	"asciiName": "Michigan",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5001836"
+	},
+	"id": {
+		"$numberLong": "5001836"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "10147096"
+	},
+	"regionCode": null,
+	"stateCode": "MI",
+	"stateDesc": null,
+	"state": "Michigan",
+	"subdivisionType": "st",
+	"timeZone": "1094",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bca"
+	},
+	"area": null,
+	"asciiName": "Minnesota",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5037779"
+	},
+	"id": {
+		"$numberLong": "5037779"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "5141953"
+	},
+	"regionCode": null,
+	"stateCode": "MN",
+	"stateDesc": null,
+	"state": "Minnesota",
+	"subdivisionType": "st",
+	"timeZone": "1136",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bcb"
+	},
+	"area": null,
+	"asciiName": "Missouri",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4398678"
+	},
+	"id": {
+		"$numberLong": "4398678"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "5768151"
+	},
+	"regionCode": null,
+	"stateCode": "MO",
+	"stateDesc": null,
+	"state": "Missouri",
+	"subdivisionType": "st",
+	"timeZone": "1085",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bcc"
+	},
+	"area": null,
+	"asciiName": "Mississippi",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4436296"
+	},
+	"id": {
+		"$numberLong": "4436296"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "2901371"
+	},
+	"regionCode": null,
+	"stateCode": "MS",
+	"stateDesc": null,
+	"state": "Mississippi",
+	"subdivisionType": "st",
+	"timeZone": "1113",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bcd"
+	},
+	"area": null,
+	"asciiName": "Montana",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5667009"
+	},
+	"id": {
+		"$numberLong": "5667009"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "930698"
+	},
+	"regionCode": null,
+	"stateCode": "MT",
+	"stateDesc": null,
+	"state": "Montana",
+	"subdivisionType": "st",
+	"timeZone": "1078",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bce"
+	},
+	"area": null,
+	"asciiName": "North Carolina",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4482348"
+	},
+	"id": {
+		"$numberLong": "4482348"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "8611367"
+	},
+	"regionCode": null,
+	"stateCode": "NC",
+	"stateDesc": null,
+	"state": "North Carolina",
+	"subdivisionType": "st",
+	"timeZone": "1125",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bcf"
+	},
+	"area": null,
+	"asciiName": "North Dakota",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5690763"
+	},
+	"id": {
+		"$numberLong": "5690763"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "630529"
+	},
+	"regionCode": null,
+	"stateCode": "ND",
+	"stateDesc": null,
+	"state": "North Dakota",
+	"subdivisionType": "st",
+	"timeZone": "1150",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bd0"
+	},
+	"area": null,
+	"asciiName": "Nebraska",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5073708"
+	},
+	"id": {
+		"$numberLong": "5073708"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "1757399"
+	},
+	"regionCode": null,
+	"stateCode": "NE",
+	"stateDesc": null,
+	"state": "Nebraska",
+	"subdivisionType": "st",
+	"timeZone": "1151",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bd1"
+	},
+	"area": null,
+	"asciiName": "New Hampshire",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5090174"
+	},
+	"id": {
+		"$numberLong": "5090174"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "1316216"
+	},
+	"regionCode": null,
+	"stateCode": "NH",
+	"stateDesc": null,
+	"state": "New Hampshire",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bd2"
+	},
+	"area": null,
+	"asciiName": "New Jersey",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5101760"
+	},
+	"id": {
+		"$numberLong": "5101760"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "8751436"
+	},
+	"regionCode": null,
+	"stateCode": "NJ",
+	"stateDesc": null,
+	"state": "New Jersey",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bd3"
+	},
+	"area": null,
+	"asciiName": "New Mexico",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5481136"
+	},
+	"id": {
+		"$numberLong": "5481136"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "1912684"
+	},
+	"regionCode": null,
+	"stateCode": "NM",
+	"stateDesc": null,
+	"state": "New Mexico",
+	"subdivisionType": "st",
+	"timeZone": "1173",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bd4"
+	},
+	"area": null,
+	"asciiName": "Nevada",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5509151"
+	},
+	"id": {
+		"$numberLong": "5509151"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "2399532"
+	},
+	"regionCode": null,
+	"stateCode": "NV",
+	"stateDesc": null,
+	"state": "Nevada",
+	"subdivisionType": "st",
+	"timeZone": "1128",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bd5"
+	},
+	"area": null,
+	"asciiName": "New York",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5128638"
+	},
+	"id": {
+		"$numberLong": "5128638"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "19274244"
+	},
+	"regionCode": null,
+	"stateCode": "NY",
+	"stateDesc": null,
+	"state": "New York",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bd6"
+	},
+	"area": null,
+	"asciiName": "Ohio",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5165418"
+	},
+	"id": {
+		"$numberLong": "5165418"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "11467123"
+	},
+	"regionCode": null,
+	"stateCode": "OH",
+	"stateDesc": null,
+	"state": "Ohio",
+	"subdivisionType": "st",
+	"timeZone": "1094",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bd7"
+	},
+	"area": null,
+	"asciiName": "Oklahoma",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4544379"
+	},
+	"id": {
+		"$numberLong": "4544379"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "3547049"
+	},
+	"regionCode": null,
+	"stateCode": "OK",
+	"stateDesc": null,
+	"state": "Oklahoma",
+	"subdivisionType": "st",
+	"timeZone": "1085",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bd8"
+	},
+	"area": null,
+	"asciiName": "Oregon",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5744337"
+	},
+	"id": {
+		"$numberLong": "5744337"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "3642919"
+	},
+	"regionCode": null,
+	"stateCode": "OR",
+	"stateDesc": null,
+	"state": "Oregon",
+	"subdivisionType": "st",
+	"timeZone": "1128",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bd9"
+	},
+	"area": null,
+	"asciiName": "Pennsylvania",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "6254927"
+	},
+	"id": {
+		"$numberLong": "6254927"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "12440621"
+	},
+	"regionCode": null,
+	"stateCode": "PA",
+	"stateDesc": null,
+	"state": "Pennsylvania",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bda"
+	},
+	"area": null,
+	"asciiName": "Rhode Island",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5224323"
+	},
+	"id": {
+		"$numberLong": "5224323"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "1090292"
+	},
+	"regionCode": null,
+	"stateCode": "RI",
+	"stateDesc": null,
+	"state": "Rhode Island",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bdb"
+	},
+	"area": null,
+	"asciiName": "South Carolina",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4597040"
+	},
+	"id": {
+		"$numberLong": "4597040"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "4229842"
+	},
+	"regionCode": null,
+	"stateCode": "SC",
+	"stateDesc": null,
+	"state": "South Carolina",
+	"subdivisionType": "st",
+	"timeZone": "1125",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bdc"
+	},
+	"area": null,
+	"asciiName": "South Dakota",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5769223"
+	},
+	"id": {
+		"$numberLong": "5769223"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "770184"
+	},
+	"regionCode": null,
+	"stateCode": "SD",
+	"stateDesc": null,
+	"state": "South Dakota",
+	"subdivisionType": "st",
+	"timeZone": "1151",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bdd"
+	},
+	"area": null,
+	"asciiName": "Tennessee",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4662168"
+	},
+	"id": {
+		"$numberLong": "4662168"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "5935099"
+	},
+	"regionCode": null,
+	"stateCode": "TN",
+	"stateDesc": null,
+	"state": "Tennessee",
+	"subdivisionType": "st",
+	"timeZone": "1113",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bde"
+	},
+	"area": null,
+	"asciiName": "Texas",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4736286"
+	},
+	"id": {
+		"$numberLong": "4736286"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "22875689"
+	},
+	"regionCode": null,
+	"stateCode": "TX",
+	"stateDesc": null,
+	"state": "Texas",
+	"subdivisionType": "st",
+	"timeZone": "1085",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601bdf"
+	},
+	"area": null,
+	"asciiName": "Utah",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5549030"
+	},
+	"id": {
+		"$numberLong": "5549030"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "2427340"
+	},
+	"regionCode": null,
+	"stateCode": "UT",
+	"stateDesc": null,
+	"state": "Utah",
+	"subdivisionType": "st",
+	"timeZone": "1173",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601be0"
+	},
+	"area": null,
+	"asciiName": "Virginia",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "6254928"
+	},
+	"id": {
+		"$numberLong": "6254928"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "7642884"
+	},
+	"regionCode": null,
+	"stateCode": "VA",
+	"stateDesc": null,
+	"state": "Virginia",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601be1"
+	},
+	"area": null,
+	"asciiName": "Vermont",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5242283"
+	},
+	"id": {
+		"$numberLong": "5242283"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "624501"
+	},
+	"regionCode": null,
+	"stateCode": "VT",
+	"stateDesc": null,
+	"state": "Vermont",
+	"subdivisionType": "st",
+	"timeZone": "1146",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601be2"
+	},
+	"area": null,
+	"asciiName": "Washington",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5815135"
+	},
+	"id": {
+		"$numberLong": "5815135"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "6271775"
+	},
+	"regionCode": null,
+	"stateCode": "WA",
+	"stateDesc": null,
+	"state": "Washington",
+	"subdivisionType": "st",
+	"timeZone": "1128",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601be3"
+	},
+	"area": null,
+	"asciiName": "Wisconsin",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5279468"
+	},
+	"id": {
+		"$numberLong": "5279468"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "5535168"
+	},
+	"regionCode": null,
+	"stateCode": "WI",
+	"stateDesc": null,
+	"state": "Wisconsin",
+	"subdivisionType": "st",
+	"timeZone": "1136",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601be4"
+	},
+	"area": null,
+	"asciiName": "West Virginia",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "4826850"
+	},
+	"id": {
+		"$numberLong": "4826850"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "1817871"
+	},
+	"regionCode": null,
+	"stateCode": "WV",
+	"stateDesc": null,
+	"state": "West Virginia",
+	"subdivisionType": "st",
+	"timeZone": "1117",
+	"version": 1
+}, {
+	"_id": {
+		"$oid": "541ee5be300415f1f2601be5"
+	},
+	"area": null,
+	"asciiName": "Wyoming",
+	"capital": null,
+	"countryRef": {
+		"$oid": "541ee5bd300415f1f2601b85"
+	},
+	"country": "USA",
+	"geonameId": {
+		"$numberLong": "5843591"
+	},
+	"id": {
+		"$numberLong": "5843591"
+	},
+	"langCode": "en",
+	"population": {
+		"$numberLong": "505907"
+	},
+	"regionCode": null,
+	"stateCode": "WY",
+	"stateDesc": null,
+	"state": "Wyoming",
+	"subdivisionType": "st",
+	"timeZone": "1093",
+	"version": 1
+}]

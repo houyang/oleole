@@ -1,0 +1,22 @@
+{
+  "director101": {
+    "displayName": "Test director 101",
+    "defaultRole": "director",
+    "roles":["user", "director"],
+    "email": "director101@gmail.com",
+    "username": "director101",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  },
+  "director102": {
+    "displayName": "Test director 102",
+    "defaultRole": "director",
+    "roles":["user", "director"],
+    "email": "director102@gmail.com",
+    "username": "director102",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  }
+}

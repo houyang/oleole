@@ -1,0 +1,59 @@
+<section class="content" data-ng-controller="OtournamentTeamController" data-ng-init="tournamentTeamStandings()">
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="otournaments.search">{{'Tournaments'| translate}}</a></li>
+			<li><a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">{{otournament.title}}</a></li>
+			<li ng-show="odivision && !hideDivision"><a data-ui-sref="odivisions.profile({divisionId: odivision._id})">{{odivision.title}}</a></li>
+			<li class="active">{{'Standings'| translate}}</li>
+		</ol>
+		
+	</div> 	  
+	<div class="page-body">
+		<div class="row">
+			<div class="col-xs-8 col-sm-8 col-md-8"> 
+				<ui-select ng-model="standings.selectedDivision" theme="bootstrap" id="division">
+					<ui-select-match placeholder="{{'dhSelects'|translate}}">
+						{{$select.selected.title}}
+					</ui-select-match>
+					<ui-select-choices repeat="division._id as division in odivisions | filter:$select.search"
+									   refresh="searchTournamentDivisions($select.search)"
+									   refresh-delay="300">
+						<small>
+							<b>{{division.title}}</b>
+						</small>
+						<br/>
+					</ui-select-choices>
+				</ui-select>
+				<br />
+			</div> 
+			<a class="pull-right" id="otournamentimg" ng-href="/otournaments/{{otournament._id}}">
+					<span class="small">
+						<img ng-src="{{otournament.imagePath.small||'img/tournaments/tournament_a48.jpg' | trusted}}" class="header-profile-image"
+								 title="{{otournament.title}}" alt="{{otournament.title}}"/>
+					</span>
+				</a>
+		</div>
+    <div class="row">
+			<div  ng-if="odivision.scheduleType !== 'RR' && odivision.scheduleType !== '2RR' ">
+				<span class="pull-right">*{{"iPointsNotes" | translate}}</span>
+				</div>
+			<div ng-repeat="otournamentTeams in [otournamentTeams]" ng-include="'modules/otournaments/views/templates/otournament-standings.template.html'">
+			</div>
+			<h5 ng-if="groupStandings.length > 0">{{"hGroupStandings"|translate}}</h5>
+			<div ng-repeat="oneGroupStandings in groupStandings | orderBy :'group'">
+				 {{'lGameGroup'|translate}}: {{oneGroupStandings.group}}
+				<div ng-repeat="otournamentTeams in [oneGroupStandings.teams]" ng-include="'modules/otournaments/views/templates/otournament-standings.template.html'">
+				</div>
+			</div>
+			  
+		</div>
+		<div class="col-xs-12 col-sm-12 col-md-12">
+			<pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+		</div>
+		<hr>
+		<div class="row" ng-show="sponsors">
+			<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+			</div>
+		</div>
+	</div>
+</section>

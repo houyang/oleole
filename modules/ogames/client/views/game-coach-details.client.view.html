@@ -1,0 +1,98 @@
+<section data-ng-controller="OgameController" data-ng-init="initGameCoachDetails()">
+    <div data-ng-include="'modules/ogames/views/templates/ogame-breadcrumb.template.html'"></div>
+    <div class="page-header">
+        <h4 >{{oteam.name}}</h4>
+    </div>
+    <form name="ogameForm" data-ng-submit="updateGameCoachDetails()" class="form-horizontal" role="form">
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <div class="row  text-center">
+                <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-12 form-group">
+                    <label class="col-md-2 control-label">{{'players' | translate }}</label>
+
+                    <div class="col-md-10">
+                        <p class="input-group">
+                            <span
+                                    isteven-multi-select
+                                    input-model="multiselect.allPlayers"
+                                    output-model="multiselect.players"
+                                    button-label="displayName jerseyNumber"
+                                    item-label="displayName jerseyNumber"
+                                    tick-property="ticked"
+                                    on-item-click="buildSquadOptions()"
+                                    on-select-all="buildSquadOptions()"
+                                    on-select-none="buildSquadOptions()"
+                                    on-reset="buildSquadOptions()"
+                                    on-clear="buildSquadOptions()"
+                                    >
+                            </span>
+                        </p>
+                        <!--ui-select multiple name="players" ng-model="ogameCoachDetails.players" theme="bootstrap" id="players">
+                            <ui-select-match placeholder="{{'dhSelects' | translate}}">
+                                <b>{{$item.displayName}} {{player.jerseyNumber}} {{player.firstName}}</b>
+                            </ui-select-match>
+                            <ui-select-choices repeat="player in players | filter:$select.search"
+                                               refresh="searchPlayers($select.search, ogame.homeTeam.isGranted ? 'H' : 'G')"
+                                               refresh-delay="300">
+                                {{player.displayName}} {{player.jerseyNumber}} {{player.firstName}}{{player.lastName}}
+                                <br/>
+                            </ui-select-choices>
+                        </ui-select-->
+                    </div>
+                </div>
+							 
+                <div class="col-xs-12 col-sm-12 col-md-12 form-group">
+                    <label class="col-md-2 control-label">{{'lgameStarters' | translate }}</label>
+
+                    <div class="col-md-10 controls">
+                        <p class="input-group">
+                            <span
+                                    isteven-multi-select
+                                    input-model="multiselect.squad"
+                                    output-model="multiselect.startingTeam"
+                                    button-label="displayName jerseyNumber"
+                                    item-label="displayName jerseyNumber"
+                                    tick-property="selected"
+                                    >
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6 form-group">
+                    <label for="formation" class="col-md-4 control-label">{{'formation' | translate }}</label>
+
+                    <div class="col-md-8">
+                        <select name="formation" id="formation" data-ng-model="ogameCoachDetails.formation" class="form-control">
+                            <option ng-repeat="formation in formations" value="{{formation}}">{{formation}}</option>
+                        </select>
+                        <br/>
+                        <div data-ng-show="ogameForm.formation.$invalid && ogameForm.formation.$touched" class="alert alert-danger">
+                            {{'ogame.formation.invalid' | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div data-ng-include="'modules/ogames/views/templates/ogame-substitutions.template.html'"></div>
+            <div data-ng-include="'modules/ogames/views/templates/ogame-comments.template.html'"></div>
+
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 text-center center-block">
+                    <button data-ng-disabled="ogameForm.$invalid" type="submit" class="btn btn-large btn-primary"
+                            tabindex=101>
+                        {{'btUpdate'| translate}}
+                    </button>
+                    <a class="btn btn-default" type="button" ng-click="cancel();">
+                        {{'btCancel' | translate }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>

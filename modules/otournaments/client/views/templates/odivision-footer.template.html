@@ -1,0 +1,20 @@
+<div class="row">
+    <div class="input-group  pull-right">
+        <span >
+             
+        
+						<a class="btn btn-large" data-ui-sref="odivisions.teams({divisionId: odivision._id})">
+							<span class="glyphicon glyphicon-subscript"> {{"Teams" | translate}}</span>
+            </a>
+					  <a class="btn btn-large" data-ui-sref="odivisions.games({divisionId: odivision._id})">
+							<span class="glyphicon glyphicon-record"> {{"Games" | translate}}</span>
+            </a> 
+					<a class="btn btn-large"  data-ui-sref="otournaments.standings({tournamentId: odivision.tournament._id})">
+						<span class="glyphicon glyphicon-sort"> {{"btTStandings"| translate}}</span>
+					</a> 
+					<a class="btn btn-large"  data-ui-sref="otournaments.playerStandings({tournamentId: odivision.tournament._id})">
+						<span class="glyphicon glyphicon-sort"> {{"btPStandings"| translate}}</span>
+					</a> 
+        </span>
+    </div>
+</div>

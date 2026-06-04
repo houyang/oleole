@@ -1,0 +1,38 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <div class="row" >
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <div class="row">
+                    <div class="col-xs-3 col-sm-1 col-md-1">
+                        <a ui-sref="oteams.view({teamId: tournamentParticipation.team._id})">
+                            <img alt="{{tournamentParticipation.team.name}}" class="header-profile-image" width="48" height="48" ng-src="{{tournamentParticipation.team.imagePath.small}}"/>
+                        </a>
+                    </div>
+                    <div class="col-xs-6 col-sm-6 col-md-6">
+                        <div class="row">
+                            <a ui-sref="oteams.view({teamId: tournamentParticipation.team._id})">{{$index + 1}}. {{tournamentParticipation.team.name}}</a>
+                        </div>
+                    </div>
+                    <div class="col-xs-3 col-sm-5 col-md-5">
+                        <a class="btn btn-sm" ui-sref="tournamentParticipation.players({tournamentParticipationId: tournamentParticipation._id})">{{'Players' | translate}}</a>
+                        <a class="btn btn-sm" ng-click="approveParticipation(tournamentParticipation._id, $index)" ng-if="tournamentParticipation.status === OtournamentTeamConstants.STATUS_APPLIED">
+                            <span class="glyphicon glyphicon-ok-sign"></span>
+                            {{'approve' | translate}}
+                        </a>
+                        <a class="btn btn-sm" ng-click="rejectParticipation(tournamentParticipation._id, $index)">
+                            <span class="glyphicon glyphicon-remove-sign"></span>
+                            {{'reject' | translate}}
+                        </a>
+                        <a class="btn btn-sm" ng-click="approvePlayers(tournamentParticipation._id, $index)" ng-hide="tournamentParticipation.playersApprovalStatus">
+                            <span class="glyphicon glyphicon-ok-sign"></span>
+                            {{'btApprovePlayers' | translate}}
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+

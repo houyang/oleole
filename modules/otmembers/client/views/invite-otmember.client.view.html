@@ -1,0 +1,41 @@
+<section class="content" data-ng-controller="OtmembersController" data-ng-init="initInvite()">
+    <div class="row">
+        <ol class="breadcrumb">
+            <li><a data-ui-sref="oteams.myManagedTeams">{{'mTeamsManaged' | translate}}</a></li>
+            <li><a data-ui-sref="oteams.edit({teamId: oteam._id})">{{oteam.shortName}}</a></li>
+ 
+            <li><a data-ui-sref="oteams.managedMembers({teamId: oteam._id})">{{'hTeamMembers'| translate}}</a></li>
+					  
+					<li class="active">{{'hInvitePlayers'| translate}}</li>
+        </ol>  
+    </div>  
+    <!-- div class="page-header">
+    	<div class="row"> 
+        		<h4>{{ 'hInvitePlayers' | translate }} </h4>
+    		 
+    	</div>
+    </div-->
+   
+    <div class="row  text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div>  
+
+ 
+    <form name="inviteMemberForm"  class="form-horizontal" autocomplete="off">
+
+
+        <div class="row col-md-12">
+            <label class="control-label"><input type="radio" ng-model="inviteBy" value="message">&nbsp;{{'lInviteByMessage' | translate }} </label> 
+            
+            <label class="control-label"><input type="radio" ng-model="inviteBy" value="email">&nbsp;{{'lInviteByEmail' | translate }} </label>        
+        </div>
+        <br />
+        <div class="col-md-12">
+            <div data-ng-show="inviteBy=='message'" ng-include="'modules/otmembers/views/templates/invite-otmember-message.html'"></div>
+        </div>
+        <div class="col-md-12">
+            <div data-ng-show="inviteBy =='email'" ng-include="'modules/otmembers/views/templates/invite-otmember-email.html'"></div>
+        </div>
+    </form>  
+           
+</section>

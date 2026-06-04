@@ -1,0 +1,99 @@
+<section data-ng-controller="OtournamentTeamController" data-ng-init="findTournamentPlayers()">
+
+    <div class="row" ng-if="authentication.isDirector()">
+        <ul class="breadcrumb">
+            <li class="active">
+                <a class="btn" data-ui-sref="otournaments.managedTournaments">
+                    {{'directedTournaments' | translate}}
+                </a>
+            </li>
+            <li>
+                <a class="btn" data-ui-sref="otournaments.profile({tournamentId: otournament._id})">
+                    {{otournament.title}}
+                </a>
+            </li>
+            <li>
+                <a class="btn" data-ui-sref="oteams.view({teamId: oteam._id})">
+                    {{oteam.name}}
+                </a>
+            </li>
+            <li class="active">
+                {{'players' | translate}}
+            </li>
+        </ul>
+    </div>
+
+    <div class="row" ng-if="authentication.isManager()">
+        <ul class="breadcrumb">
+            <li class="active">
+                <a class="btn" data-ui-sref="oteams.participatingTournaments({teamId: tournamentParticipation.team._id})">
+                    {{'participatingTournaments' | translate}}
+                </a>
+            </li>
+            <li>
+                <a class="btn" data-ui-sref="otournaments.profile({tournamentId: tournamentParticipation.tournament._id})">
+                    {{tournamentParticipation.tournament.title}}
+                </a>
+            </li>
+            <li class="active">
+                {{'players' | translate}}
+            </li>
+        </ul>
+    </div>
+
+    <div class="row  text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div>
+
+    <div class="row" ng-if="authentication.isManager()">
+        <div class="form-group">
+            <div class="col-md-6">
+                <label class="col-md-4 control-label">{{'addPlayer' | translate }}</label>
+                <div class="col-md-8">
+                    <ui-select data-ng-model="oplayer" theme="bootstrap" id="oplayer" data-on-select="addPlayer($item)">
+                        <ui-select-match placeholder="{{'dhSelects'|translate}}">
+                            {{$select.selected.user.displayName}}
+                            ({{$select.selected.user.username}})
+                        </ui-select-match>
+                        <ui-select-choices repeat="oplayer._id as oplayer in oplayers | filter:$select.search"
+                                           refresh="searchOplayers($select.search)"
+                                           refresh-delay="300">
+                            <img alt="{{oplayer.user.displayName}}" title="{{oplayer.user.displayName}}" class="header-profile-image" width="48" height="48" ng-src="{{oplayer.user.imagePath.small}}"/>
+                            <br />
+                            <small>
+                                <b>{{oplayer.user.displayName}}</b>
+                                ({{oplayer.user.username}})
+                            </small>
+                            <br/>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-if="authentication.isDirector()">
+        <button class="btn btn-success" ng-click="approvePlayers(tournamentParticipation._id)" ng-hide="tournamentParticipation.playersApprovalStatus">
+            <span class="glyphicon glyphicon-ok-sign"></span>
+            {{'btApprovePlayers' | translate}}
+        </button>
+    </div>
+
+    <div class="page-header">
+        <h4 class="page-title">{{"players" | translate}}</h4>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+        </div>
+    </div>
+    <div data-ng-repeat="tournamentPlayer in tournamentPlayers" >
+        <div ng-include src="'modules/otournaments/views/tournament-participations/templates/overview-player.template.html'">
+        </div>
+    </div>
+    <div class="col-md-6">
+    </div>
+    <div class="col-md-6">
+        <pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+    </div>
+</section>

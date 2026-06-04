@@ -1,0 +1,32 @@
+<section class="content" data-ng-controller="ReviewsController" data-ng-init="find()">
+
+    <div class="row">
+        <a data-ng-show="reviewAllowed" class="btn btn-primary btn-sm" data-ui-sref="reviews.create(uiSrefOptions)">{{'Create Review' | translate}}</a>
+    </div>    
+    <div class="page-header">
+        <h4>{{'Reviews' | translate }}</h4>
+    </div>
+
+    <div class="col-xs-12 col-sm-6 col-md-4">
+        <pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+    </div>
+
+    <div class="row col-xs-12 col-sm-12 col-md-12 list-group">
+        <div data-ng-show="reviews.length === 0">
+            <div class="alert alert-warning">
+                <h5 class="text-center">{{'no_review' | translate}}</h5>
+            </div>
+        </div>    
+      
+        <div  data-ng-repeat="review in reviews"  class="list-group-item"> 
+
+                <div ng-include src="'modules/reviews/views/templates/overview-review.template.html'">
+                </div>
+               
+                <div ng-include src="'modules/reviews/views/templates/update-delete.template.html'">
+                </div>
+        </div>  
+                     		                 				        
+    </div>
+ 
+</section>

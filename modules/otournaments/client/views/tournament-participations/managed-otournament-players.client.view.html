@@ -1,0 +1,148 @@
+<section data-ng-controller="OtournamentTeamController" data-ng-init="findTournamentTeamParticipatingPlayers()">
+
+	<div class="row" ng-if="authentication.isDirector()">
+		<ul class="breadcrumb">
+			<li class="active">
+				<a class="btn" data-ui-sref="otournaments.managedTournaments">
+					{{'directedTournaments'| translate}}
+				</a>
+			</li>
+			<li>
+				<a class="btn" data-ui-sref="otournaments.profile({tournamentId: tournamentParticipation.tournament._id})">
+					{{tournamentParticipation.tournament.title}}
+				</a>
+			</li>
+			<li>
+				<a class="btn" data-ui-sref="oteams.view({teamId: tournamentParticipation.team._id})">
+					{{tournamentParticipation.team.name}}
+				</a>
+			</li>
+			<li class="active">
+				{{'players'| translate}}
+			</li>
+		</ul>
+	</div>
+
+	<div class="row  text-center">
+		<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	</div>
+
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12" ng-if="authentication.isDirector()">
+			<div class="form-group col-md-6">
+				<label class="col-md-4 control-label">{{'addPlayer'| translate }}</label>
+				<div class="col-md-8">
+					<ui-select data-ng-model="oplayer" theme="bootstrap" id="oplayer" data-on-select="addPlayer($item)">
+						<ui-select-match placeholder="{{'dhSelects'|translate}}">
+							{{$select.selected.user.displayName}}
+							({{$select.selected.user.username}})
+						</ui-select-match>
+						<ui-select-choices repeat="oplayer._id as oplayer in oplayers | filter:$select.search"
+															 refresh="searchOplayers($select.search)"
+															 refresh-delay="300">
+							<img alt="{{oplayer.user.displayName}}" title="{{oplayer.user.displayName}}" class="header-profile-image" width="48" height="48" ng-src="{{oplayer.user.imagePath.small}}"/>
+							<br />
+							<small>
+								<b>{{oplayer.user.displayName}}</b>
+								({{oplayer.user.username}})
+							</small>
+							<br/>
+						</ui-select-choices>
+					</ui-select>
+				</div>
+			</div>
+			<span class="pull-right" >
+					 <a class="btn btn-sm" data-ng-click="addAllPlayers(tournamentParticipation)">
+                <span class="glyphicon glyphicon-plus"> {{"add_all_players" | translate}}</span>				
+            </a>
+        <a class="btn btn-sm" ng-click="approvePlayers(tournamentParticipation._id)" ng-hide="tournamentParticipation.playersApprovalStatus">
+					<span class="glyphicon glyphicon-ok-sign">{{'btApproveAllPlayers'| translate}}</span>
+
+        </a>
+				<a class="btn btn-sm" ng-click="downloadTournamentTeamMembers()" >
+					<span class="glyphicon glyphicon-download-alt" > {{"btDownload"| translate}}</span>
+				</a>
+			</span>
+		</div>
+	</div>	
+	<div class="row">
+		<form>
+		<div class="col-xs-12 col-sm-4 col-md-4">
+			<div class="form-group" >
+				{{'lPlayerCount'| translate }}: &nbsp; <span class="badge badge-default">{{pagination.totalItems}}</span>
+			</div>
+
+		</div>
+			
+			<div class="col-xs-6 col-sm-4 col-md-4">
+				<div class="form-group" >
+					<label class="radio-inline"> <input type="radio" ng-model="viewMode" name="viewMode" id="viewMode" value="grid" checked> {{'lGrid'| translate}} </label>                  
+					<label class="radio-inline"> <input type="radio" ng-model="viewMode" name="viewMode" id="viewMode" value="panel" checked> {{'lPanel'| translate}} </label>
+					<label class="radio-inline"> <input type="radio" ng-model="viewMode" name="viewMode" id="viewMode" value="card" checked> {{'lCard'| translate}} </label>                  
+					
+				</div>
+			</div> 
+			<div class="col-xs-6 col-sm-4 col-md-4">
+				<div class="form-group" >
+					<label class="checkbox-inline"> <input type="checkbox" ng-model="playerCardOption.showDob"
+             id="showDob" value="grid" checked>
+						{{'lShowDob'| translate}} </label>                  
+				 <label class="checkbox-inline"> <input type="checkbox" ng-model="playerCardOption.showID"
+             id="showID" value="grid" checked>
+						{{'lShowID'| translate}} </label>  
+				</div>
+			</div> 
+			
+			<div class="form-group"> 
+				<div class="col-xs-12 col-sm-12 col-md-12 input-group">
+					<div class="input-group-addon"><i class="glyphicon glyphicon-search"></i></div>
+
+					<input type="text" class="form-control" placeholder="{{'Search'|translate}} " ng-model="filterKeyword">
+				</div>    
+
+			</div>
+		</form>  
+	</div> 
+	<div class="row" ng-if ="viewMode === 'panel'" > 
+
+    <!-- div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+        </div>
+    </div-->
+    <div data-ng-repeat="tournamentPlayer in tournamentPlayers|filter: filterKeyword | orderBy:sortType:sortReverse" >
+			<div ng-include src="'modules/otournaments/views/tournament-participations/templates/overview-player.template.html'">
+			</div>
+    </div>
+    <div class="col-md-6">
+    </div>
+    <div class="col-md-6">
+			<pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+    </div>
+	</div>
+
+
+	<div class="row" ng-if="viewMode === 'grid'" > 
+		<div ng-include src="'modules/otournaments/views/tournament-participations/templates/gridview-player.template.html'">
+		</div>
+	</div>
+	<div class="row" ng-if ="viewMode === 'card'" > 
+
+    <!-- div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+        </div>
+    </div-->
+		  
+				<div  data-ng-repeat="tournamentPlayer in tournamentPlayers" >
+					<div class="page-break"></div>
+					<div ng-include src="'modules/otournaments/views/tournament-participations/templates/cardview-player.template.html'">
+					</div>
+				</div>   
+    <div class="col-md-6">
+    </div>
+    <div class="col-md-6">
+			<pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+    </div> 
+	</div> 
+</section>

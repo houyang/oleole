@@ -1,0 +1,133 @@
+<section data-ng-controller="OtournamentTeamController" data-ng-init="initInvitationAccept()">
+	<div class="row">
+	<ol class="breadcrumb">
+            <li><a data-ui-sref="oteams.myManagedTeams">{{'mTeamsManaged' | translate}}</a></li>
+            <li><a data-ui-sref="oteams.edit({teamId: oteam._id})">{{oteam.shortName}}</a></li>
+  
+						<li>{{"Tournament"| translate}}</li>
+           
+        </ol> 
+	</div>  
+	  
+	
+	<div class="row  text-center">
+	<div class="col-xs-12 col-sm-8 col-md-8"   >
+		<div class="panel panel-info">
+
+			<div class="panel-heading">
+				<div class="row text-center">
+					<h5>
+						<span>  </span>
+						<a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">
+							{{otournament.title}}
+						</a>
+					</h5>
+
+					<a id="otournamentimg" ng-href="/otournaments/{{otournament._id}}">
+						<span class="small">
+							<img ng-src="{{otournament.imagePath.small||'img/tournaments/tournament_a48.jpg' | trusted}}" class="search-profile-image"
+									 title="{{otournament.title}}" alt="{{otournament.title}}"/>
+						</span>
+					</a>
+				</div>
+			</div>	
+			<div class="panel-body">
+
+				<div class="col-xs-12 col-sm-6 col-md-6"   >
+					<div class="row text-center">
+						<span class="glyphicon glyphicon-map-marker"></span>
+						{{otournament.location.state.state| translate}} {{otournament.location.city.city| translate}}
+					</div>
+					<div class="row text-center">
+						<span class="glyphicon glyphicon-time"></span>
+						{{otournament.startDate| date:'MM/dd'}} -  {{otournament.endDate| date:'MM/dd/yyyy'}}
+
+						<span class="small" data-ng-repeat="gameDay in otournament.gameDays">
+							{{'vWd' + gameDay|translate}}  &nbsp;
+						</span>
+					</div>
+					<div class="row text-center"> 
+						<span class="glyphicon glyphicon-random"></span>
+						{{'vTs' + otournament.scheduleType|translate}}
+
+					</div>
+					<div class="row text-center">
+						<span class="glyphicon glyphicon-home"></span>
+
+						<span ng-show="!otournament.organizerUrl">{{otournament.organizer}} </span>
+						<a class="form-control-static" ng-show="otournament.organizerUrl" target="organizer" ng-href="{{otournament.organizerUrl}}">{{otournament.organizer}} </a>
+
+					</div>
+
+					<div class="row text-center">
+						<a data-ui-sref="odivisions.profile({divisionId: odivision._id})">
+							{{odivision.title}}
+						</a>
+					</div>
+
+
+				</div>
+				<div class="col-xs-12 col-sm-6 col-md-6"   >
+					<ul class="list-group">
+						<li class="list-group-item">
+							<span class="badge">{{ 'vGENDER_' + odivision.genderCondition |translate}}</span>
+							{{'lGenderCondition'| translate}}
+						</li>
+						<li class="list-group-item" ng-show="odivision.minDOB || odivision.maxDOB">
+							<span class="badge"> {{odivision.minDOB| date:'shortDate'}} - {{odivision.maxDOB| date: 'shortDate'}}</span>
+							{{'lAgeCondition'| translate}}
+						</li>
+						<li class="list-group-item" ng-show="!odivision.minDOB && !odivision.maxDOB">
+							<span class="badge"> {{'vAgeCondition_None'| translate}}</span>
+							{{'lAgeCondition'| translate}}
+						</li>
+						<li class="list-group-item">
+							<span class="badge">{{odivision.maxTeamNum}}</span>
+							{{'lMaxTeamNum'| translate}}
+						</li>
+						<li class="list-group-item">
+							<span class="badge">{{odivision.teamPlayerMaxNum}}</span>
+							{{'lTeamPlayerMaxNum'| translate}}
+						</li>
+
+					</ul>
+				</div>	
+			</div>
+		</div>
+
+	</div> 
+<div class="col-xs-12 col-sm-4 col-md-4"  >
+		<div class="panel panel-info">
+			<div class="panel-heading">
+				<div class="row text-center">
+					<h5>
+						
+						<a id="profile" ui-sref="oteams.view({teamId: oteam._id})">
+							{{oteam.name}}  
+						</a>
+					</h5>
+					<a id="profileImg" ng-href="/oteams/{{oteam._id}}">
+							<span class="small">
+								<img ng-src="{{oteam.imagePath.small| trusted}}" class="search-profile-image"
+										 title="{{oteam.name}}" alt="{{oteam.name}}"/>
+							</span>
+						</a>
+				</div>
+			</div>
+
+			<div class="panel-body">
+				 
+				<div ng-include src="'modules/oteams/views/templates/oteam-staff.template.html'">
+					</div>
+			</div>
+		</div>
+	</div>
+</div>
+	<div class="row  text-center">
+		<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	</div> 
+	<div class="row text-center">
+		<a class="btn btn-primary" ng-click="acceptInvitation()">{{'btAceptInvitation'| translate}}</a>
+	
+	</div>
+</section>

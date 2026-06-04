@@ -1,0 +1,140 @@
+<div class="row  text-center">
+    <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+</div>
+<div class="form-group required">
+	<div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <label for="title" class="col-xs-4 col-sm-2 col-md-2 control-label">{{'title' | translate }}</label>
+
+        <div class="col-xs-8 col-sm-10 col-md-10">
+            <input type="text" id="title" name="title" class="form-control" data-ng-model="odivision.title"
+                   placeholder="{{'title' | translate }}" required data-ng-maxlength="100"/>
+            <br/>
+
+            <div data-ng-show="odivisionForm.title.$invalid && odivisionForm.title.$touched" class="alert alert-danger">
+                <span data-ng-show="odivisionForm.title.$error.required">{{'odivision.title.required' | translate}}</span>
+                <span data-ng-show="odivisionForm.title.$error.maxlength">{{'odivision.title.maxlength' | translate}}</span>
+            </div>
+        </div>
+    </div>
+	</div>
+	<div class="row">
+	<div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="teamPlayerMaxNum" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lTeamPlayerMaxNum' | translate }}</label>
+
+        <div class="col-xs-8 col-sm-8 col-md-8">
+					<input type="number"  id="teamPlayerMaxNum" name="teamPlayerMaxNum" class="form-control" data-ng-model="odivision.teamPlayerMaxNum" ng-min="5" ng-max="64"/> 
+            <div data-ng-show="odivisionForm.teamPlayerMaxNum.$invalid && odivisionForm.teamPlayerMaxNum.$touched" class="alert alert-danger">
+                <span ng-show="odivisionForm.teamPlayerMaxNum.$invalid">{{'deTeamPlayerMaxNumInvalid' | translate }} </span>
+            </div>  
+        </div>
+    </div>
+		
+    <div class="col-xs-12 col-sm-6 col-md-6  required"> 
+        <label for="maxTeamNum" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lMaxTeamNum' | translate }}</label>
+
+        <div class="col-xs-8 col-sm-8 col-md-8">
+             <input type="number" id="maxTeamNum" name="maxTeamNum" class="form-control" data-ng-model="odivision.maxTeamNum" ng-min="4" ng-max="64"/> 
+            <div data-ng-show="odivisionForm.maxTeamNum.$invalid && odivisionForm.maxTeamNum.$touched" class="alert alert-danger">
+                <span ng-show="odivisionForm.maxTeamNum.$invalid">{{'deDivisionTeamNumInvalid' | translate }} </span>
+            </div> 
+        </div>
+    </div>
+	</div>
+	<div class="row">
+    <div class="col-xs-12 col-sm-6 col-md-6">  
+        <label for="scheduleType" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'scheduleType' | translate }}</label>
+
+        <div class="col-xs-8 col-sm-8 col-md-8 control">
+            <select id="scheduleType" name="scheduleType" class="form-control"
+                    data-ng-model="odivision.scheduleType" required>
+                <option data-ng-repeat="tournamentType in TournamentConstants.allTournamentTypes" value="{{tournamentType}}">
+                    {{"vTs"+ tournamentType | translate}}
+                </option>
+            </select>
+            
+            <div data-ng-show="odivisionForm.scheduleType.$invalid && odivisionForm.scheduleType.$touched" class="alert alert-danger">
+                <span data-ng-show="odivisionForm.scheduleType.$error.required">{{'otournament.scheduleType.required' | translate}}</span>
+            </div>
+        </div>
+    </div>
+		 
+	  <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="registrationFee" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lRegistrationFee' | translate }}</label>
+
+        <div class="col-xs-8 col-sm-8 col-md-8">
+					<input type="number"  id="registrationFee" name="registrationFee" class="form-control" data-ng-model="odivision.registrationFee" ng-min="0" /> 
+            <div data-ng-show="odivisionForm.registrationFee.$invalid && odivisionForm.registrationFee.$touched" class="alert alert-danger">
+                <span ng-show="odivisionForm.registrationFee.$invalid">{{'eInvalidData' | translate }} </span>
+            </div>  
+        </div>
+    </div>
+	</div>
+	<div class="row">
+	<div class="col-xs-12 col-sm-12 col-md-12" ng-if="odivision.scheduleType ==='GP'">
+        <label for="groups" class="col-xs-4 col-sm-2 col-md-2 control-label">{{'lGameGroups' | translate }}</label>
+        <div class="col-xs-8 col-sm-10 col-md-10">
+            <input type="text" id="groups" name="groups" class="form-control" data-ng-model="odivision.groups"
+                   placeholder="{{'iGameGroups' | translate }}"/>
+        </div>
+    </div>
+	</div> 
+</div>
+ 
+<div class="form-group"> 
+	<div class="row">
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="genderCondition" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'genderCondition' | translate }}</label>
+
+        <div class="col-xs-8 col-sm-8 col-md-8">
+            <select id="genderCondition" name="genderCondition" class="form-control"
+                    data-ng-model="odivision.genderCondition" required>
+                <option data-ng-repeat="gender in TournamentConstants.allGenders" value="{{gender}}">
+                    {{TournamentConstants.genders[gender] | translate}}
+                </option>
+            </select>
+            <br/>
+            <div data-ng-show="odivisionForm.genderCondition.$invalid && odivisionForm.scheduleType.$touched" class="alert alert-danger">
+                <span data-ng-show="odivisionForm.genderCondition.$error.required">{{'odivision.genderCondition.required' | translate}}</span>
+            </div>
+        </div>
+    </div>
+		<div class="col-xs-12 col-sm-6 col-md-6"></div>
+	</div>
+	<div class="row"> 
+		<div class="col-xs-12 col-sm-6 col-md-6 ">
+        <label for="minDOB" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'minDOB' | translate }}</label>
+        <div class="col-xs-8 col-sm-8 col-md-8 input-group">
+            <input type="text" id="minDOB" class="form-control" datepicker-popup="{{date.dateFormat}}" data-format-month="MM" data-format-day-title="yyyy-MM"  data-current-text="{{'lDtCurrent'|translate}}" data-clear-text="{{'lDtClear'|translate}}" data-close-text="{{'lDtClose'|translate}}" ng-model="odivision.minDOB" data-is-open="date.dateOpened" data-datepicker-options="date.dateOptions" data-date-disabled="date.disabled(date, mode)"/>
+            <span class="input-group-btn">
+                <button type="button" class="btn btn-default" ng-click="date.openDate($event)"><i class="glyphicon glyphicon-calendar"></i></button>
+            </span>
+        </div>
+    </div>
+		
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="maxDOB" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'maxDOB' | translate }}</label>
+        <div class="col-xs-8 col-sm-8 col-md-8 input-group">
+            <input type="text" id="maxDOB" class="form-control" datepicker-popup="{{date.dateFormat}}" data-format-month="MM" data-format-day-title="yyyy-MM"  data-current-text="{{'lDtCurrent'|translate}}" data-clear-text="{{'lDtClear'|translate}}" data-close-text="{{'lDtClose'|translate}}" ng-model="odivision.maxDOB" data-is-open="date.dateOpened" data-datepicker-options="date.dateOptions" data-date-disabled="date.disabled(date, mode)"/>
+            <span class="input-group-btn">
+                <button type="button" class="btn btn-default" ng-click="date.openDate($event)"><i class="glyphicon glyphicon-calendar"></i></button>
+            </span>
+        </div>
+    </div> 
+	</div> 
+</div>	
+<div class="form-group">
+	<div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <label for="description" class="col-xs-4 col-sm-2 col-md-2 control-label">{{'lDescription' | translate }}</label>
+        <div class="col-xs-8 col-sm-10 col-md-10">
+            <textarea id="description" cols="8" rows="6"  name="description" class="form-control" data-ng-model="odivision.description" placeholder="{{'lDescription' | translate }}" data-ng-maxlength="500"></textarea>
+            <br/>
+
+            <div data-ng-show="odivisionForm.description.$invalid && odivisionForm.description.$touched" class="alert alert-danger">
+                <span data-ng-show="odivisionForm.description.$error.maxlength">{{'odivision.description.maxlength' | translate}}</span>
+            </div>
+        </div>
+		</div> 
+	</div>
+</div>

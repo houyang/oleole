@@ -1,0 +1,163 @@
+[{
+	"_id": {
+		"$oid": "5635a4019a29fbe004e20f72"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"role": "manager",
+	"user": {
+		"$oid": "56321e913bbd15a82a53ff0e"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a4309a29fbe004e20f73"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"role": "manager",
+	"user": {
+		"$oid": "56332e1a922c11ec01091d57"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a4bb9a29fbe004e20f74"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"role": "manager",
+	"user": {
+		"$oid": "56332ee1922c11ec01091d59"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a4fb9a29fbe004e20f75"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"role": "coach",
+	"user": {
+		"$oid": "56333c9d922c11ec01091d5c"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a51e9a29fbe004e20f76"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"role": "coach",
+	"user": {
+		"$oid": "56338a7c922c11ec01091d67"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a61c9a29fbe004e20f77"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"role": "coach",
+	"user": {
+		"$oid": "56339259922c11ec01091d6b"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a7779a29fbe004e20f79"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"player": {
+		"$oid": "56358f919a29fbe004e20f67"
+	},
+	"role": "player",
+	"user": {
+		"$oid": "56358f829a29fbe004e20f66"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a79b9a29fbe004e20f7a"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"player": {
+		"$oid": "563597299a29fbe004e20f6a"
+	},
+	"role": "player",
+	"user": {
+		"$oid": "563596e29a29fbe004e20f69"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a7b69a29fbe004e20f7b"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"player": {
+		"$oid": "56359bfe9a29fbe004e20f6d"
+	},
+	"role": "player",
+	"user": {
+		"$oid": "56359bed9a29fbe004e20f6c"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a8699a29fbe004e20f7f"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"player": {
+		"$oid": "5635a80d9a29fbe004e20f7c"
+	},
+	"role": "player",
+	"user": {
+		"$oid": "56333af9922c11ec01091d5b"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a8889a29fbe004e20f80"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"player": {
+		"$oid": "5635a8209a29fbe004e20f7d"
+	},
+	"role": "player",
+	"user": {
+		"$oid": "563389c0922c11ec01091d66"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635a8a79a29fbe004e20f81"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"player": {
+		"$oid": "5635a83b9a29fbe004e20f7e"
+	},
+	"role": "player",
+	"user": {
+		"$oid": "56339172922c11ec01091d6a"
+	}
+}]
+

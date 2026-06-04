@@ -1,0 +1,135 @@
+<section class="content" data-ng-controller="EdocsController" data-ng-init="findOne()">
+     
+	 <div class="row">
+          
+        <ol ng-if="edoc.publisherType === 'tournament'" class="breadcrumb">
+        
+            <li  ng-show="otournament"><a data-ui-sref="otournaments.directedTournaments">{{'Tournaments' | translate}}</a></li>
+            <li  ng-show="otournament"><a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">{{otournament.title}}</a></li>
+            <li  ng-show="otournament"><a  data-ui-sref="otournaments.managedDocs({tournamentId: otournament._id})">
+							 {{"hTournamenDocsManagement" | translate}}
+            </a>
+					 </li> 
+					<li class="active">{{"hPreView"|translate}}</li>
+        </ol>
+    </div> 
+		<div class="page-header">
+			
+					<h3 class="text-center" ng-show ="confirmDelete==='y'" >{{"hConfirmDelete"|translate}}</h3>
+        <h4>
+            <span data-ng-bind="edoc.title"></span>
+						<span class="small badge badge-yellow" ng-show="edoc.status === 'draft'" > {{'vDraft' | translate}} 
+						</span>
+						<span class="small badge badge-red" ng-show="edoc.status === 'inactive'" > {{'vInactive' | translate}} 
+						</span>
+						
+            <span ng-repeat="tag in edoc.tags" class="badge">{{tag}}</span>
+        </h4>
+    </div>
+    <div class="row">
+        <div class="form-group">
+            
+            <div class="col-md-12">
+                <span  class="col-md-2 control-label">{{'lSummary' | translate }}</span>
+                <div class="col-md-10">
+                    <span data-ng-bind-html="edoc.summary"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="form-group">
+            <div class="col-md-12">
+                <span   class="col-md-2 control-label">{{'lImagePath' | translate }}</span>
+                <div class="col-md-10">
+                    <span data-ng-bind="edoc.imagePath.medium"></span>
+                </div>
+            </div>
+            <div class="col-md-12" ng-show="edoc.imagePath">
+                <div class="col-md-10"> 
+                    <img class="news-img" ng-src="{{edoc.imagePath.medium | trusted}}" ng-show="edoc.imagePath"/>
+                </div> 
+                 
+            </div>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="form-group">
+            <div class="col-md-12" ng-show="edoc.content">
+                <span  class="col-md-2 control-label">{{'lContent' | translate }}</span>
+                <div class="col-md-10">
+                    <span class="" data-ng-bind-html="edoc.content"></span>
+                </div>
+            </div>
+            <div class="col-md-12" ng-show="edoc.contentPath">
+                <span   class="col-md-2 control-label">{{'lContentPath' | translate }}</span>
+                <div class="col-md-10">
+                    <span data-ng-bind="edoc.contentPath"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="form-group">
+            
+            <div class="col-md-6">
+                <span  class="col-md-4 control-label">{{'Date' | translate }}</span>
+                <div class="col-md-8">
+                
+                    <span data-ng-bind="edoc.createdDate | date:'shortDate'"></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <span  class="col-md-4 control-label">{{'lAuthor' | translate }}</span>
+                <div class="col-md-8">
+                    <span data-ng-bind="edoc.author"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-6">
+                <span  class="col-md-4 control-label">{{'lSource' | translate }}</span>
+                <div class="col-md-8">
+                    <span data-ng-bind="edoc.source"></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <span  class="col-md-4 control-label">{{'lSourceType' | translate }}</span> 
+                
+                <div class="col-md-8">
+                    <span data-ng-bind="{{edoc.sourceType | translate}}"></span>
+										<span ng-show="edoc.sourceType === 'internal'" >{{'vInternalPage' | translate}}
+										</span>
+										<span ng-show="edoc.sourceType === 'external'" >{{'vExternalLink' | translate}}
+										</span>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            
+            <div class="col-md-6">
+                <span  class="col-md-4 control-label">{{'lDocType' | translate }}</span>
+                <div class="col-md-8">
+									<span>{{'vEdocContentType' + edoc.contentType | translate}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" data-ng-if="isEditable(edoc)">
+          <div class="text-center">
+              <a data-ui-sref="edocs.edit({edocId: edoc._id})" class="btn btn-success">{{'btEdit' | translate }}</a>
+              
+              <a ng-hide ="confirmDelete==='y' || otournament" data-ui-sref="edocs.view({edocId: edoc._id})" class="btn btn-default">{{'btOk' | translate}}</a>
+							
+							
+							<a ng-show ="confirmDelete !=='y' && otournament"  class="btn btn-default" data-ui-sref="otournaments.managedDocs({tournamentId: otournament._id})">
+							{{'btOk' | translate}}
+							</a>
+							<a ng-show ="confirmDelete==='y'" data-ng-click="remove()" class="btn btn-default">{{'btDelete' | translate}}</a> 
+							<a ng-show ="confirmDelete==='y'" data-ng-click="cancel()" class="btn btn-default">{{'btCancel' | translate}}</a> 
+					</div>
+    </div>
+</section>

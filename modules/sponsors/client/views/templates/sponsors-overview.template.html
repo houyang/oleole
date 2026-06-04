@@ -1,0 +1,28 @@
+<div class="panel panel-info">
+	<div class="panel-heading">
+		<div class="row text-center">
+			<h5>
+				<a id="profileImg" ng-href="/sponsors/{{sponsor._id}}">
+					<span class="small">
+						<img ng-src="{{sponsor.imagePath.small| trusted}}" class="search-profile-image"
+								 title="{{sponsor.name}}" alt="{{sponsor.name}}"/>
+					</span>
+				</a>
+			</h5>
+		</div>
+	</div>
+
+	<div class="panel-body">
+		<div class="row text-center">
+			<h5>
+				<a id="profile" ng-href="/sponsors/{{sponsor._id}}">
+					{{sponsor.name}}
+				</a> 
+			</h5>
+		</div>
+
+		<div class="row">
+			 
+		</div>
+	</div>
+</div>

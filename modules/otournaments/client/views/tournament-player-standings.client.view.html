@@ -1,0 +1,124 @@
+<section class="content" data-ng-controller="OtournamentTeamController" data-ng-init="tournamentPlayerStandings()">
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="otournaments.search">{{'Tournaments'| translate}}</a></li>
+			<li><a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">{{otournament.title}}</a></li>
+			<li ng-show="odivision && !hideDivision"><a data-ui-sref="odivisions.profile({divisionId: odivision._id})">{{odivision.title}}</a></li>
+			<li class="active">{{'hPStandings'| translate}}</li>
+		</ol>
+	</div> 	  
+	<div class="page-body">
+		 
+		
+		<div class="row">
+			<div class="col-xs-8 col-sm-8 col-md-8">
+ 
+				<ui-select ng-model="standings.selectedDivision" theme="bootstrap" id="headCoach">
+					<ui-select-match placeholder="{{'dhSelects'|translate}}">
+						{{$select.selected.title}}
+					</ui-select-match>
+					<ui-select-choices repeat="division._id as division in odivisions | filter:$select.search| orderBy:sortType:sortReverse"
+									   refresh="searchTournamentDivisions($select.search)"
+									   refresh-delay="300">
+						<small>
+							<b>{{division.title}}</b>
+						</small>
+						<br/>
+					</ui-select-choices>
+				</ui-select>
+				<br />
+			</div> 
+			  
+			<div class="col-xs-4 col-sm-4 col-md-4 pull-right"> 
+				<select data-ng-model="standings.selectedField" data-ng-options="key as value |translate for (key , value) in selectFields" data-ng-change="playerStandingsFieldChanged()">
+				</select>
+			</div>
+		</div>
+		<div class="form-group"> 
+			<div class="col-xs-12 col-sm-12 col-md-12 input-group">
+        <div class="input-group-addon"><i class="glyphicon glyphicon-search"></i></div>
+
+        <input type="text" class="form-control" placeholder="{{'Search'|translate}} " ng-model="filterKeyword">
+			</div>    
+
+		</div>
+    <div class="form-group">
+
+			<table class="table table-striped">
+				<tr>
+					<th> 
+					<a href="#" ng-click="sortType = 'displayName'; sortReverse = !sortReverse">
+							{{"player"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'displayName' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'displayName' && !sortReverse" > 
+							</span>
+						</a> 
+					</th>
+					<th>
+					<a href="#" ng-click="sortType = 'team.name'; sortReverse = !sortReverse">
+							{{"Team"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'team.name' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'team.name' && !sortReverse" > 
+							</span>
+						</a> </th> 
+					<th> 
+					<a href="#" ng-click="sortType = 'gameCount'; sortReverse = !sortReverse">
+							{{"Games"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'gameCount' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'gameCount' && !sortReverse" > 
+							</span>
+						</a> 
+					</th>
+					<th> 
+					<a href="#" ng-click="sortType = standings.selectedField; sortReverse = !sortReverse">
+							{{selectFields[standings.selectedField] | translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="(sortType === '{{standings.selectedField}}') && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="(sortType === '{{standings.selectedField}}') && !sortReverse" > 
+							</span>
+						</a> 
+					</th>
+				</tr> 
+				<tr data-ng-repeat="otournamentPlayer in tournamentPlayers |filter: filterKeyword| orderBy:sortType:sortReverse">
+					<td>  
+						<img ng-src="{{otournamentPlayer.imagePath.small| trusted}}" class="header-profile-image"
+							 title="{{otournamentPlayer.displayName}}" alt="{{otournamentPlayer.displayName}}"/>
+							<a ui-sref="oplayers.viewbyUserId({userId: otournamentPlayer.user._id||otournamentPlayer.user})">
+							{{otournamentPlayer.displayName}}
+							</a>
+						<span class="badge badge-info" data-ng-bind="otournamentPlayer.jerseyNumber"></span>
+					</td>
+					
+					<td>
+						 <a ui-sref="oteams.view({teamId: otournamentPlayer.team._id ||otournamentPlayer.team})"> 
+						<span data-ng-bind="otournamentPlayer.team.name"></span>
+						</a>
+					</td> 
+					<td>
+						<span class="badge" data-ng-bind="otournamentPlayer.gameCount"></span>
+					</td>
+					<td>
+						<span class="badge" ng-if="standings.selectedField==='goalCount'" data-ng-bind="otournamentPlayer[standings.selectedField]">
+						</span>
+						<span class="badge badge-yellow"  ng-if="standings.selectedField==='yellowCount'" data-ng-bind="otournamentPlayer[standings.selectedField]">
+						</span>
+						<span class="badge badge-red"  ng-if="standings.selectedField==='redCount'" data-ng-bind="otournamentPlayer[standings.selectedField]">
+						</span>
+					</td>
+				</tr>
+				 
+			</table>
+		</div>
+		<div class="col-xs-12 col-sm-12 col-md-12">
+			<pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+		</div>
+		<hr>
+		<div class="row" ng-show="sponsors">
+			<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+			</div>
+		</div>
+	</div>
+</section>

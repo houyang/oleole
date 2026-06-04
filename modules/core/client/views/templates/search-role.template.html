@@ -1,0 +1,69 @@
+<div class="row home-page-panels">
+        <div class="col-xs-6 col-sm-3 col-md-3">
+            <div class="panel panel-primary">
+                <div class="row">
+                    <a ng-href="/ogames/search">
+                        <img class="col-xs-12 col-md-12" ng-src="/img/player_sm.jpg" title="{{hToPlay | translate}}"/>
+                    </a>
+                </div>
+							<br>
+                <div class="row text-center center-block">
+                    <a id="gameBtn" type="btn" ng-href="/oteams/search"
+                       class="text-center btn btn-large btn-primary">{{'hToPlay' | translate }}</a>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xs-6 col-sm-3 col-md-3">
+            <div class="panel panel-primary">
+                <div class="row">
+                    <a ng-href="/oteams/search">
+                        <img class="col-xs-12 col-md-12" ng-src="/img/team_sm.jpg" title="{{hSetTeam | translate}}"/></a>
+
+                </div>
+							<br>
+                <div class="row text-center center-block">
+                    <a id="teamBtn" type="btn" ui-sref="oteams.create"
+                       class="text-center btn btn-large btn-primary">{{'hSetTeam' | translate }}</a>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xs-6 col-sm-3 col-md-3">
+            <div class="panel panel-primary">
+
+
+                <div class="row">
+                    <a ng-href="/otournaments/search">
+                        <img class="col-xs-12 col-md-12" ng-src="/img/tournament_sm.jpg"
+                             title="{{hOrgTournament | translate}}"/></a>
+
+                </div>
+							<br>
+                <div class="row text-center center-block">
+
+                    <a id="tournamentBtn" type="btn" ui-sref="otournaments.create"
+                       class="text-center btn btn-large btn-primary">{{'hOrgTournament' | translate }}</a>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-xs-6 col-sm-3 col-md-3">
+            <div class="panel panel-primary">
+                <div class="row">
+                    <a ng-href="/oreferees/search">
+                        <img class="col-xs-12 col-md-12" ng-src="/img/referee_sm.jpg" title="{{hBeReferee | translate}}"/></a>
+
+                </div>
+							<br>
+                <div class="row text-center center-block">
+                    <a id="refereeBtn" type="btn" ui-sref="oreferees.editProfile"
+                       class="text-center btn btn-large btn-primary">{{'hBeReferee' | translate }}</a>
+                </div>
+
+            </div>
+        </div>
+
+</div>

@@ -1,0 +1,621 @@
+[{
+	"_id": {
+		"$oid": "5635b53f9a29fbe004e20f90"
+	},
+	"createdBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"division": {
+		"$oid": "56336d6f922c11ec01091d64"
+	},
+	"field": {
+		"$oid": "5635b0659a29fbe004e20f8d"
+	},
+	"guestTeam": {
+		"$oid": "5635869a9a29fbe004e20f60"
+	},
+	"guestTeamPoint": 0,
+	"guestTeamScore": 1,
+	"homeTeam": {
+		"$oid": "56333d71922c11ec01091d5d"
+	},
+	"homeTeamPoint": 3,
+	"homeTeamScore": 3,
+	"hostType": "H",
+	"referees": [
+		{
+			"$oid": "5635aded9a29fbe004e20f8a"
+		}
+	],
+	"status": "completed",
+	"tournament": {
+		"$oid": "5633571a922c11ec01091d62"
+	},
+	"startDate": {
+		"$numberLong": "1398339579000"
+	},
+	"yellowRecords": [
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"time": {
+				"$numberLong": "1464185845337"
+			}
+		},
+		{
+			"team": "G",
+			"player": {
+				"$oid": "563596e29a29fbe004e20f69"
+			},
+			"time": {
+				"$numberLong": "1464185918371"
+			}
+		}
+	],
+	"redRecords": [
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56359bed9a29fbe004e20f6c"
+			},
+			"time": {
+				"$numberLong": "1464185845337"
+			}
+		},
+		{
+			"team": "G",
+			"player": {
+				"$oid": "56333af9922c11ec01091d5b"
+			},
+			"time": {
+				"$numberLong": "1464185918371"
+			}
+		}
+	],
+	"substitutions": {
+		"homeTeam": [
+			{
+				"replaced": {
+					"$oid": "56359bed9a29fbe004e20f6c"
+				},
+				"replacedBy": {
+					"$oid": "563389c0922c11ec01091d66"
+				},
+				"time": {
+					"$numberLong": "1464185845337"
+				}
+			}
+		],
+		"guestTeam": [
+			{
+				"replaced": {
+					"$oid": "56333af9922c11ec01091d5b"
+				},
+				"replacedBy": {
+					"$oid": "56339172922c11ec01091d6a"
+				},
+				"time": {
+					"$numberLong": "1464185918371"
+				}
+			}
+		]
+	},
+	"goalRecords": [
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"assistedBy": {
+				"$oid": "563389c0922c11ec01091d66"
+			},
+			"time": {
+				"$numberLong": "1464186623414"
+			}
+		},
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"assistedBy": {
+				"$oid": "563389c0922c11ec01091d66"
+			},
+			"time": {
+				"$numberLong": "1464186648671"
+			}
+		},
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"assistedBy": {
+				"$oid": "563389c0922c11ec01091d66"
+			},
+			"time": {
+				"$numberLong": "1464186657376"
+			}
+		},
+		{
+			"team": "G",
+			"player": {
+				"$oid": "563596e29a29fbe004e20f69"
+			},
+			"assistedBy": {
+				"$oid": "56339172922c11ec01091d6a"
+			},
+			"time": {
+				"$numberLong": "1464186697826"
+			}
+		}
+	]
+},
+{
+	"_id": {
+		"$oid": "5635b5a99a29fbe004e20f91"
+	},
+	"createdBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"division": {
+		"$oid": "56336d6f922c11ec01091d64"
+	},
+	"field": {
+		"$oid": "5635b19a9a29fbe004e20f8f"
+	},
+	"guestTeam": {
+		"$oid": "56333d71922c11ec01091d5d"
+	},
+	"guestTeamPoint": 0,
+	"guestTeamScore": 0,
+	"homeTeam": {
+		"$oid": "5635869a9a29fbe004e20f60"
+	},
+	"homeTeamPoint": 3,
+	"homeTeamScore": 2,
+	"hostType": "H",
+	"referees": [
+		{
+			"$oid": "5635aded9a29fbe004e20f8a"
+		}
+	],
+	"status": "completed",
+	"tournament": {
+		"$oid": "5633571a922c11ec01091d62"
+	},
+	"startDate": {
+		"$numberLong": "1368349579000"
+	},
+	"yellowRecords": [
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"time": {
+				"$numberLong": "1464185845337"
+			}
+		},
+		{
+			"team": "G",
+			"player": {
+				"$oid": "563596e29a29fbe004e20f69"
+			},
+			"time": {
+				"$numberLong": "1464185918371"
+			}
+		}
+	],
+	"redRecords": [
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56359bed9a29fbe004e20f6c"
+			},
+			"time": {
+				"$numberLong": "1464185845337"
+			}
+		},
+		{
+			"team": "G",
+			"player": {
+				"$oid": "56333af9922c11ec01091d5b"
+			},
+			"time": {
+				"$numberLong": "1464185918371"
+			}
+		}
+	],
+	"substitutions": {
+		"homeTeam": [
+			{
+				"replaced": {
+					"$oid": "56359bed9a29fbe004e20f6c"
+				},
+				"replacedBy": {
+					"$oid": "563389c0922c11ec01091d66"
+				},
+				"time": {
+					"$numberLong": "1464185845337"
+				}
+			}
+		],
+		"guestTeam": [
+			{
+				"replaced": {
+					"$oid": "56333af9922c11ec01091d5b"
+				},
+				"replacedBy": {
+					"$oid": "56339172922c11ec01091d6a"
+				},
+				"time": {
+					"$numberLong": "1464185918371"
+				}
+			}
+		]
+	},
+	"goalRecords": [
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"assistedBy": {
+				"$oid": "563389c0922c11ec01091d66"
+			},
+			"time": {
+				"$numberLong": "1464186623414"
+			}
+		},
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"assistedBy": {
+				"$oid": "563389c0922c11ec01091d66"
+			},
+			"time": {
+				"$numberLong": "1464186648671"
+			}
+		},
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"assistedBy": {
+				"$oid": "563389c0922c11ec01091d66"
+			},
+			"time": {
+				"$numberLong": "1464186657376"
+			}
+		},
+		{
+			"team": "G",
+			"player": {
+				"$oid": "563596e29a29fbe004e20f69"
+			},
+			"assistedBy": {
+				"$oid": "56339172922c11ec01091d6a"
+			},
+			"time": {
+				"$numberLong": "1464186697826"
+			}
+		}
+	]
+},
+{
+	"_id": {
+		"$oid": "5635b6639a29fbe004e20f92"
+	},
+	"createdBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"division": {
+		"$oid": "56336d6f922c11ec01091d64"
+	},
+	"field": {
+		"$oid": "5635b0659a29fbe004e20f8d"
+	},
+	"guestTeam": {
+		"$oid": "56338ab1922c11ec01091d68"
+	},
+	"guestTeamPoint": 0,
+	"guestTeamScore": 1,
+	"homeTeam": {
+		"$oid": "56333d71922c11ec01091d5d"
+	},
+	"homeTeamPoint": 3,
+	"homeTeamScore": 3,
+	"hostType": "H",
+	"referees": [
+		{
+			"$oid": "5635ae069a29fbe004e20f8b"
+		}
+	],
+	"status": "completed",
+	"tournament": {
+		"$oid": "5633571a922c11ec01091d62"
+	},
+	"startDate": {
+		"$numberLong": "1388339599000"
+	},
+	"yellowRecords": [
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"time": {
+				"$numberLong": "1464185845337"
+			}
+		},
+		{
+			"team": "G",
+			"player": {
+				"$oid": "563596e29a29fbe004e20f69"
+			},
+			"time": {
+				"$numberLong": "1464185918371"
+			}
+		}
+	],
+	"redRecords": [
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56359bed9a29fbe004e20f6c"
+			},
+			"time": {
+				"$numberLong": "1464185845337"
+			}
+		},
+		{
+			"team": "G",
+			"player": {
+				"$oid": "56333af9922c11ec01091d5b"
+			},
+			"time": {
+				"$numberLong": "1464185918371"
+			}
+		}
+	],
+	"substitutions": {
+		"homeTeam": [
+			{
+				"replaced": {
+					"$oid": "56359bed9a29fbe004e20f6c"
+				},
+				"replacedBy": {
+					"$oid": "563389c0922c11ec01091d66"
+				},
+				"time": {
+					"$numberLong": "1464185845337"
+				}
+			}
+		],
+		"guestTeam": [
+			{
+				"replaced": {
+					"$oid": "56333af9922c11ec01091d5b"
+				},
+				"replacedBy": {
+					"$oid": "56339172922c11ec01091d6a"
+				},
+				"time": {
+					"$numberLong": "1464185918371"
+				}
+			}
+		]
+	},
+	"goalRecords": [
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"assistedBy": {
+				"$oid": "563389c0922c11ec01091d66"
+			},
+			"time": {
+				"$numberLong": "1464186623414"
+			}
+		},
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"assistedBy": {
+				"$oid": "563389c0922c11ec01091d66"
+			},
+			"time": {
+				"$numberLong": "1464186648671"
+			}
+		},
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"assistedBy": {
+				"$oid": "563389c0922c11ec01091d66"
+			},
+			"time": {
+				"$numberLong": "1464186657376"
+			}
+		},
+		{
+			"team": "G",
+			"player": {
+				"$oid": "563596e29a29fbe004e20f69"
+			},
+			"assistedBy": {
+				"$oid": "56339172922c11ec01091d6a"
+			},
+			"time": {
+				"$numberLong": "1464186697826"
+			}
+		}
+	]
+},
+{
+	"_id": {
+		"$oid": "5635b6ae9a29fbe004e20f93"
+	},
+	"createdBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	},
+	"division": {
+		"$oid": "56336d6f922c11ec01091d64"
+	},
+	"field": {
+		"$oid": "5635b19a9a29fbe004e20f90"
+	},
+	"guestTeam": {
+		"$oid": "56333d71922c11ec01091d5d"
+	},
+	"guestTeamPoint": 0,
+	"guestTeamScore": 1,
+	"homeTeam": {
+		"$oid": "56338ab1922c11ec01091d68"
+	},
+	"homeTeamPoint": 3,
+	"homeTeamScore": 3,
+	"hostType": "H",
+	"referees": [
+		{
+			"$oid": "5635ae069a29fbe004e20f8b"
+		}
+	],
+	"status": "completed",
+	"tournament": {
+		"$oid": "5633571a922c11ec01091d62"
+	},
+	"startDate": {
+		"$numberLong": "1369359579000"
+	},
+	"yellowRecords": [
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"time": {
+				"$numberLong": "1464185845337"
+			}
+		},
+		{
+			"team": "G",
+			"player": {
+				"$oid": "563596e29a29fbe004e20f69"
+			},
+			"time": {
+				"$numberLong": "1464185918371"
+			}
+		}
+	],
+	"redRecords": [
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56359bed9a29fbe004e20f6c"
+			},
+			"time": {
+				"$numberLong": "1464185845337"
+			}
+		},
+		{
+			"team": "G",
+			"player": {
+				"$oid": "56333af9922c11ec01091d5b"
+			},
+			"time": {
+				"$numberLong": "1464185918371"
+			}
+		}
+	],
+	"substitutions": {
+		"homeTeam": [
+			{
+				"replaced": {
+					"$oid": "56359bed9a29fbe004e20f6c"
+				},
+				"replacedBy": {
+					"$oid": "563389c0922c11ec01091d66"
+				},
+				"time": {
+					"$numberLong": "1464185845337"
+				}
+			}
+		],
+		"guestTeam": [
+			{
+				"replaced": {
+					"$oid": "56333af9922c11ec01091d5b"
+				},
+				"replacedBy": {
+					"$oid": "56339172922c11ec01091d6a"
+				},
+				"time": {
+					"$numberLong": "1464185918371"
+				}
+			}
+		]
+	},
+	"goalRecords": [
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"assistedBy": {
+				"$oid": "563389c0922c11ec01091d66"
+			},
+			"time": {
+				"$numberLong": "1464186623414"
+			}
+		},
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"assistedBy": {
+				"$oid": "563389c0922c11ec01091d66"
+			},
+			"time": {
+				"$numberLong": "1464186648671"
+			}
+		},
+		{
+			"team": "H",
+			"player": {
+				"$oid": "56358f829a29fbe004e20f66"
+			},
+			"assistedBy": {
+				"$oid": "563389c0922c11ec01091d66"
+			},
+			"time": {
+				"$numberLong": "1464186657376"
+			}
+		},
+		{
+			"team": "G",
+			"player": {
+				"$oid": "563596e29a29fbe004e20f69"
+			},
+			"assistedBy": {
+				"$oid": "56339172922c11ec01091d6a"
+			},
+			"time": {
+				"$numberLong": "1464186697826"
+			}
+		}
+	]
+}]
+

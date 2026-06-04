@@ -1,0 +1,31 @@
+<div class="panel panel-info">
+	<div class="panel-heading">
+		<div class="row text-center">
+			<h5>
+				<a id="profileImg" ng-href="/oteams/{{oteam._id}}">
+					<span class="small">
+						<img ng-src="{{oteam.imagePath.small| trusted}}" class="search-profile-image"
+								 title="{{oteam.name}}" alt="{{oteam.name}}"/>
+					</span>
+				</a>
+			</h5>
+		</div>
+	</div>
+
+	<div class="panel-body">
+		<div class="row text-center">
+			<h5>
+				<a id="profile" ui-sref="oteams.view({teamId: oteam._id})">
+					{{oteam.name}}  
+				</a>
+				<div ng-repeat="score in [oteam.score]" ng-include="'modules/core/views/templates/item-rating.template.html'"
+						 style="margin-bottom: 10px;"></div>
+			</h5>
+		</div>
+
+		<div class="row">
+				<div ng-include src="'modules/oteams/views/templates/oteam-data.template.html'">
+				</div>
+		</div>
+	</div>
+</div>

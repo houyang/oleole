@@ -1,0 +1,36 @@
+   <div class="form-group">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-8">
+                <h5>
+                    {{'lSponsorFound' | translate }}: &nbsp; <span class="badge badge-default">{{pagination.totalItems}}</span>
+                </h5>
+
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4">
+                <pagination items-per-page="pagination.perPage"
+                            total-items="(pagination.totalItems <= CoreService.maxItems) ? pagination.totalItems: CoreService.maxItems"
+                            ng-model="pagination.currentPage" ng-change="pagination.pageChanged()"
+                            class="pagination-sm pull-right" boundary-links="true"></pagination>
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-6 col-md-4" data-ng-repeat="sponsor in sponsors">
+            <div ng-include src="'modules/sponsors/views/templates/sponsors-overview.template.html'">
+            </div>
+        </div>
+        <div data-ng-show="sponsors.length === 0">
+            <div class="alert alert-info"><h5>{{'iSponsorNotFound' |translate}}</h5></div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-8">
+
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4">
+                <pagination items-per-page="pagination.perPage"
+                            total-items="(pagination.totalItems <= CoreService.maxItems) ? pagination.totalItems: CoreService.maxItems"
+                            ng-model="pagination.currentPage" ng-change="pagination.pageChanged()"
+                            class="pagination-sm pull-right" boundary-links="true"></pagination>
+            </div>
+        </div>
+    </div>

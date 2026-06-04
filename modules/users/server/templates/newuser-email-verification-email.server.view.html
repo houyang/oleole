@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+<body>
+    <p>{{'hello' | translate(language)}} {{user.displayName}},</p>
+    <br>
+    <p>
+        {{'you_have_created_account' | translate(language, {appName: appName})}}
+    </p>
+    <p>{{'visit_url_verify_email' | translate(language)}}</p>
+    <p><a href="{{url}}">{{url}}</a></p>
+    <br>
+    <p>{{'support_team' | translate(language, {appName: appName})}}</p>
+</body>
+
+</html>

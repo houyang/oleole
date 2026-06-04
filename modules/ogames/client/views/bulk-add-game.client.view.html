@@ -1,0 +1,108 @@
+<section data-ng-controller="OgameController" class="content" ng-init="initBulkAdd()">
+	<div class="row">
+        <ol class="breadcrumb">
+            <li><a data-ui-sref="otournaments.managedTournaments">{{'Tournaments' | translate}}</a></li>
+            <li><a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">{{otournament.title}}</a></li>
+            <li ng-hide="tournamentMode"><a data-ui-sref="otournaments.managedDivisions({tournamentId: odivision.tournament._id})">{{'Divisions' | translate}}</a></li>
+            <li ng-hide="tournamentMode"><a data-ui-sref="odivisions.profile({divisionId: odivision._id})">{{odivision.title}}</a></li>
+            <li class="active">{{"hBulkAddGames"| translate}}</li>
+        </ol>
+    </div>
+    <div class="page-header text-center">
+        <h4>{{'hBulkAddGames' | translate}}
+            <br>
+            <small data-ng-hide="results">{{'dhBulkGameAddInfo' | translate}}</small>
+        </h4>
+    </div>
+    
+    <div class="row  text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div>
+    <form name="ogameBulkAddForm"  class="form-horizontal" data-ng-submit="bulkAdd()" novalidate data-ng-hide="results">
+        <div class="row form-group" ng-if="tournamentMode">
+
+            <div class="col-xs-12 col-sm-6 col-md-6 form-group required">
+                <label for="odivision" class="col-md-4 control-label">{{'Division' | translate }}</label>
+
+                <div class="col-md-8">
+                    <select id="odivision" name="odivision" class="form-control" data-ng-model="bulkAddData.odivision" required>
+                        <option ng-repeat="odivision in odivisions" value="{{odivision._id}}">{{odivision.title}}</option>
+                    </select>
+                    <br/>
+
+                    <div data-ng-show="ogameBulkAddForm.odivision.$invalid && ogameBulkAddForm.odivision.$touched" class="alert alert-danger">
+                        <span ng-show="ogameBulkAddForm.odivision.$error.required">{{'deOgameDivisionRequired' | translate}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label" for="csvContent">
+
+                <span>{{'dhOgames' | translate}}</span>
+            </label>
+            <div class="controls">
+                <textarea data-ng-model="csvContent" id="csvContent" class="form-control" rows="10" maxlength="4000"></textarea>
+            </div>
+        </div>
+        <div class="form-group text-center">
+            <input type="submit" class="btn btn-primary" value="{{'Add' | translate }}" />
+            <a class="btn btn-default" type="button" ng-click="cancel();">
+                {{'btCancel' | translate }}
+            </a>
+        </div>
+    </form>
+    <div data-ng-show="results">
+        <div ng-repeat="result in results" class="panel" ng-class="result.valid ? 'panel-success' : 'panel-danger'">
+            <div class="panel-heading">
+                <span ng-if="result.valid">
+                    <a ui-sref="ogames.view({gameId: result.ogame._id})">{{result.ogame.title}}</a>
+                </span>
+
+                <span data-ng-hide="result.valid">
+                    {{result.ogame.title}}
+                </span>
+                <span ng-show="result.valid" class="pull-right glyphicon glyphicon-ok" aria-hidden="true"></span>
+                <span ng-hide="result.valid" class="pull-right glyphicon glyphicon-remove" aria-hidden="true"></span>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-4">
+                        <div class="list">
+                            <ul class="list-group">
+                                <li class="list-group-item">
+                                    <span>{{'title' | translate}}</span>
+                                    <span class="bulk-add">{{result.ogame.title}}</span>
+                                </li>
+                                <li class="list-group-item" ng-if="result.ogame.startDate">
+                                    <span>{{'startDate' | translate}}</span>
+                                    <span class="bulk-add">{{result.ogame.startDate | date:'medium'}}</span>
+                                </li>
+                                <li class="list-group-item" ng-if="result.ogame.homeTeam">
+                                    <span>{{'lHomeTeam' | translate}}</span>
+                                    <span class="bulk-add"><a ui-sref="oteams.view({teamId: result.ogame.homeTeam._id})">{{result.ogame.homeTeam.name}}</a></span>
+                                </li>
+                                <li class="list-group-item" ng-if="result.ogame.guestTeam">
+                                    <span>{{'lGuestTeam' | translate}}</span>
+                                    <span class="bulk-add"><a ui-sref="oteams.view({teamId: result.ogame.guestTeam._id})">{{result.ogame.guestTeam.name}}</a></span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-8" ng-hide="result.valid">
+                        <div class="list">
+                            <ul class="list-group">
+                                <li ng-repeat="message in result.messages" class="list-group-item">
+                                    <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+                                    {{message}}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

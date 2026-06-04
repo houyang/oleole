@@ -1,0 +1,16 @@
+
+<ui-select multiple ng-model="users.selectedUsers" theme="bootstrap">
+    <ui-select-match placeholder="Select User...">{{$item.displayName}} &lt;{{$item.username}}&gt;</ui-select-match>
+    <ui-select-choices repeat="user in users.list | filter:$select.search"  refresh="searchUsers($select.search)"
+                       refresh-delay="300">
+
+        <img alt="{{user.username}}" title="{{user.username}}" class="header-profile-image" width="48" height="48" ng-src="{{user.imagePath.small}}"/>
+        <span ng-bind-html="user.displayName"></span>
+        <br />
+        <small>
+            <b>{{user.displayName}}</b> 
+            {{user.username}}
+        </small>
+        <br />
+    </ui-select-choices>
+</ui-select>            

@@ -1,0 +1,57 @@
+[{
+    "name":"ListEdocs",
+    "path":"./modules/edocs/tests/e2e/PageObjects/",
+    "model":"edoc",    
+    "link":"/edocs",
+    "params": [
+        {"name":"title","selectorType":"binding"},
+        {"name":"summary","selectorType":"binding"},
+        {"name":"contentPath","selectorType":"binding"},
+        {"name":"imagePath","selectorType":"binding"},
+        {"name":"type","selectorType":"binding"},
+        {"name":"author","selectorType":"binding"},
+        {"name":"createdDate", "selectorType":"binding"},
+        {"name":"edoc","selectorType":"repeater"}
+    ]
+
+},
+ {
+		"name":"CreateEdoc",
+        "path":"./modules/edocs/tests/e2e/PageObjects/",
+		"model":"edoc",		
+		"link":"/edocs/create",
+        "updateLink":"/edocs/:edocId/edit",
+		"params": [
+			{"name":"title","selectorType":"model"},
+			{"name":"summary","selectorType":"model"},
+			{"name":"content","selectorType":"model"},
+			{"name":"contentPath","selectorType":"model"},
+			{"name":"imagePath","selectorType":"model"},
+			{"name":"type","selectorType":"model"},
+			{"name":"source","selectorType":"model"},
+			{"name":"sourceType","selectorType":"model"},
+			{"name":"author","selectorType":"model"},
+			{"name":"submitBtn","selectorType":"css", "elementType":"button","css":"input[type=\"submit\"]"}
+		]
+		
+},
+{
+    "name":"ViewEdoc",
+    "path":"./modules/edocs/tests/e2e/PageObjects/",
+    "model":"edoc",    
+    "link":"/edocs/:edocId/view",
+    "params": [
+        {"name":"title","selectorType":"binding"},
+        {"name":"summary","selectorType":"binding"},
+        {"name":"content","selectorType":"binding"},
+        {"name":"contentPath","selectorType":"binding"},
+        {"name":"imagePath","selectorType":"binding"},
+        {"name":"type","selectorType":"binding"},
+        {"name":"source","selectorType":"binding"},
+        {"name":"sourceType","selectorType":"binding"},
+        {"name":"author","selectorType":"binding"},
+        {"name":"updateBtn","selectorType":"css", "elementType":"button", "css":".btn-success"}
+    ]
+
+}
+]

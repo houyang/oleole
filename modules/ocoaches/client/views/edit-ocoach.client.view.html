@@ -1,0 +1,75 @@
+<section data-ng-controller="OcoachesController" ng-init="loadEditForm()">
+	<div class="page-header">
+		<h4>{{'hCoachProfile'| translate}} - {{ocoach.user.displayName}}</h4>
+	</div>
+	<div class="row text-center">
+		<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	</div>
+	<form name="editCoachForm" data-ng-submit="update(editCoachForm.$valid)" class="form-horizontal" autocomplete="off" novalidate>
+	<div class="form-group required">
+			<label for="licenses" class="col-md-2 control-label">{{'lLicenses'| translate }}</label>
+
+			<div class="col-md-10">
+				<input name="licenses" class="form-control" id="licenses" data-ng-model="ocoach.licenses"
+							 placeholder="{{'lLicenses'| translate }}" required data-ng-maxlength="50"/>
+			</div>
+			<div class="col-md-offset-2 col-md-10 alert alert-danger" data-ng-show="editCoachForm.$submitted && editCoachForm.licenses.$invalid && editCoachForm.licenses.$touched">
+				<span ng-show="editCoachForm.licenses.$error.required">{{'deCoachLicensesEmpty'| translate}}</span>
+				<span ng-show="editCoachForm.licenses.$error.maxlength">{{'deMaxLength50'| translate}}</span>
+			</div>
+
+		</div>	
+		<div class="form-group">
+			<label for="statement" class="col-md-2 control-label">{{'lStatement'| translate }}</label>
+
+			<div class="col-md-10">
+				<input name="statement" class="form-control" id="statement" data-ng-model="ocoach.statement"
+							 placeholder="{{'lStatement'| translate }}" required data-ng-maxlength="100"/>
+			</div>
+			<div class="col-md-offset-2 col-md-10 alert alert-danger" data-ng-show="editCoachForm.$submitted && editCoachForm.statement.$invalid && editCoachForm.statement.$touched">
+				<span ng-show="editCoachForm.statement.$error.required">{{'deCoachStatementEmpty'| translate}}</span>
+				<span ng-show="editCoachForm.statement.$error.maxlength">{{'deMaxLength100'| translate}}</span>
+			</div>
+
+		</div>   
+
+		
+		<div class="form-group">
+			<label for="qualification" class="col-md-2 control-label">{{'lQualification'| translate }}</label>
+
+			<div class="col-md-10">
+				<input name="qualification" class="form-control" id="qualification" data-ng-model="ocoach.qualification"
+							 placeholder="{{'lQualification'| translate }}" required data-ng-maxlength="50"/>
+			</div>
+			<div class="col-md-offset-2 col-md-10 alert alert-danger" data-ng-show="editCoachForm.$submitted && editCoachForm.qualification.$invalid && editCoachForm.qualification.$touched">
+				<span ng-show="editCoachForm.qualification.$error.required">{{'deCoachQualificationEmpty'| translate}}</span>
+				<span ng-show="editCoachForm.qualification.$error.maxlength">{{'deMaxLength50'| translate}}</span>
+			</div>
+
+		</div>
+		<div class="form-group">
+			<label for="description" class="col-md-2 control-label">{{'lDescription'| translate }}</label>
+
+			<div class="col-md-10">
+				<textarea name="description" id="description" cols="8" rows="6" class="form-control" data-ng-maxlength="250"
+									data-ng-model="ocoach.description" placeholder="{{'lDescription'| translate }}"></textarea>
+			</div>   
+			<div class="col-md-offset-2 col-md-10 alert alert-danger" data-ng-show="editCoachForm.$submitted && editCoachForm.description.$invalid && editCoachForm.description.$touched">
+
+				<span ng-show="editCoachForm.description.$error.maxlength">{{'deMaxLength250'| translate}}</span>
+			</div>
+
+		</div>
+		<div class="row">
+			<div class="text-center form-group">
+				<button type="submit" class="btn btn-success">
+					{{'btSave'| translate }}
+				</button>
+				<a class="btn btn-default" type="button" ng-click="cancel();">
+						{{'btCancel' | translate }}
+				</a>
+			
+			</div>
+		</div>
+	</form>
+</section>

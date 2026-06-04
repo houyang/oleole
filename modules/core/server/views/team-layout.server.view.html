@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+	<title>Team - {{title}}</title>
+
+	<!-- General META -->
+	<meta charset="utf-8">
+	<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="fragment" content="!" />
+	<base href="/"/>
+
+	<!-- Responsive META -->
+	<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+	<!-- Semantic META -->
+	<meta name="keywords" content="{{keywords}}">
+	<meta name="description" content="{{description}}">
+
+	<!-- Facebook META -->
+	<meta property="fb:app_id" content="{{facebookAppId}}">
+	<meta property="og:site_name" content="{{title}}">
+	<meta property="og:title" content="{{title}}">
+	<meta property="og:description" content="{{description}}">
+	<meta property="og:url" content="{{url}}">
+	<meta property="og:image" content="/img/brand/logo.png">
+	<meta property="og:type" content="website">
+
+	<!-- Twitter META -->
+	<meta name="twitter:title" content="{{title}}">
+	<meta name="twitter:description" content="{{description}}">
+	<meta name="twitter:url" content="{{url}}">
+	<meta name="twitter:image" content="/img/brand/logo.png">
+
+	<!-- Fav Icon -->
+
+    <!--link rel="icon" type="image/png" sizes="16x16" href="modules/core/img/brand/favicon.ico"/-->
+	<link href="/modules/core/img/brand/favicon.ico" rel="shortcut icon" type="image/x-icon">
+
+	<!--sina weibo -->
+	<meta property="wb:webmaster" content="204c8e13d604f047" /> 
+
+	<!-- baidu map: enable when it is used-->
+	<!--script type="text/javascript" name="baidu-tc-cerfication" data-appid="6669344" src="http://apps.bdimg.com/cloudaapi/lightapp.js"></script--> 
+
+   
+  <!-- QQ -->
+	<meta property="qc:admins" content="216426360761177671566727" />
+	<!--Application CSS Files-->
+	{% for cssFile in cssFiles %}<link rel="stylesheet" href="{{cssFile}}">{% endfor %}
+ 
+
+	<!-- HTML5 Shim -->
+	<!--[if lt IE 9]>
+		<script src="/modules/core/html5.js"></script>
+	<![endif]--> 
+
+	<link rel="apple-touch-icon" href="/modules/core/views/launcher-icon-1x.png" />
+	<link rel="apple-touch-icon" sizes="57x77" href="/modules/core/views/launcher-icon-1x.png" />
+	<link rel="apple-touch-icon" sizes="72x72" href="/modules/core/views/launcher-icon-1x.png" />	
+	<link rel="apple-touch-icon" sizes="114x114" href="/modules/core/views/launcher-icon-2x.png" />
+	<link rel="apple-touch-icon" sizes="144x144" href="/modules/core/views/launcher-icon-3x.png" />
+
+</head>
+
+<body class="ng-cloak">
+	<script>
+  window.fbAsyncInit = function() {
+    FB.init({
+      appId      : '1697717573830917',
+      xfbml      : true,
+      version    : 'v2.5'
+    });
+  };
+
+  (function(d, s, id){
+     var js, fjs = d.getElementsByTagName(s)[0];
+     if (d.getElementById(id)) {return;}
+     js = d.createElement(s); js.id = id;
+     js.src = "//connect.facebook.net/en_US/sdk.js";
+     fjs.parentNode.insertBefore(js, fjs);
+   }(document, 'script', 'facebook-jssdk'));
+</script> 
+	<header data-ng-include="'/modules/oteams/views/header.client.view.html'" class="navbar navbar-default">
+	</header>
+	<section class="container">
+		{% block content %}{% endblock %}
+	</section>
+ 
+	<footer data-ng-include="'/modules/oteams/views/footer.client.view.html'" >
+	</footer>
+
+	<!--Embedding The User Object-->
+	<script type="text/javascript">
+		var user = {{ user.toResponseObject() | json | safe }};
+		var oteam = {{ oteam.toResponseObject() | json | safe }};
+        var appEnv = '{{ env || 'development' }}';
+	</script>
+
+	<!--Application JavaScript Files-->
+	{% for jsFile in jsFiles %}<script type="text/javascript" src="{{jsFile}}"></script>{% endfor %} 
+
+	{% if reload == true %}
+	<!--Livereload script rendered -->
+	<script type="text/javascript" src="{{host}}:35729/livereload.js"></script>
+	{% endif %}
+
+	<!-- Google Analytics -->
+	<script>
+		(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+			(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+				m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+		})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+		ga('create', '{{googleAnalyticsTrackingID}}', 'auto');
+		ga('send', 'pageview');
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+<section class="content" data-ng-controller="OclubController" data-ng-init="findGameOfClub()">
+	<div class="row">
+        <ol class="breadcrumb">
+            <li><a data-ui-sref="oclubs.search">{{'Clubs' | translate}}</a></li>
+						<li><a data-ui-sref="oclubs.view({clubId:oclub._id})">{{oclub.name}}</a></li>
+ 						<li class="active">{{'hClubGames'|translate}}</li> 
+        </ol>  
+  </div>  
+        
+    <!-- div class="page-header">
+        <h4>{{'hClubGames' | translate}}</h4>
+    </div--> 
+	
+    <form data-ng-submit="search()" novalidate>
+        <div ng-include src="'modules/core/views/templates/search-box-only.template.html'">
+        </div>
+    </form>
+
+    <br>
+
+    <div ng-include src="'modules/ogames/views/templates/ogame-list.template.html'"></div>
+    <hr>
+		<div class="row" ng-show="sponsors">
+				<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+				</div>
+		</div>
+</section>

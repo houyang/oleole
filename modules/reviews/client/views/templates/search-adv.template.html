@@ -1,0 +1,30 @@
+   
+    <div class="row">
+ 
+        <div class="col-xs-10 col-sm-6 col-md-6 ">
+            <label for="" class="control-label">{{'lReviewType' | translate }}</label>
+            <div class="control">
+                <input type="radio" name="reviewType" id="volunteer" selected value="volunteer"  >
+                        {{ 'volunteer' | translate}}</input>
+
+                <input class="" type="radio" name="reviewType"  id="senior"  value="senior"    >
+                        {{ 'senior' | translate}}</input>
+             
+                <input class="" type="radio" name="reviewType"  id="sorg"  value="sorg"   >
+                        {{ 'sorg' | translate}}</input>
+                <input class="" type="radio" name="reviewType"  id="vteam"  value="vteam"    >
+                        {{ 'vteam' | translate}}</input>
+             
+                <input class="" type="radio" name="reviewType"  id="vservice"  value="vservice"   >
+                        {{ 'vservice' | translate}}</input>
+            </div>
+        </div>  
+     
+     
+
+    
+    <div class="col-xs-10 col-sm-6 col-md-6 pull-right">
+      
+        <a id="clearBtn" data-ng-click="clearSelection() || search()" class="btn btn-default">{{'clear_selection' | translate}}</a>
+    </div>
+</div>  

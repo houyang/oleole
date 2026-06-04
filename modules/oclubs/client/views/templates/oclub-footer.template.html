@@ -1,0 +1,62 @@
+  
+        <div>
+
+            <span data-ng-show="authentication.user">
+                <a class="btn btn-primary" data-ng-click="joinClub()" ng-show="authentication.isPlayer() && !isClubPlayer() && canApply()">
+                    <span class="glyphicon glyphicon-log-in"> {{"btJoin" | translate}}</span>
+                </a>
+                <a class="btn btn-primary" data-ng-click="quitClub()" ng-show="authentication.isPlayer() && isClubPlayer()">
+                    <span class="glyphicon glyphicon-log-out"> {{"btLeave" | translate}}</span>
+                </a>
+                <a class="btn btn-primary" data-ng-click="cancelApplication()" ng-show="authentication.isPlayer() && hasApplied()">
+                    <span class="glyphicon glyphicon-minus-sign"> {{"btCancelApplication" | translate}}</span>
+                </a>
+            </span>
+              <span data-ng-show="authentication.user">
+								
+
+							<!--a class="btn btn-primary" data-ng-click="joinClub()" ng-show="isPlayer && !isClubPlayer() && canApply()">
+										<span class="glyphicon glyphicon-log-in"> {{"btJoin" | translate}}</span>
+                </a>
+                <a class="btn btn-primary" data-ng-click="quitClub()" ng-show="isPlayer && isClubPlayer()">
+                    
+										<span class="glyphicon glyphicon-log-out"> {{"btLeave" | translate}}</span>
+                </a-->
+                <a class="btn btn-primary" href="/oclubs/{{oclub._id}}/edit" ng-show="isClubManager()">
+										<span class="glyphicon glyphicon-edit"> {{"btEdit" | translate}}</span>
+                </a>
+                <!-- a class="btn btn-primary" data-ng-click="cancelApplication()" ng-show="isPlayer && hasApplied()">
+										<span class="glyphicon glyphicon-minus-sign"> {{"btCancelApplication" | translate}}</span>
+                </a>
+
+                <a class="btn btn-primary" href="/oclubs/{{oclub._id}}/members" ng-show="isClubManager() || isClubPlayer()">
+										<span class="glyphicon glyphicon-user"> {{"btMembers" | translate}}</span>
+                </a>
+                <a class="btn btn-primary" href="/oclubs/{{oclub._id}}/invite" ng-show="isClubManager()">
+										<span class="glyphicon glyphicon-send"> {{"btInvite" | translate}}</span>
+                </a>
+
+                <a class="btn btn-primary" ui-sref="oclubs.participatingTournaments({clubId: oclub._id})" ng-show="isClubManager()">
+                    
+										<span class="glyphicon glyphicon-th-list"> {{"Tournaments" | translate}}</span>
+                </a-->
+
+            </span> 
+					
+					  <a class="btn btn-primary" data-ui-sref="oclubs.games({clubId: oclub._id})">
+							<span class="glyphicon glyphicon-record"> {{"Games" | translate}}</span>
+                        </a>
+					
+					  <a class="btn btn-primary" data-ui-sref="oclubs.teams({clubId: oclub._id})">
+							<span class="glyphicon glyphicon-subscript"> {{"Teams" | translate}}</span>
+                      </a>
+
+                    <a class="btn btn-primary" data-ui-sref="oclubs.members({clubId: oclub._id})">
+                       <span class="glyphicon glyphicon-user"> {{"Members" | translate}}</span>
+                    </a>
+
+            <a class="btn btn-primary"  data-ng-click="remove(oclub, $index)" ng-show="oclub.isGranted">
+                <span class="glyphicon glyphicon-trash" > {{"btRemove" | translate}}</span>
+            </a>
+        </div> 
+			

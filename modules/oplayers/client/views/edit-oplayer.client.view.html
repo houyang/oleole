@@ -1,0 +1,100 @@
+<section data-ng-controller="OplayersController" ng-init="loadEditForm()">
+    <div class="page-header">
+        <h4>{{'hPlayerProfile' | translate}} - {{oplayer.user.displayName}}</h4>
+    </div>
+    
+    <form name="editPlayerForm" data-ng-submit="update(editPlayerForm.$valid)" class="form-horizontal" autocomplete="off" novalidate>
+        <div class="form-group required">
+            <label for="statement" class="col-md-2 control-label">{{'lStatement' | translate }}</label>
+
+            <div class="col-md-10">
+                <input name="statement" class="form-control" id="statement" data-ng-model="oplayer.statement"
+                       placeholder="{{'lStatement' | translate }}" required/>
+            </div>
+            <div class="col-md-offset-2 col-md-10" ng-show="editPlayerForm.$submitted">
+                <span class="text-warning" ng-show="editPlayerForm.statement.$error.required">{{'oplayer.statement.required' | translate}}</span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description" class="col-md-2 control-label">{{'lDescription' | translate }}</label>
+
+            <div class="col-md-10">
+                <textarea name="description" id="description" cols="8" rows="6" class="form-control"
+                          data-ng-model="oplayer.description" placeholder="{{'lDescription' | translate }}"></textarea>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-6">
+                <label for="favoriteTeam" class="col-md-4 control-label">{{'favoriteTeam' | translate }}</label>
+
+                <div class="col-md-8">
+                    <input type="text" id="favoriteTeam" name="favoriteTeam" class="form-control"
+                           data-ng-model="oplayer.favoriteTeam" placeholder="{{'favoriteTeam' | translate }}">
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-6">
+                <label for="favoritePlayer" class="col-md-4 control-label">{{'favoritePlayer' | translate }}</label>
+
+                <div class="col-md-8">
+                    <input type="text" id="favoritePlayer" name="favoritePlayer" class="form-control"
+                           data-ng-model="oplayer.favoritePlayer" placeholder="{{'favoritePlayer' | translate }}">
+                </div>
+            </div>
+        </div>
+        <div class="form-group required">
+            <div class="col-md-6">
+                <label for="preferPosition" class="col-md-4 control-label">{{'preferPosition' | translate }}</label>
+
+                <div class="col-md-8">
+                    <select id="preferPosition" name="preferPosition" class="form-control"
+                            data-ng-model="oplayer.preferPosition" placeholder="{{'preferPosition' | translate }}"
+                            ng-options="k as v for (k, v) in playerPositions" required></select>
+                </div>
+                <div class="col-md-offset-4 col-md-8" ng-show="editPlayerForm.$submitted">
+                    <br/>
+
+                    <div class="alert alert-warning" ng-show="editPlayerForm.preferPosition.$error.required">
+                        {{'oplayer.preferPosition.required' | translate}}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label for="profileScope" class="col-md-4 control-label">{{'lProfileScope' | translate }}</label>
+
+                <div id="profileScope" class="radio-inline col-md-8">
+                    <label class="radio-inline">
+                        <input type="radio" name="public" id="public" ng-model="oplayer.profileScope" value="P">
+                        {{ 'vPublic'| translate }}
+                    </label>
+                    <!--label class="radio-inline">
+                        <input type="radio" name="club" id="club" ng-model="oplayer.profileScope" value="C">
+                        {{ 'vClub'| translate }}
+                    </label>
+                    <label class="radio-inline">
+                        <input type="radio" name="team" id="team" ng-model="oplayer.profileScope" value="T">
+                        {{ 'vTeam'| translate }}
+                    </label-->
+                    <label class="radio-inline">
+                        <input type="radio" name="user" id="user" ng-model="oplayer.profileScope" value="U">
+                        {{ 'vPrivate'| translate }}
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div data-ng-include="'modules/oplayers/views/templates/oplayer-experiences.template.html'"></div>
+        <div class="row text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+				</div>
+				<div class="row">
+            <div class="text-center form-group">
+                <button type="submit" class="btn btn-success">
+                    {{'btSave' | translate }}
+                </button>
+								<a class="btn btn-default" type="button" ng-click="cancel();">
+									{{'btCancel' | translate }}
+								</a>
+                
+            </div>
+        </div>
+    </form>
+</section>

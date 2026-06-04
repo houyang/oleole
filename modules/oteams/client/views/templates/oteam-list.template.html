@@ -1,0 +1,22 @@
+
+	
+
+	<div class="col-xs-12 col-sm-6 col-md-4" data-ng-repeat="oteam in oteams">
+		<div ng-include src="'modules/oteams/views/templates/oteam-overview.template.html'">
+		</div>
+	</div>
+	<div data-ng-show="oteams.length === 0">
+		<div class="alert alert-info"><h5>{{'no_oteam_found'|translate}}</h5></div>
+	</div>
+
+	<div class="row">
+		<div class="col-xs-12 col-sm-6 col-md-8">
+
+		</div>
+		<div class="col-xs-12 col-sm-6 col-md-4">
+			<pagination items-per-page="pagination.perPage"
+									total-items="(pagination.totalItems <= CoreService.maxItems) ? pagination.totalItems: CoreService.maxItems"
+									ng-model="pagination.currentPage" ng-change="pagination.pageChanged()"
+									class="pagination-sm pull-right" boundary-links="true"></pagination>
+		</div>
+	</div> 

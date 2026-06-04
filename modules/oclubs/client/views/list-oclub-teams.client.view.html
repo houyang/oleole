@@ -1,0 +1,30 @@
+<section class="content" data-ng-controller="OclubController" data-ng-init="findTeamOfClub()">
+
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="oclubs.search"> {{'Clubs'| translate}} </a></li>
+			<li><a data-ui-sref="oclubs.view({clubId: oclub._id})">{{oclub.name}}</a></li>
+			<li class="active">{{'hClubTeams'|translate}}</li>
+		</ol>  
+  </div> 
+	<!-- div class="page-header">
+		<h4>{{'hClubTeams'| translate}}: {{oclub.name}}</h4>
+	</div-->
+	
+	<div class="page-body">
+	<div class="row">
+		<div ng-include="'modules/oteams/views/templates/oteam-list.template.html'">
+		</div>
+	</div>
+		<div data-ng-if="isClubManager()" class="page-footer">
+			<a class="btn btn-primary" data-ui-sref="oclubs.addTeam({clubId: oclub._id})">
+				<span class="glyphicon glyphicon-plus"> {{"Add Team" | translate}}</span>
+			</a>
+		</div>
+	<hr>
+	<div class="row" ng-show="sponsors">
+		<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+		</div>
+	</div>
+	</div>
+</section>

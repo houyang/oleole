@@ -1,0 +1,106 @@
+<section class="row" data-ng-controller="AuthenticationController" ng-init="customSignin()">
+    <div class="page-header col-xs-12 text-center">
+        <h4>{{'Sign in' | translate }}</h4>
+    </div>
+    <div class="col-xs-offset-2 col-xs-8 col-sm-offset-1 col-sm-10 col-md-offset-1 col-md-10">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <div class="row  text-center">
+                    <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+                </div>
+                <form name="signInForm" data-ng-submit="signin()" class="signin form-horizontal" novalidate
+                      autocomplete="off">
+                    <fieldset>
+                        <div class="form-group">
+                            <label for="username" class="col-sm-3 control-label">{{'Username' | translate }}</label>
+
+                            <div class="col-sm-6">
+                                <input type="text" id="username" name="username" tabindex=1 class="form-control"
+                                       data-ng-model="credentials.username" placeholder="{{'Username' | translate }}"
+                                       autofocus="autofocus" required>
+
+                                <span class="text-warning"
+                                      ng-show="signInForm.username.$touched && signInForm.username.$error.required">{{'dhPwdUsername' | translate}}.</span>
+                            </div>
+                            <div class="col-sm-3">
+                                <a ui-sref="authentication.recoverusername">{{'ForgotUsername' | translate }}</a>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="password" class="col-sm-3 control-label">{{'Password' | translate }}</label>
+
+                            <div class="col-sm-6">
+                                <input type="password" id="password" name="password" tabindex=2 class="form-control"
+                                       data-ng-model="credentials.password" placeholder="{{'Password' | translate }}"
+                                       required>
+
+                                <span class="text-warning"
+                                      ng-show="signInForm.password.$touched && signInForm.password.$error.required">{{'dePasswordRequired' | translate}}.</span>
+                            </div>
+                            <div class="col-sm-3">
+                                <a ui-sref="password.forgot">
+                                    {{'ForgotPassword' | translate }}
+                                </a>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="password" class="col-sm-3 control-label"></label>
+
+                            <div class="col-sm-6">
+                                <input class="" type="checkbox" data-ng-model="credentials.rememberMe">&nbsp;<span>
+                                {{'lAutoSignin' | translate }}</span>
+                                </input>
+                            </div>
+                            <div class="col-sm-3">
+
+                            </div>
+                        </div>
+
+
+                        <div class="text-center form-group">
+                            <button id="signInBtn" type="submit" tabindex=3 class="btn btn-primary">{{'Sign in' |
+                                translate }}
+                            </button>
+                            &nbsp; {{'or' | translate}}&nbsp;
+                            <a href="/authentication/signup">{{'Sign up' | translate }}</a>
+                        </div>
+
+                        <div class="text-center form-group">
+                            <div class="col-xs-12 text-center text-grey">{{'Sign in using your social accounts' |
+                                translate }}
+                            </div>
+                        </div>
+                        <div class="col-xs-12 text-center">
+                            <a href="/api/auth/facebook" target="_self" class="undecorated-link">
+                                <img src="/modules/users/img/buttons/facebook.png"
+                                     title="{{'btLoginFacebook' |translate}}"
+                                     alt="{{'btLoginFacebook' |translate}}">
+                            </a>
+                            <a href="/api/auth/google" target="_self" class="undecorated-link">
+                                <img src="/modules/users/img/buttons/google.png"
+                                     title="{{'btLoginGoogle' |translate}}" alt="{{'btLoginGoogle' |translate}}">
+                            </a>
+                            <a href="/api/auth/twitter" target="_self" class="undecorated-link">
+                                <img src="/modules/users/img/buttons/twitter.png"
+                                     title="{{'btLoginTwitter' |translate}}" alt="{{'btLoginTwitter' |translate}}">
+                            </a>
+
+                            <!-- a href="/api/auth/wechat/signin" target="_self" class="undecorated-link">
+                                <img src="/modules/users/img/buttons/wechat.png"
+                                     title="{{'bt_login_wechat' |translate}}" alt="{{'bt_login_wechat' |translate}}">
+                            </a>
+
+                            <a href="/api/auth/qq/signin" target="_self" class="undecorated-link">
+                                <img src="/modules/users/img/buttons/qq.png" title="{{'bt_login_qq' |translate}}"
+                                     alt="{{'bt_login_qq' |translate}}">
+                            </a-->
+
+
+                        </div>
+
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,40 @@
+<section class="row" data-ng-controller="SettingsController">
+	<div class="page-header">
+		<h4 class="col-md-12 text-center">{{'cellphone_setting_header' | translate }}</h4>
+		<p class="text-center small">{{'cellphone_setting_desc' | translate }} </p>
+	</div>
+	<div class="col-xs-offset-2 col-xs-8 col-md-offset-3 col-md-6">
+		<form class="signin form-horizontal" autocomplete="off">
+			<fieldset>
+				<div class="form-group">
+					<label for="cellphone" class="col-sm-4 control-label">{{'New Cellphone Number' | translate }}</label>
+					<div class="col-sm-8">
+						<input type="phone" pattern="^[0-9-]*$" id="cellphone" name="cellphone" class="form-control" data-ng-model="cellphone" placeholder="{{'New Cellphone Number' | translate }}"  >
+					</div>
+				 
+				</div>
+				<div class="text-center form-group">
+					<label for="verify" class="col-sm-4 control-label"> </label>
+					<div class="col-sm-8">
+				
+						 <button  class="btn btn-primary " ng-click="requestCellphoneVerificationToken()">{{'Request verification key' | translate}}</button>
+					</div>
+				</div>
+							
+				<div class="form-group">
+					<label for="verificationToken" class="col-sm-4 control-label">{{'Verification Key' | translate }}</label>
+					<div class="col-sm-8">
+						<input type="text" id="verificationToken" name="verificationToken" class="form-control" data-ng-model="verificationToken" placeholder="{{'Input verification key' | translate }}">
+					</div>
+				</div>
+				<div class="text-center form-group">
+					<button type="submit" ng-click="updateCellphone()" class="btn btn-large btn-primary">{{'Submit' | translate }}</button>
+					<a type="btn" class="btn btn-large btn-primary">{{'Cancel' | translate }}</a>
+				</div> 
+				<div class="row  text-center">
+				    <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+				</div> 
+			</fieldset>
+		</form>
+	</div>
+</section>

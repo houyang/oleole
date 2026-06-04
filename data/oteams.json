@@ -1,0 +1,202 @@
+[{
+	"__v": 0,
+	"_id": {
+		"$oid": "56333d71922c11ec01091d5d"
+	},
+	"managers": [
+		{
+			"$oid": "56333c9d922c11ec01091d5c"
+		} 
+	],
+	"captains": [
+		{
+			"$oid": "56333c9d922c11ec01091d5c"
+		}
+	],
+	"club": {
+		"$oid": "56321f0b3bbd15a82a53ff0f"
+	},
+	"coaches": [
+		{
+			"$oid": "56333c9d922c11ec01091d5c"
+		}
+	],
+	"createdBy": {
+		"$oid": "56321e913bbd15a82a53ff0e"
+	},
+	"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer blandit viverra felis, quis vulputate lectus dictum vitae. Maecenas ullamcorper rutrum varius. Vestibulum tempus purus non sapien egestas ultricies. Nunc eget ornare eros, ac venenatis enim. Aliquam lobortis gravida lorem, ac commodo felis facilisis non. Pellentesque pellentesque interdum dignissim. Nam purus est, commodo sed augue eu, euismod tempus eros.",
+	"headCoach": {
+		"$oid": "56333c9d922c11ec01091d5c"
+	},
+	"sponsors":[{
+		"$oid": "56cd5e54a9684f7e917960e8"
+	} ],
+	"imagePath": {
+	  "small": "https://fbcdn-sphotos-h-a.akamaihd.net/hphotos-ak-xpa1/v/t1.0-9/12004871_10153767459147573_5950470135553339868_n.jpg?oh=5b799b2e355dc2be4c1a7d02cbaa392d\u0026oe=56CADD3D\u0026__gda__=1455858731_f6e33220eb823c6efa4ed8d14d1fef41",
+	  "medium": "https://fbcdn-sphotos-h-a.akamaihd.net/hphotos-ak-xpa1/v/t1.0-9/12004871_10153767459147573_5950470135553339868_n.jpg?oh=5b799b2e355dc2be4c1a7d02cbaa392d\u0026oe=56CADD3D\u0026__gda__=1455858731_f6e33220eb823c6efa4ed8d14d1fef41",
+	  "large": "https://fbcdn-sphotos-h-a.akamaihd.net/hphotos-ak-xpa1/v/t1.0-9/12004871_10153767459147573_5950470135553339868_n.jpg?oh=5b799b2e355dc2be4c1a7d02cbaa392d\u0026oe=56CADD3D\u0026__gda__=1455858731_f6e33220eb823c6efa4ed8d14d1fef41"},
+	"name": "Liv Senior Team",
+	"profileStatus": "V",
+	"shortName": "LIVS",
+	"statement": "You Will Never Walk Alone",
+	"description":"Won many titles....",
+	"score":3.6,
+	"reviewCount":1,
+	"winCount":10,
+	"tieCount":5,
+	"lossCount":2,
+	"tournamentCount":2,
+	"memberCount":26
+},
+{
+	"__v": 0,
+	"_id": {
+		"$oid": "56333df8922c11ec01091d5f"
+	},
+	"managers": [
+		{
+			"$oid": "56333dc4922c11ec01091d5e"
+		}
+	],
+	"captains": [
+		{
+			"$oid": "56333dc4922c11ec01091d5e"
+		}
+	],
+	"club": {
+		"$oid": "56321f0b3bbd15a82a53ff0f"
+	},
+	"coaches": [
+		{
+			"$oid": "56333c9d922c11ec01091d5c"
+		}
+	],
+	"createdBy": {
+		"$oid": "56321e913bbd15a82a53ff0e"
+	},
+	"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer blandit viverra felis, quis vulputate lectus dictum vitae. Maecenas ullamcorper rutrum varius. Vestibulum tempus purus non sapien egestas ultricies. Nunc eget ornare eros, ac venenatis enim. Aliquam lobortis gravida lorem, ac commodo felis facilisis non. Pellentesque pellentesque interdum dignissim. Nam purus est, commodo sed augue eu, euismod tempus eros.",
+	"headCoach": {
+		"$oid": "56333c9d922c11ec01091d5c"
+	},
+	"imagePath": {
+		"small": "https://fbcdn-sphotos-h-a.akamaihd.net/hphotos-ak-xpa1/v/t1.0-9/12004871_10153767459147573_5950470135553339868_n.jpg?oh=5b799b2e355dc2be4c1a7d02cbaa392d\u0026oe=56CADD3D\u0026__gda__=1455858731_f6e33220eb823c6efa4ed8d14d1fef41",
+		"medium": "https://fbcdn-sphotos-h-a.akamaihd.net/hphotos-ak-xpa1/v/t1.0-9/12004871_10153767459147573_5950470135553339868_n.jpg?oh=5b799b2e355dc2be4c1a7d02cbaa392d\u0026oe=56CADD3D\u0026__gda__=1455858731_f6e33220eb823c6efa4ed8d14d1fef41",
+		"large": "https://fbcdn-sphotos-h-a.akamaihd.net/hphotos-ak-xpa1/v/t1.0-9/12004871_10153767459147573_5950470135553339868_n.jpg?oh=5b799b2e355dc2be4c1a7d02cbaa392d\u0026oe=56CADD3D\u0026__gda__=1455858731_f6e33220eb823c6efa4ed8d14d1fef41"
+	},
+	"sponsors":[ {
+			"$oid": "56cd5e54a9684f7e917960e7"
+		}],
+	"name": "Liv U21 Team",
+	"profileStatus": "V",
+	"shortName": "LIVU21",
+	"statement": "Are you ready for ...",
+	"description":"The future stars....",
+	"score":3.75,
+	"reviewCount":6,
+	"winCount":110,
+	"tieCount":35,
+	"lossCount":29,
+	"tournamentCount":12,
+	"memberCount":26
+},
+{
+	"__v": 0,
+	"_id": {
+		"$oid": "56338ab1922c11ec01091d68"
+	},
+	"managers": [
+		{
+			"$oid": "563389c0922c11ec01091d66"
+		}
+	],
+	"captains": [
+		{
+			"$oid": "563389c0922c11ec01091d66"
+		}
+	],
+	"club": {
+		"$oid": "56332e3d922c11ec01091d58"
+	},
+	"coaches": [
+		{
+			"$oid": "56338a7c922c11ec01091d67"
+		}
+	],
+	"createdBy": {
+		"$oid": "56338a7c922c11ec01091d67"
+	},
+	"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer blandit viverra felis, quis vulputate lectus dictum vitae. Maecenas ullamcorper rutrum varius. Vestibulum tempus purus non sapien egestas ultricies. Nunc eget ornare eros, ac venenatis enim. Aliquam lobortis gravida lorem, ac commodo felis facilisis non. Pellentesque pellentesque interdum dignissim. Nam purus est, commodo sed augue eu, euismod tempus eros.",
+	"headCoach": {
+		"$oid": "56338a7c922c11ec01091d67"
+	},
+	"imagePath": {
+		"small": "https://scontent-hkg3-1.xx.fbcdn.net/hphotos-xpf1/v/t1.0-9/10364030_10152647192537259_7130791601991855146_n.jpg?oh=4d1efdde84911a4ee2160963d2dbfe89\u0026oe=56C0883A",
+		"medium": "https://scontent-hkg3-1.xx.fbcdn.net/hphotos-xpf1/v/t1.0-9/10364030_10152647192537259_7130791601991855146_n.jpg?oh=4d1efdde84911a4ee2160963d2dbfe89\u0026oe=56C0883A",
+		"large": "https://scontent-hkg3-1.xx.fbcdn.net/hphotos-xpf1/v/t1.0-9/10364030_10152647192537259_7130791601991855146_n.jpg?oh=4d1efdde84911a4ee2160963d2dbfe89\u0026oe=56C0883A"
+	},
+	"name": "Chelsea Senior Team",
+	"profileStatus": "V",
+	"shortName": "CHES",
+	"statement": "Keep The Blue Flag Flying High",
+	"description":"Continue in the fields....",
+	"score":4.6,
+	"reviewCount":23,
+	"winCount":8,
+	"tieCount":5,
+	"lossCount":3,
+	"tournamentCount":2,
+	"memberCount":24
+},
+{
+	"__v": 0,
+	"_id": {
+		"$oid": "5635869a9a29fbe004e20f60"
+	},
+	"managers": [
+		{
+			"$oid": "56339172922c11ec01091d6a"
+		}
+	],
+	"captains": [
+		{
+			"$oid": "56339172922c11ec01091d6a"
+		}
+	],
+	"club": {
+		"$oid": "56333795922c11ec01091d5a"
+	},
+	"coaches": [
+		{
+			"$oid": "56339259922c11ec01091d6b"
+		}
+	],
+	"createdBy": {
+		"$oid": "56339259922c11ec01091d6b"
+	},
+	"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer blandit viverra felis, quis vulputate lectus dictum vitae. Maecenas ullamcorper rutrum varius. Vestibulum tempus purus non sapien egestas ultricies. Nunc eget ornare eros, ac venenatis enim. Aliquam lobortis gravida lorem, ac commodo felis facilisis non. Pellentesque pellentesque interdum dignissim. Nam purus est, commodo sed augue eu, euismod tempus eros.",
+	"headCoach": {
+		"$oid": "56339259922c11ec01091d6b"
+	},
+	"sponsors":[{
+		"$oid": "56cd5e54a9684f7e917960e8"
+	},{
+			"$oid": "56cd5e54a9684f7e917960e7"
+		}],
+	"imagePath": {
+		"small": "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
+		"medium": "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
+		"large": "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg"	},
+	"name": "Manchester United Senior Team",
+	"profileStatus": "V",
+	"shortName": "MUNS",
+	"statement": "Glory Glory Manchester United",
+	"description":"Former professional players....",
+	"score":4.6,
+	"reviewCount":156,
+	"winCount":100,
+	"tieCount":23,
+	"lossCount":22,
+	"tournamentCount":25,
+	"memberCount":56
+}]
+

@@ -1,0 +1,48 @@
+<section data-ng-controller="OtournamentsController" ng-init="viewTournament()">
+
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="otournaments.search">{{'Tournaments'| translate}}</a></li>
+			<li><a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">{{otournament.title}}</a></li>
+			<li class="active">{{'Referees'| translate}}</li>
+		</ol>
+	</div>  
+
+	<div class="row text-center">
+		<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	</div>
+	<div class="row">
+		<div class="col-xs-12 col-sm-6 col-md-8">
+			<h5>
+				{{'lFoundReferees'|translate}} &nbsp;<span class="badge badge-default">{{otournament.referees.length}}</span>
+			</h5>
+
+		</div>
+
+	</div>
+
+	<div class="col-xs-12 col-sm-4 col-md-3" data-ng-repeat="oreferee in otournament.referees">
+		<div ng-include src="'modules/oreferees/views/templates/oreferee-overview.template.html'">
+		</div>
+
+	</div>
+
+	<div data-ng-show="oreferees.length === 0">
+		<div class="alert alert-info"><h5>{{'no_oreferee_found'|translate}}</h5></div>
+	</div>
+
+	<div class="row">
+		<div class="col-xs-12 col-sm-6 col-md-8">
+
+		</div>
+		<div class="col-xs-12 col-sm-6 col-md-4">
+			<pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+		</div>
+	</div> 
+
+	<hr>
+	<div class="row" ng-show="sponsors">
+		<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+		</div>
+	</div>
+</section>

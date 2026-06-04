@@ -1,0 +1,152 @@
+<section data-ng-controller="OtournamentTeamController" data-ng-init="findTeamParticipatingTournaments()">
+
+    <div class="row">
+        <ul class="breadcrumb">
+            <li class="active">
+                <a class="btn" data-ui-sref="oteams.managedTeams">
+                    {{'Teams' | translate}}
+                </a>
+            </li>
+            <li>
+                <a class="btn" data-ui-sref="oteams.view({teamId: oteam._id})">
+                    {{oteam.name}}
+                </a>
+            </li>
+            <li class="active">
+                {{'participatingTournaments' | translate}}
+            </li>
+        </ul>
+    </div>
+	
+
+    <div class="row  text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div>
+
+    <div class="form-group" ng-show="toApply">
+    <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-6">
+                <label class="col-md-4 control-label">{{'applyTournament' | translate }}</label>
+
+                <div class="col-md-8">
+
+                    <ui-select ng-model="otournamentTeam.tournament" theme="bootstrap" id="otournament" on-select="divisionsByTournamentId()">
+                        <ui-select-match placeholder="{{'dhSelects'|translate}}">
+                            <span ng-bind="$select.selected.title"></span>
+                        </ui-select-match>
+                        <ui-select-choices repeat="otournament._id as otournament in otournaments | filter:$select.search"
+                                           refresh="searchOtournaments($select.search)"
+                                           refresh-delay="300">
+                            {{otournament.title}}
+                            <br/>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+		</div>
+		 <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-6">
+                <label class="col-md-4 control-label">{{'Division' | translate }}</label>
+                <div class="col-md-8">
+                    <select ng-model="otournamentTeam.division">
+                        <option data-ng-repeat="odivision in odivisions" value="{{odivision._id}}">{{odivision.title}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-6">
+                <button class="btn btn-primary" data-ng-click="applyToDivision()">
+                    {{'btOk' | translate}}
+                </button>
+							<button class="btn btn-primary" data-ng-click="toApply=false">
+                    {{'btRemove' | translate}}
+                </button>
+            </div>
+    </div>
+  </div>
+
+    <div class="page-header">
+        <h4 class="page-title">{{"participatingTournaments" | translate}}</h4>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+        </div>
+    </div>
+    <div data-ng-repeat="tournamentParticipation in tournamentParticipations" >
+        <div class="panel panel-info"> 
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-6 col-sm-6 col-md-6">
+											<span>{{$index + 1}}. 
+												<span class="small">
+													<img ng-src="{{tournamentParticipation.tournament.imagePath.small||'img/tournaments/tournament_a48.jpg' | trusted}}" class="header-profile-image"
+															 title="{{tournamentParticipation.tournament.title}}" alt="{{tournamentParticipation.tournament.title}}"/>
+												</span>
+											</span>
+											<a data-ui-sref="otournaments.profile({tournamentId: tournamentParticipation.tournament._id})">
+													{{tournamentParticipation.tournament.title}}
+											</a>
+										</div>
+										<div class="col-xs-6 col-sm-6 col-md-6">
+											{{tournamentParticipation.tournament.startDate| date:'MM/dd'}} -  {{tournamentParticipation.tournament.endDate| date:'MM/dd/yyyy'}}
+											
+										</div>
+                </div>
+						</div>
+						
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <ul class="list-group col-xs-12 col-sm-12 col-md-12">
+                            <li class="list-group-item col-xs-12 col-sm-6 col-md-4">
+                                 
+                                    <a data-ui-sref="odivisions.profile({divisionId: tournamentParticipation.division._id})">
+                                        {{tournamentParticipation.division.title}}
+                                    </a>   
+                            </li>
+                            <li class="list-group-item col-xs-12 col-sm-6 col-md-4">
+                                <span class="badge">{{tournamentParticipation.players.length}}</span>
+                                {{'players' | translate}}
+                            </li>
+                            
+                            <li class="list-group-item col-xs-12 col-sm-6 col-md-4">
+                                <span class="badge" data-ng-if="tournamentParticipation.playersApprovalStatus">
+                                    {{'vYes' | translate}}
+                                </span>
+                                <span class="badge" data-ng-hide="tournamentParticipation.playersApprovalStatus">
+                                    {{'vNo' | translate}}
+                                </span>
+                                {{'playersApprovalStatus' | translate}}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        {{"Status"|translate}}: <span class="status status-{{tournamentParticipation.status}}">{{statuses[tournamentParticipation.status] | translate}}</span>
+                    </div>
+                    <!-- div class="input-group  pull-right">
+                        <a class="btn btn-sm" data-ng-if="tournamentParticipation.status === OtournamentTeamConstants.STATUS_APPLIED" data-ng-click="cancelApplication(tournamentParticipation._id)">
+                            {{'cancelApplication' | translate}}
+                        </a>
+                        <a class="btn btn-sm" data-ng-click="addAllPlayers(tournamentParticipation)">
+                            {{'add_all_players' | translate}}
+                        </a>
+                        <a class="btn btn-sm" ui-sref="tournamentParticipation.players({tournamentParticipationId: tournamentParticipation._id})">
+                            {{'add_player' | translate}}
+                        </a>
+                        <a class="btn btn-sm">
+                            {{'add_captain' | translate}}
+                        </a>
+                    </div-->
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+    </div>
+    <div class="col-md-6">
+        <pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+    </div>
+</section>

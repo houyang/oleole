@@ -1,0 +1,42 @@
+<div class="row" >
+    <label class="col-xs-4 col-sm-3 col-md-2 control-label">{{'tp_file_upload_type' | translate}}</label>
+    <div class="col-xs-8 col-sm-9col-md-10 control-group">
+
+        <input type="radio" ng-model="uploadType" name="uploadType" id="selectP" value="selectP"> {{'tp_select_picture' | translate}} &nbsp;&nbsp;&nbsp;</input>
+        <input type="radio" ng-model="uploadType" name="uploadType" id="dragP" value="dragP"> {{'tp_drag_picture' | translate}} </input>
+
+    </div>
+</div>
+
+<div class="row">
+    <div class="text-center row" ng-show="uploadType=='selectP'">
+        <div class="btn btn-default btn-file" ngf-multiple="true" ngf-select ng-model="file.files" name="file"
+             ngf-max-size="200MB"
+             ngf-resize="{width: 200, height: auto}">Select</div>
+    </div>
+    <div class="text-center row" ng-show="uploadType=='dragP'">
+        <div ngf-multiple="true" ngf-drop ng-model="file.files"  class="drop-box well"
+             ngf-drag-over-class="'dragover"
+             ngf-max-size="200MB"
+        >Drag Files Here</div>
+
+        <div ngf-no-file-drop>
+            File Drag/Drop is not supported for this browser
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12 text-center ">
+        <div class="text-center" data-ng-repeat="file in file.files" >
+            <img ng-show="file" class="well profile-img-preview" ngf-thumbnail="file || preview">
+            <video ng-show="file" controls class="well profile-img-preview" ngf-src="file || preview"></video>
+            <audio ng-show="file" controls class="well profile-img-preview" ngf-src="file || preview"></audio>
+        </div>
+        <div data-ng-show="file.files && file.files.length">
+            <a class="btn btn-primary" data-ng-click="submitFiles()">{{'Upload' | translate}}</a>
+            <a class="btn btn-default" data-ng-click="cancelFiles()">{{'Cancel' |translate}} </a>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,57 @@
+<section class="content" data-ng-controller="UserAddController">
+    <div class="page-header col-xs-12 col-sm-offset-1 col-sm-10 col-md-offset-1 col-md-10 text-center">
+        <h4>{{'heading.add_members' | translate }}</h4>
+    </div>
+    <div class="col-xs-offset-2 col-xs-8 col-sm-offset-1 col-sm-10 col-md-offset-1 col-md-10">
+        
+                <form name="addForm" data-ng-submit="submit(addForm.$valid)" class="signin form-horizontal" novalidate autocomplete="off">
+                    <fieldset>
+                        <div class="form-group" data-ng-hide="result.valid">
+                            <div class="list">
+                                <ul class="list-group">
+                                    <li ng-repeat="message in result.messages" class="list-group-item">
+                                        <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+                                        {{message}}
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="form-group" data-ng-show="result.valid">
+                            <div class="alert alert-success">{{'member_added' | translate}}</div>
+                        </div>
+                        <div class="form-group required">
+                            <label for="email" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'Email' | translate}}</label>
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <input type="email" id="email" name="email" tabindex=1 class="form-control" data-ng-model="credentials.email" ng-model-options="modelOptions" placeholder="{{'dhNewUserEmailAddress' | translate}}" required>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-4" ng-show="addForm.email.$touched &&  addForm.email.$invalid">
+                                <span class="text-warning" ng-show="addForm.email.$error.required">{{'deEmailRequired' | translate}}.</span>
+                                <span class="text-warning" ng-show="addForm.email.$error.email">{{'deEmailError' | translate}}.</span>
+                            </div>
+                        </div>
+                        <div class="form-group required">
+                            <label for="username" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'Username' | translate}}</label>
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <input type="text" id="username" name="username" tabindex=1 class="form-control" data-ng-model="credentials.username" ng-model-options="modelOptions" placeholder="{{'dhNewUsername' | translate}}" required>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-4" ng-show="addForm.$submitted || addForm.username.$dirty &&  addForm.username.$invalid">
+                                <span class="text-warning" ng-show="addForm.username.$error.required">{{'deUsernameRequired' | translate}}.</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="displayName" class="col-xs-12 col-sm-4 col-md-4 control-label">{{'Display Name' | translate}}</label>
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+															<input type="text" id="displayName" name="displayName" tabindex=1 class="form-control" data-ng-model="credentials.displayName" ng-model-options="modelOptions" placeholder="{{'dhNewUserDisplayName' | translate}}">
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-4" ng-show="addForm.$submitted || addForm.displayName.$dirty &&  addForm.displayName.$invalid">
+                                <span class="text-warning" ng-show="addForm.displayName.$error.required">{{'deDisplayNameRequired' | translate}}.</span>
+                            </div>
+                        </div>
+                        <div class="text-center form-group">
+                            <button data-ng-disabled="addForm.$invalid" type="submit" class="btn btn-large btn-primary" tabindex=5>{{'btAdd' | translate}}</button>
+                        </div>
+                    </fieldset>
+                </form>
+            
+    </div>
+</section>

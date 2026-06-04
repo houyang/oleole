@@ -1,0 +1,170 @@
+<div class="row  text-center">
+    <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+</div>
+<div class="form-group required">
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="name" class="col-md-4 control-label">{{'lFieldName' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" id="name" name="name" class="form-control" data-ng-model="ofield.name"
+                   placeholder="{{'lFieldName' | translate }}" required data-ng-maxlength="50"/>
+            <br/>
+
+            <div data-ng-show="ofieldForm.name.$invalid && ofieldForm.name.$touched" class="alert alert-danger">
+                <span ng-show="ofieldForm.name.$error.required">{{'deFieldNameRequired' | translate}}</span>
+                <span ng-show="ofieldForm.name.$error.maxlength">{{'deMaxLength' | translate}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="grassType" class="col-md-4 control-label">{{'lGrassType' | translate }}</label>
+
+        <div class="col-md-8">
+            <select id="grassType" grassType="grassType" class="form-control" data-ng-model="ofield.grassType">
+								 <option data-ng-repeat="grassType in ['G', 'T']" value="{{grassType}}">
+                    {{"vGrassType" + grassType | translate}}
+                </option>
+            </select>
+            <br/>
+        </div>
+    </div>
+</div>
+
+<div class="form-group">
+    <div class="col-md-6">
+        <label for="length" class="col-md-4 control-label">{{'lFieldLength' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" id="length" length="length" class="form-control" data-ng-model="ofield.length"
+                   placeholder="{{'length' | translate }}" data-ng-minlength="0"/>
+            <br/>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label for="width" class="col-md-4 control-label">{{'lFieldWidth' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" id="width" width="width" class="form-control" data-ng-model="ofield.width"
+                   placeholder="{{'width' | translate }}" data-ng-minlength="0"/>
+            <br/>
+        </div>
+    </div>
+</div>
+ 
+<div class="form-group required">
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="country" class="col-md-4 control-label">{{'Country' | translate }}</label>
+        <div class="col-md-8">
+            <select class="form-control"
+                    id="country"
+                    data-ng-model="ofield.address.country"
+                    data-ng-change="loadStates(ofield.address.country)" required="">
+                <option value="" >{{'select_country' | translate}}</option>
+                <option value="CHN" >{{'C_CHN' | translate}}</option>
+                <option value="USA" >{{'C_USA' | translate}}</option>
+								<option value="CAN" >{{'C_CAN' | translate}}</option>
+						</select>
+						 <span class="text-danger" ng-show="submitted && ofieldForm.country.$error.required " >{{'deCountryRequired' | translate}}.</span>
+
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="state" class="col-md-4 control-label">{{'l_State' | translate }}</label>
+
+        <div class="col-md-8 control">
+            <select class="form-control"
+                    id="state"
+                    data-ng-model="ofield.address.state"
+                    data-ng-options="state.state for state in adv.statesOfCountry| orderBy:'state' track by state._id"
+                    data-ng-change="loadCities(ofield.address.state._id)" required>
+            </select>
+					  <span class="text-danger" ng-show="submitted && ofieldForm.state.$error.required " >{{'deStateRequired' | translate}}.</span>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="city" class="col-md-4 control-label">{{'l_city' | translate }}</label>
+
+        <div class="col-md-8">
+            <select class="form-control"
+                    id="city"
+                    data-ng-model="ofield.address.city"
+                    data-ng-options="city.city for city in adv.citiesOfCountry| orderBy:'city' track by city._id"
+                    data-ng-change="loadDistricts(ofield.address.city._id)">
+            </select>
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="district" class="col-md-4 control-label">{{'l_district' | translate }}</label>
+
+        <div class="col-md-8">
+            <select class="form-control"
+                    id="district"
+                    data-ng-model="ofield.address.district"
+                    data-ng-options="district.district for (_id, district) in adv.districtsOfCountry">
+            </select>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+    <div class="col-md-6">
+        <label for="streetAddress" class="col-md-4 control-label">{{'streetAddress' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" id="streetAddress" name="streetAddress" class="form-control"
+                   data-ng-model="ofield.address.streetAddress" placeholder="{{'streetAddress' | translate }}"/>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label for="zipcode" class="col-md-4 control-label">{{'zipcode' | translate }}</label>
+
+        <div class="col-md-8">
+            <input type="text" pattern="^[0-9a-zA-Z-]*$" id="zipcode" name="zipcode" class="form-control"
+                   data-ng-model="ofield.address.zipcode" placeholder="{{'zipcode' | translate }}" maxlength="6"/>
+            <span class="text-warning" ng-show="ofieldForm.zipcode.$invalid">{{'deZipcodeInvalid' | translate}}</span>
+        </div>
+    </div>
+</div>
+
+<div class="form-group">
+    <div class="col-md-12">
+        <label for="description" class="col-md-2 control-label">{{'Description' | translate }}</label>
+
+        <div class="col-md-10">
+            <textarea rows="6" id="description" name="description" class="form-control" data-ng-model="ofield.description"
+                      data-ng-maxlength="500">
+            </textarea>
+        </div>
+    </div>
+
+</div>
+
+<div class="form-group">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <label for="direction" class="col-md-2 control-label">{{'Direction' | translate }}</label>
+
+        <div class="col-md-10">
+            
+						 <textarea rows="6" id="direction" name="direction" class="form-control" data-ng-model="ofield.direction"
+                      data-ng-maxlength="500">
+            </textarea>
+        </div>
+    </div>
+</div>
+
+<div class="form-group">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <label for="mapUrl" class="col-md-2 control-label">{{'lMapUrl' | translate }}</label>
+
+        <div class="col-md-10">
+            <input type="text" id="mapUrl" mapUrl="mapUrl" class="form-control" data-ng-model="ofield.mapUrl"
+                   placeholder="{{'lMapUrl' | translate }}" data-ng-maxlength="200"/>
+            <br/>
+						 <div data-ng-show="ofieldForm.mapUrl.$invalid && ofieldForm.name.$touched" class="alert alert-danger">
+              
+                <span ng-show="ofieldForm.mapUrl.$error.maxlength">{{'deMaxLength' | translate}}</span>
+            </div>
+        </div>
+    </div>
+</div>

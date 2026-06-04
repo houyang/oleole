@@ -1,0 +1,43 @@
+<section class="row" data-ng-controller="SettingsController" data-ng-init="wechatInit()">
+	<div class="page-header">
+		<h4 class="col-md-12 text-center">{{'wechat_setting_header' | translate }}</h4>
+		<p class="text-center small">{{'wechat_setting_desc' | translate }} </p>
+	</div>
+	<div class="col-xs-offset-2 col-xs-8 col-sm-offset-2 col-sm-8 col-md-offset-2 col-md-8">
+		<div class="row  text-center">
+	        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	    </div>
+		<form data-ng-submit="verifyWechat()" class="signin form-horizontal" autocomplete="off" name="changeEmailForm" novalidate>
+			<fieldset>
+				<div class="form-group" >
+					<label for="subscribeWechat" class="row align-left">{{'lWeSubsribe' | translate }}</label>
+					<div class="row text-center">
+	 					<img src="/modules/core/img/brand/wechatqrcode.jpeg" alt="{{'dWechatQrc' | translate}}"/><br>
+					</div>
+				</div>
+				<div class="form-group" >
+					<label for="subscribeWechat" class="row align-left">{{'lWeActivate' | translate }}<br>
+						<small>{{'lWeActivateh'|translate}}</small></label>
+					<div class="col-xs-10 col-sm-10 col-dm-10">
+					</div>
+				</div>				
+  
+							
+				<div class="form-group">
+					<label for="verifyKey" class="row align-left">{{'lWeKey' | translate }}</label>
+					<div class="col-xs-10 col-sm-10 col-dm-10">
+						<input type="text" id="verifyKey" name="verifyKey" class="form-control" data-ng-model="wechatKey" placeholder="{{'Input wechat verification key' | translate }}">
+					</div>
+		              		
+				</div>
+				<div class="text-center form-group">
+					<button type="submit" class="btn btn-large btn-primary" data-ng-disabled="!wechatKey">{{'Submit' | translate }}</button>
+					<a type="btn" data-ng-click="back()" class="btn btn-large btn-default">{{'Cancel' | translate }}</a>
+				</div>
+				<div data-ng-show="success" class="text-center text-success">
+					<strong>{{'Wechat Changed Successfully' | translate }}</strong>
+				</div> 
+			</fieldset>
+		</form>
+	</div>
+</section>

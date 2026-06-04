@@ -1,0 +1,127 @@
+<table class="table table-striped table-responsive" id="downloadTable">
+			<thead>
+				<tr>
+					<td>#</td>
+					<td> 
+						<a href="#" ng-click="sortType = 'displayName'; sortReverse = !sortReverse">
+							{{"displayName"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'displayName' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'displayName' && !sortReverse" > 
+							</span>
+						</a> 
+					</td>
+
+					<td> 
+						<a href="#" ng-click="sortType = 'firstName'; sortReverse = !sortReverse">
+							{{"First Name"|translate}} 
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'firstName' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'firstName' && !sortReverse" > 
+							</span>
+						</a> 
+					</td>
+					<td> 
+						<a href="#" ng-click="sortType = 'lastName'; sortReverse = !sortReverse">
+							{{"Last Name"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'lastName' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'lastName' && !sortReverse" > 
+							</span>
+						</a> 
+					</td>
+					<td> 
+						<a href="#" ng-click="sortType = 'jerseyNumber'; sortReverse = !sortReverse">
+							{{"jerseynumber"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'jerseyNumber' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'jerseyNumber' && !sortReverse" > 
+							</span>
+						</a> 
+					</td>
+
+
+					<td ng-if="playerCardOption.showDob"> 
+						<a href="#" ng-click="sortType = 'birthday'; sortReverse = !sortReverse">
+							{{"lMOB"|translate}} 
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'birthday' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'birthday' && !sortReverse" > 
+							</span>
+						</a>  
+					</td>
+					<td ng-if="playerCardOption.showID"> 
+						<a href="#" ng-click="sortType = 'gender'; sortReverse = !sortReverse">
+							{{"Gender"|translate}} 
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'gender' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'gender' && !sortReverse" > 
+							</span>
+						</a>  
+					</td>
+					<td ng-if="playerCardOption.showID"> 
+						<a href="#" ng-click="sortType = 'idLast'; sortReverse = !sortReverse">
+							{{"lIdType"|translate}} 
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'idLast' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'idLast' && !sortReverse" > 
+							</span>
+						</a>  
+					</td>
+					<td> 
+						<a href="#" ng-click="sortType = 'updatedDate'; sortReverse = !sortReverse">
+							{{"lSignUpDate"|translate}} 
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'updatedDate' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'updatedDate' && !sortReverse" > 
+							</span>
+						</a>  
+					</td>
+					<td> 
+						<a href="#" ng-click="sortType = 'status'; sortReverse = !sortReverse">
+							{{"Status"|translate}} 
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'status' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'status' && !sortReverse" > 
+							</span>
+						</a>  
+					</td>
+
+					<td> {{"Action"|translate}}</td>
+				</tr> 
+			</thead>
+			<tbody>
+				<tr data-ng-repeat="tournamentPlayer in tournamentPlayers|filter: filterKeyword | orderBy:sortType:sortReverse ">
+					<td> {{$index + 1}}  </td>
+							<td><a ui-sref="oplayers.viewbyUserId({userId: tournamentPlayer.user._id||tournamentPlayer.user})">
+                            <img alt="{{tournamentPlayer.displayName}}" title="{{tournamentPlayer.displayName}}" class="header-profile-image" width="48" height="48" ng-src="{{tournamentPlayer.imagePath.small}}"/>
+                  </a>
+								<a ui-sref="oplayers.viewbyUserId({userId: tournamentPlayer.user._id||tournamentPlayer.user})">
+						
+						{{tournamentPlayer.displayName}}</a>   </td>
+					<td> {{tournamentPlayer.firstName}}  </td>
+					<td> {{tournamentPlayer.lastName}}  </td>
+					<td> {{tournamentPlayer.jerseyNumber}}</td>
+
+
+					<td ng-if="playerCardOption.showDob">
+						<span class="glyphicon glyphicon-exclamation-sign" ng-show="!isAgeValid(tournamentPlayer.birthday, odivision)" > 
+							</span>{{tournamentPlayer.birthday|date: 'yyyy-MM': 'UTC'}}
+					</td> 
+					<td ng-if="playerCardOption.showID" >{{tournamentPlayer.gender|translate}}</td> 
+					<td ng-if="playerCardOption.showID"><span ng-show="tournamentPlayer.idType">{{'vIdType' + tournamentPlayer.idType|translate}}: ****{{tournamentPlayer.idLast}} </span></td> 
+					<td>{{tournamentPlayer.updatedDate| date: 'yyyy-MM-dd'}} </td> 
+					<td>	<span data-ng-bind="statuses[tournamentPlayer.status]| translate"></span></td> 
+					<td>
+						<a class="btn btn-sm" ng-click="removePlayer(tournamentPlayer._id)">
+							<span class="glyphicon glyphicon-remove-sign"> {{'btRemove'|translate}}</span>
+						</a>
+
+						<a class="btn btn-sm" ui-sref="tournamentParticipation.editPlayer({tournamentParticipationId: tournamentParticipation._id, tournamentPlayerId: tournamentPlayer._id})">
+							<span class="glyphicon glyphicon-edit-sign"> {{'btEdit'|translate}}</span>
+						</a>
+
+					</td>
+				</tr>
+			</tbody>
+		</table>

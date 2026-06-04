@@ -1,0 +1,15 @@
+<div class="row">
+    <div class="input-group  pull-right">
+        <span>
+            <a class="btn btn-primary" data-ui-sref="otournaments.divisions({tournamentId: otournament._id})">
+                <span class="glyphicon glyphicon-list"> {{"btAdd" | translate}}</span>
+            </a>
+            <a class="btn btn-primary" data-ng-show="authentication.user && otournament.isGranted" data-ui-sref="otournaments.createDivision({tournamentId: otournament._id})">
+                <span class="glyphicon glyphicon-edit"> {{"btRemove" | translate}}</span>
+            </a>
+            <a class="btn btn-primary" data-ng-show="authentication.user && otournament.isGranted" data-ui-sref="otournaments.edit({tournamentId: otournament._id})">
+                <span class="glyphicon glyphicon-edit"> {{"btEdit" | translate}}</span>
+            </a>
+				</span>
+		</div>
+</div>

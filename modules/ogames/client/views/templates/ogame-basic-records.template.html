@@ -1,0 +1,209 @@
+<div class="panel panel-default" ng-init="ob = ob || ogame">
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-xs-8" >
+                <h5>{{'record_header.' + recordType | translate}}</h5>
+            </div>
+            <div class="col-xs-4 pull-right">
+                <div class="bt-group">
+                    <a class="pull-right" data-ng-disabled ="false" data-ng-click="showAddRecordMode(recordType)" >
+                        <i class="glyphicon glyphicon-plus" title="{{'btAdd'| translate}}"></i>
+                        <span class="small btn">{{'btAdd'| translate}} </span>
+                    </a>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <fieldset>
+
+            <div class="list-group" ng-repeat="record in ob[recordType]">
+                <div class="row">
+                    <div class="col-xs-6  col-sm-6 col-md-6 " >
+                        <h5>{{$index + 1}})
+                            <a class="btn small" data-ng-disabled ="false" data-ng-click="removeRecord(recordType, $index, ob)" >
+                                <i class="glyphicon glyphicon-trash" title="{{'btRemove'| translate}}"></i> {{'btRemove'| translate}}
+                            </a>
+
+                        </h5>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6  col-sm-6 col-md-6 form-group" ng-if="record.team">
+                        <label class="col-sm-4 control-label">{{'Team'| translate }}</label>
+                        <div class="col-sm-8 form-control-static">
+                            {{teamFromSymbol(record.team).name}}
+                        </div>
+                    </div>
+                    <div class="col-xs-6  col-sm-6 col-md-6 form-group" ng-if="record.player">
+                        <label class="col-sm-4 control-label">{{'player'| translate }}</label>
+                        <div class="col-sm-8 form-control-static">
+                            {{record.player.displayName}} {{record.player.jerseyNumber}} ({{record.player.lastName}}, {{record.player.fistName}})
+                        </div>
+                    </div>
+                    <div class="col-xs-6  col-sm-6 col-md-6 form-group" ng-if="record.replaced">
+                        <label class="col-sm-4 control-label">{{'replaced'| translate }}</label>
+                        <div class="col-sm-8 form-control-static">
+                            {{record.replaced.displayName}} {{record.replaced.jerseyNumber}} ({{record.replaced.lastName}}, {{record.replaced.fistName}})
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" ng-if="record.assistedBy || record.replacedBy || record.time">
+                    <div class="col-xs-6  col-sm-6 col-md-6 form-group" ng-if="record.assistedBy">
+                        <label class="col-sm-4 control-label">{{'assistedBy'| translate }}</label>
+                        <div class="col-sm-8 form-control-static">
+                            <span>{{record.assistedBy.displayName}} {{record.assistedBy.jerseyNumber}} ({{record.assistedBy.lastName}}, {{record.assistedBy.fistName}})</span>
+                        </div>
+                    </div>
+                    <div class="col-xs-6  col-sm-6 col-md-6 form-group" ng-if="record.replacedBy">
+                        <label class="col-sm-4 control-label">{{'replacedBy'| translate }}</label>
+                        <div class="col-sm-8 form-control-static">            
+                                                        
+															<span>{{record.replacedBy.displayName}} {{record.replacedBy.jerseyNumber}} ({{record.replaced.lastName}}, {{record.replaced.fistName}})</span>
+															 
+                        </div>
+                    </div>
+                    <div class="col-xs-6  col-sm-6 col-md-6 form-group" ng-if="record.time">
+                        <label class="col-sm-4 control-label">{{'Time'| translate }}</label>
+                        <div class="col-sm-8 form-control-static" >
+                            {{record.time| translate }}
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-default" ng-if="record.comment">
+                    <div class="panel-body">
+                        {{record.comment}}
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset ng-show="recordMode.isAddMode[recordType]">
+            
+
+            <div class="form-group">
+
+                <div class="col-xs-6 col-sm-6 col-md-6" ng-hide="recordType == 'substitutions' || recordType == 'comments' || recordType == 'gameComments'">
+                    <label for="team" class="col-sm-4 control-label">{{'Team'| translate }}</label>
+                    <div class="col-sm-8">
+                        <select type="text" id="team" name="team" class="form-control" data-ng-model="recordMode.newRecord[recordType].team" data-ng-change="teamSelectionChanged()" placeholder="{{'team'| translate }}">
+                            <option value="H">{{ogame.homeTeam.name}}</option>
+                            <option value="G">{{ogame.guestTeam.name}}</option>
+                        </select>
+                        <br/>
+
+                        <div data-ng-show="recordMode.validationErrors[recordType].team.length && recordMode.submitted[recordType]" class="alert alert-danger">
+                            <span ng-repeat="error in recordMode.validationErrors[recordType].team">{{error}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-6 col-md-6" ng-hide="recordType == 'comments' || recordType == 'gameComments'">
+                    <label class="col-sm-4 control-label" ng-hide="recordType == 'substitutions'">{{'player'| translate }}</label>
+                    <label class="col-sm-4 control-label" ng-if="recordType == 'substitutions'">{{'replaced'| translate }}</label>
+                    <div class="col-sm-8">
+                        <ui-select ng-model="recordMode.newRecord[recordType].player" theme="bootstrap" id="player">
+                            <ui-select-match placeholder="{{'dhSelects'|translate}}">
+                                <span ng-bind="$select.selected.displayName"></span>
+                            </ui-select-match>
+                            <ui-select-choices repeat="player in scorers | filter:$select.search"
+                                               refresh="searchTeamOrTournamentPlayers($select.search, 'scorers')"
+                                               refresh-delay="300">
+                                {{player.displayName}} {{player.jerseyNumber}} {{player.firstName }} {{player.lastName}}
+                                <br/>
+                            </ui-select-choices>
+                        </ui-select>
+                        <!--select type="text" id="player" name="player" class="form-control" data-ng-model="recordMode.newRecord[recordType].player">
+                            <option ng-repeat="player in ogameCoachDetails.players" ng-if="ogameCoachDetails" value="{{player}}">{{player.displayName}}</option>
+                            <option ng-repeat="player in ogame.htPlayers" ng-if="recordMode.newRecord[recordType].team == 'H'" value="{{player}}">{{player.displayName}}</option>
+                            <option ng-repeat="player in ogame.gtPlayers" ng-if="recordMode.newRecord[recordType].team == 'G'" value="{{player}}">{{player.displayName}}</option>
+                        </select-->
+                        <br/>
+
+                        <div data-ng-show="recordMode.validationErrors[recordType].player.length && recordMode.submitted[recordType]" class="alert alert-danger">
+                            <span ng-repeat="error in recordMode.validationErrors[recordType].player">{{error}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+					
+            <div class="form-group">
+                <div class="col-xs-6 col-sm-6 col-md-6" ng-if="recordType == 'goalRecords' || recordType == 'substitutions'">
+                    <label for="assistedBy" class="col-sm-4 control-label" ng-hide="recordType == 'substitutions'">{{'assistedBy'| translate }}</label>
+                    <label for="assistedBy" class="col-sm-4 control-label" ng-if="recordType == 'substitutions'">{{'replacedBy'| translate }}</label>
+                    <div class="col-sm-8">
+                        <ui-select ng-model="recordMode.newRecord[recordType].assistedBy" theme="bootstrap" id="assistedBy">
+                            <ui-select-match placeholder="{{'dhSelects'|translate}}">
+                                <span ng-bind="$select.selected.displayName"></span>
+                            </ui-select-match>
+                            <ui-select-choices repeat="player in assisters | filter:$select.search"
+                                               refresh="searchTeamOrTournamentPlayers($select.search, 'assisters')"
+                                               refresh-delay="300">
+															
+                                {{player.displayName}} {{player.jerseyNumber}} {{player.firstName }} {{player.lastName}} 
+                                <br/>
+                            </ui-select-choices>
+                        </ui-select>
+                        <!--select type="text" id="assistedBy" name="assistedBy" class="form-control" data-ng-model="recordMode.newRecord[recordType].assistedBy">
+                            <option ng-repeat="player in ogameCoachDetails.players" ng-if="ogameCoachDetails" value="{{player}}">{{player.displayName}}</option>
+                            <option ng-repeat="player in ogame.htPlayers" ng-if="recordMode.newRecord[recordType].team == 'H'" value="{{player}}">{{player.displayName}}</option>
+                            <option ng-repeat="player in ogame.gtPlayers" ng-if="recordMode.newRecord[recordType].team == 'G'" value="{{player}}">{{player.displayName}}</option>
+                        </select-->
+                        <br/>
+
+                        <div data-ng-show="recordMode.validationErrors[recordType].assistedBy.length && recordMode.submitted[recordType]" class="alert alert-danger">
+                            <span ng-repeat="error in recordMode.validationErrors[recordType].assistedBy">{{error}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-6 col-md-6">
+                    <label class="col-sm-4 control-label">{{'Time'| translate }}</label>
+                    <div class="col-sm-8">
+                        <input type="number" class="form-control" name="time" ng-model="recordMode.newRecord[recordType].time">
+                        <br/>
+
+                        <div data-ng-show="recordMode.validationErrors[recordType].time.length && recordMode.submitted[recordType]" class="alert alert-danger">
+                            <span ng-repeat="error in recordMode.validationErrors[recordType].time">{{error}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group" ng-if="recordType === 'comments'  || recordType == 'gameComments'">
+                <div class="col-xs-12 col-sm-12 col-md-12 form-group">
+                    <label for="comment" class="col-md-2 control-label">{{'Description' | translate }}</label>
+
+                    <div class="col-md-10">
+                        <textarea rows="6" id="comment" name="comment" class="form-control" data-ng-model="recordMode.newRecord[recordType].comment"
+                                  maxlength="4000">
+                        </textarea>
+                        <br/>
+
+                        <div data-ng-show="recordMode.validationErrors[recordType].comment.length && recordMode.submitted[recordType]" class="alert alert-danger">
+                            <span ng-repeat="error in recordMode.validationErrors[recordType].comment">{{error}}</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+					<div class="row" >
+                <hr/>
+                <div class="col-xs-8 pull-right" >
+                   
+                        <a class="btn small" data-ng-click="hideAddRecordMode(recordType)" >
+                            <i class="glyphicon glyphicon-trash" title="{{'btRemove'| translate}}"></i> {{'btRemove'| translate}}
+                        </a>
+                        <a data-ng-click="addRecord(recordType, ob)"  class="btn small">
+                            <i class="glyphicon glyphicon-ok" title="{{'btOk'| translate}}"></i> {{'btOk'| translate}}
+                        </a>
+							 
+                </div>
+
+
+            </div>
+
+
+        </fieldset>
+
+    </div>
+</div>

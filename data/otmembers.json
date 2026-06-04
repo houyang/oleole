@@ -1,0 +1,91 @@
+[{
+	"_id": {
+		"$oid": "5635a9fc9a29fbe004e20f82"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	}, 
+	"role": "player",
+	"team": {
+		"$oid": "56333d71922c11ec01091d5d"
+	},
+	"user": {
+		"$oid": "56358f829a29fbe004e20f66"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635aa3f9a29fbe004e20f83"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	}, 
+	"role": "captain",
+	"team": {
+		"$oid": "56333d71922c11ec01091d5d"
+	},
+	"user": {
+		"$oid": "56333af9922c11ec01091d5b"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635aa9b9a29fbe004e20f84"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	}, 
+	"role": "player",
+	"team": {
+		"$oid": "5635869a9a29fbe004e20f60"
+	},
+	"user": {
+		"$oid": "563596e29a29fbe004e20f69"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635ab629a29fbe004e20f85"
+	},
+	"addedBy": {
+		"$oid": "563355d0922c11ec01091d60"
+	}, 
+	"role": "captain",
+	"team": {
+		"$oid": "5635869a9a29fbe004e20f60"
+	},
+	"user": {
+		"$oid": "56339172922c11ec01091d6a"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635aba69a29fbe004e20f86"
+	},
+	"addedBy": {
+		"$oid": "56333d71922c11ec01091d5d"
+	}, 
+	"role": "player",
+	"team": {
+		"$oid": "5635869a9a29fbe004e20f60"
+	},
+	"user": {
+		"$oid": "56359bed9a29fbe004e20f6c"
+	}
+},
+{
+	"_id": {
+		"$oid": "5635abee9a29fbe004e20f87"
+	},
+	"addedBy": {
+		"$oid": "56333d71922c11ec01091d5d"
+	}, 
+	"role": "captain",
+	"team": {
+		"$oid": "56338ab1922c11ec01091d68"
+	},
+	"user": {
+		"$oid": "563389c0922c11ec01091d66"
+	}
+}]
+

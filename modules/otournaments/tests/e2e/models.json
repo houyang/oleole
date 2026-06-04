@@ -1,0 +1,95 @@
+[
+{
+    "name":"RecentSorgPosts",
+    "path":"./modules/sorgposts/tests/e2e/PageObjects/",
+    "model":"sorgpost",    
+    "link":"/sorgposts/recent",
+    "error": {"name":"error", "selectorType":"binding"},
+    "params": [
+        {"name":"title","selectorType":"binding"},
+        {"name":"description","selectorType":"binding"},
+        {"name":"sorgpost","selectorType":"repeater"}        
+    ]
+
+},
+{
+    "name":"SearchSorgPosts",
+    "path":"./modules/sorgposts/tests/e2e/PageObjects/",
+    "model":"adv",    
+    "link":"/sorgposts/search",
+    "error": {"name":"error", "selectorType":"binding"},
+    "params": [
+        {"name":"selectedCountry","selectorType":"model"},
+        {"name":"selectedState","selectorType":"model"},
+        {"name":"selectedCity","selectorType":"model"},
+        {"name":"selectedDistrict","selectorType":"model"},
+        {"name":"selectedServiceType","selectorType":"model"},
+        {"name":"timelist","selectorType":"model"},
+        {"name":"daylist","selectorType":"model"},
+        {"name":"showAdvSearch", "elementType":"checkbox"},
+        {"name":"searchBtn","selectorType":"css","elementType":"button","css":"button[type=\"submit\"]"},
+        {"name":"sorgpost","selectorType":"repeater"}
+    ]
+
+},
+{
+	"name":"CreateSorgPost",
+    "path":"./modules/sorgposts/tests/e2e/PageObjects/",
+	"model":"sorgpost",		
+	"link":"/sorgposts/create",
+    "error": {"name":"error", "selectorType":"binding"},
+    "updateLink":"/sorgposts/:sorgpostId/edit",
+	"params": [
+		{"name":"title","selectorType":"model"},
+		{"name":"startDate","selectorType":"model"},
+		{"name":"endDate","selectorType":"model"},
+		{"name":"location.country","selectorType":"model"},
+		{"name":"location.state","selectorType":"model"},
+		{"name":"location.city","selectorType":"model"},
+		{"name":"location.district","selectorType":"model"},
+        {"name":"location.streetAddress","selectorType":"model"},
+        {"name":"location.zipcode","selectorType":"model"},
+		{"name":"serviceType","selectorType":"model"},
+        {"name":"contactName","selectorType":"model"},
+		{"name":"volunteerCount","selectorType":"model"},
+        {"name":"hourCount","selectorType":"model"},
+        {"name":"aids","selectorType":"model"},
+        {"name":"donation","selectorType":"model"},
+        {"name":"prefTimes","selectorType":"model"},            
+        {"name":"description","selectorType":"model"},            
+		{"name":"submitBtn","selectorType":"css", "elementType":"button","css":"button[type=\"submit\"]"},
+        {"name":"previewBtn","selectorType":"css", "elementType":"button","css":"a[data-ng-click=\"preview()\"]"}
+        
+	]
+	
+},
+{
+    "name":"ViewSorgPost",
+    "path":"./modules/sorgposts/tests/e2e/PageObjects/",
+    "model":"sorgpost",    
+    "link":"/sorgposts/:sorgpostId/view",
+    "error": {"name":"error", "selectorType":"binding"},
+    "params": [
+            {"name":"title","selectorType":"binding"},
+            {"name":"startDate","selectorType":"binding"},
+            {"name":"endDate","selectorType":"binding"},
+            {"name":"location.country","selectorType":"binding"},
+            {"name":"location.state","selectorType":"binding"},
+            {"name":"location.city","selectorType":"binding"},
+            {"name":"location.district","selectorType":"binding"},
+            {"name":"location.streetAddress","selectorType":"binding"},
+            {"name":"location.zipcode","selectorType":"binding"},
+            {"name":"serviceType","selectorType":"binding"},
+            {"name":"contactName","selectorType":"binding"},
+            {"name":"volunteerCount","selectorType":"binding"},
+            {"name":"hourCount","selectorType":"binding"},
+            {"name":"aids","selectorType":"binding"},
+            {"name":"donation","selectorType":"binding"},
+            {"name":"prefTimes","selectorType":"binding"},
+            {"name":"description","selectorType":"binding"},            
+            {"name":"backBtn","selectorType":"css", "elementType":"button","css":"button[data-ng-click=\"unPreview()\"]"},                      
+            {"name":"saveFromPreviewBtn","selectorType":"css", "elementType":"button","css":"button[data-ng-click=\"saveFromPreview()\"]"}                       
+    ]
+
+}
+]

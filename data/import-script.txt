@@ -1,0 +1,35 @@
+mongoimport --db ole-dev --drop -c locations --file data/location-countries.json --jsonArray  --verbose
+
+mongoimport --db ole-dev --drop -c states --file data/location-states-chn.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop -c states --file data/location-states-usa.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop -c states --file data/location-states-can.json --jsonArray  --verbose
+
+
+mongoimport --db ole-dev --drop -c cities --file data/location-cities-chn.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop -c cities --file data/location-cities-usa.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop -c cities --file data/location-cities-can.json --jsonArray  --verbose
+
+mongoimport --db ole-dev --drop -c districts --file data/location-districts-chn.json --jsonArray  --verbose
+
+mongoimport --db ole-dev --drop -c locations --file data/locations.json --jsonArray  --verbose
+
+mongoimport --db ole-dev --drop -c edocs --file data/03edoc-data.json --jsonArray  --verbose
+
+mongoimport --db ole-dev --drop -c users --file data/admin-data.json --jsonArray  --verbose
+
+mongoimport --db ole-dev --drop --collection users --file data/users.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection oclubs --file data/oclubs.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection ocmembers --file data/ocmembers.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection ocoaches --file data/ocoaches.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection odivisions --file data/odivisions.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection ofields --file data/ofields.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection ogames --file data/ogames.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection oplayers --file data/oplayers.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection oreferees --file data/oreferees.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection oteams --file data/oteams.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection otmembers --file data/otmembers.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection otournamentplayers --file data/otournamentplayers.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection otournaments --file data/otournaments.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection otournamentteams --file data/otournamentteams.json --jsonArray  --verbose
+mongoimport --db ole-dev --drop --collection sponsors --file data/sponsors.json --jsonArray  --verbose
+

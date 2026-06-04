@@ -1,0 +1,60 @@
+<div class="panel panel-info">
+	<div class="panel-heading">
+		<div class="row text-center">
+			<h5>
+				<a id="profileImg" data-ui-sref="ofields.view({fieldId: ofield._id})">
+					<span class="small">
+						<img ng-src="{{ofield.imagePath.small| trusted}}" class="search-profile-image"
+								 title="{{ofield.name}}" alt="{{ofield.name}}"/>
+					</span>
+				</a>
+			</h5>
+		</div>
+	</div>
+
+	<div class="panel-body">
+		<div class="row text-center">
+			<h5>
+				<a id="profile" data-ui-sref="ofields.view({fieldId: ofield._id})">
+					{{ofield.name}}
+				</a>
+			</h5>
+		</div>
+
+		<div class="row">
+			<div class="col col-md-12">
+				<div class="list">
+				<ul class="list-group">
+
+					<li class="list-group-item">
+						{{'lFieldLength'| translate}}:
+						<span data-ng-bind="ofield.length"></span>
+					</li> 
+					<li class="list-group-item">
+						{{'lFieldWidth'| translate}}:
+						<span data-ng-bind="ofield.width"></span>
+					</li>  
+					<li class="list-group-item">
+						{{'lGrassType'| translate}}:
+						 {{'vGrassType' + ofield.grassType | translate}}   
+					</li> 
+					 <li class="list-group-item"> 
+							<span class="glyphicon glyphicon-map-marker"></span>  
+							<span class="badge badgeLink">
+								<a ng-href="{{ofield.address |mapUrl}}" target="map" >
+								<span class="">
+										{{ofield.address.state.state| translate}} {{ofield.address.city.city| translate}} 
+										 
+									</span>
+								</a>
+							</span> 
+					</li>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col col-md-6">
+
+			</div>
+		</div>
+	</div>
+</div>

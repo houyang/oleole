@@ -1,0 +1,62 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <div class="row" >
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <div class="row">
+                    
+                    <div class="col-xs-8 col-sm-8 col-md-8">
+                        
+													<a ui-sref="oplayers.viewbyUserId({userId: tournamentPlayer.user })">{{$index + 1}}.
+                            <img alt="{{tournamentPlayer.displayName}}" title="{{tournamentPlayer.displayName}}" class="header-profile-image" width="48" height="48" ng-src="{{tournamentPlayer.imagePath.small}}"/>
+                          </a>
+													
+													<a ui-sref="oplayers.viewbyUserId({userId: tournamentPlayer.user})"> {{tournamentPlayer.displayName }} </a>
+														<span class="badge badge-info">{{tournamentPlayer.jerseyNumber}}</span>
+                            <span class="label label-primary" ng-if="tournamentPlayer.isGuest">{{'guest_player' | translate}}</span>
+														 
+                    </div>
+                    <div class="col-xs-4 col-sm-4 col-md-4"> 
+											<span><a ui-sref="oteams.view({teamId:tournamentPlayer.team._id})">{{tournamentPlayer.team.name}}</span></a>
+											  
+                    </div>
+                </div>
+            </div>
+
+        </div>
+		</div>
+
+
+	<div class="panel-body">  
+				<div class="row" >
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <div class="row"> 
+									<div class="col-xs-6 col-sm-4 col-md-4"> 
+													<div > 
+														<!--span>{{'Division'|translate }}:</span-->
+														<a data-ui-sref="odivisions.profile({divisionId: tournamentPlayer.division._id})">{{tournamentPlayer.division.title}}</a>
+														  
+													</div>
+                             
+                  </div>
+                  <div class="col-xs-6 col-sm-4 col-md-4"> 
+													<div> 
+														<span class="badge">{{statuses[tournamentPlayer.status]| translate}}</span>
+													</div> 
+									</div>
+									<div class="col-xs-6 col-sm-4 col-md-4"> 
+													<div > 
+														<!--span>{{'lSignUpDate'|translate }}: </span--><span>{{tournamentPlayer.updatedDate | date: 'yyyy-MM-dd': 'UTC'}}</span>
+													</div>
+                             
+                  </div>
+									
+									 
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+		
+
+  

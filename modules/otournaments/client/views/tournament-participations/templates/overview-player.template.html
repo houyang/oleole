@@ -1,0 +1,96 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <div class="row" >
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <div class="row">
+                    <div class="col-xs-3 col-sm-1 col-md-1">
+                        <a ui-sref="oplayers.viewbyUserId({userId: tournamentPlayer.user._id})">
+                            <img alt="{{tournamentPlayer.displayName}}" title="{{tournamentPlayer.displayName}}" class="header-profile-image" width="48" height="48" ng-src="{{tournamentPlayer.imagePath.small}}"/>
+                        </a>
+											
+                    </div>
+                    <div class="col-xs-6 col-sm-8 col-md-8"> 
+                        <div class="row">
+                            <a ui-sref="oplayers.viewbyUserId({userId: tournamentPlayer.user._id})">{{$index + 1}}. {{tournamentPlayer.displayName }} </a>
+                            <span class="label label-primary" ng-if="tournamentPlayer.isGuest">{{'guest_player' | translate}}</span>
+														 
+																<span ng-if="tournamentPlayer.firstName ||tournamentPlayer.lastName">  ({{tournamentPlayer.lastName}}, {{tournamentPlayer.firstName}})</span>
+												 
+                        </div>
+                    </div>
+                    <div class="col-xs-3 col-sm-3 col-md-3"> 
+											{{'jerseynumber'|translate}}: <span class="badge">{{tournamentPlayer.jerseyNumber}}</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+		</div>
+
+
+	<div class="panel-body"> 
+				<div class="row" >
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <div class="row"> 
+                    <div class="col-xs-6 col-sm-4 col-md-3" ng-if="playerCardOption.showDob">
+											{{"lMOB"|translate}}:   {{tournamentPlayer.birthday|date: 'yyyy-MM'}} 
+                    </div>
+										<div class="col-xs-6 col-sm-4 col-md-3" ng-if="playerCardOption.showID">
+											{{"Gender"|translate}}: 
+											<span  class="label-warning" ng-if="!validateGender(tournamentPlayer)"> {{tournamentPlayer.gender|translate}}</span>
+											<span  ng-if="validateGender(tournamentPlayer)"> {{tournamentPlayer.gender|translate}}</span>
+                    </div>
+                    <div class="col-xs-6 col-sm-4 col-md-3" ng-if="playerCardOption.showID">
+											<span ng-show="tournamentPlayer.idType">{{'vIdType' + tournamentPlayer.idType|translate}}: ****{{tournamentPlayer.idLast}} </span>
+                    </div>
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+					    <span class="label label-warning" ng-if="!validateMinDOB(tournamentPlayer)">{{'overage' | translate}}</span>
+                        <span class="label label-warning" ng-if="!validateMaxDOB(tournamentPlayer)">{{'underage' | translate}}</span>
+                    </div>
+                </div>
+								 
+            </div>
+
+        </div>
+				<div class="row" >
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <div class="row"> 
+									<div class="col-xs-3 col-sm-3 col-md-3"> 
+													<div > 
+														<span>{{'lSignUpDate'|translate }}: {{tournamentPlayer.updatedDate | date: 'yyyy-MM-dd': 'UTC'}}</span>
+													</div>
+                             
+                  </div>
+                  <div class="col-xs-3 col-sm-3 col-md-3"> 
+													<div> 
+														{{"Status"|translate}}: <span class="badge">{{statuses[tournamentPlayer.status]| translate}}</span>
+													</div> 
+								  </div>
+									
+									
+                    <div class="col-xs-6 col-sm-6 col-md-6" ng-if="authentication.isManager() || authentication.isDirector()">
+											
+											<span class=" pull-right">
+                        <!-- a class="btn btn-sm" ng-click="setCaptain(tournamentPlayer.player._id, $index)" ng-if="tournamentPlayer.role == 'player'">
+													<span class="glyphicon glyphicon-add-sign"> {{'btSetCaptain' | translate}}</span>
+                        </a>
+                        <a class="btn btn-sm" ng-click="removeCaptain(tournamentPlayer.player._id, $index)" ng-if="tournamentPlayer.role == 'captain'">
+													<span class="glyphicon glyphicon-remove-sign">{{'btRemoveCaptain' | translate}}</span>
+                        </a-->
+                        <a class="btn btn-sm" ng-click="removePlayer(tournamentPlayer._id)">
+                            <span class="glyphicon glyphicon-remove-sign"> {{'btRemove'|translate}}</span>
+                        </a>
+                        <a class="btn btn-sm" ui-sref="tournamentParticipation.editPlayer({tournamentParticipationId: tournamentParticipation._id, tournamentPlayerId: tournamentPlayer._id})">
+                            <span class="glyphicon glyphicon-edit-sign"> {{'btEdit'|translate}}</span>
+                        </a>
+											</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+		
+
+  

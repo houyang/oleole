@@ -1,0 +1,40 @@
+<div class="row">
+    <div class="input-group  pull-right">
+        <span  data-ng-show="authentication.user && otournament.isGranted">
+					 
+            <a class="btn btn-sm"  data-ui-sref="otournaments.edit({tournamentId: otournament._id})">
+                <span class="glyphicon glyphicon-edit"> {{"btEdit" | translate}}</span>
+            </a>
+					
+            <!-- a class="btn btn-sm" data-ng-show="authentication.user && otournament.isGranted" data-ng-href="/photos/create?type=otournament&id={{otournament._id}}" >
+                <span class="glyphicon glyphicon-camera"> {{"btImage" | translate}}</span>
+            </a--> 
+            <a class="btn btn-sm"  data-ng-click="remove(otournament, $index)">
+                <span class="glyphicon glyphicon-trash" > {{"btRemove" | translate}}</span>
+            </a>
+						 <a class="btn btn-sm"  data-ui-sref="sponsors.mymanaged" >
+                <span class="glyphicon glyphicon-header"> {{"btSponsor" | translate}}</span>
+            </a>  
+            <a class="btn btn-sm" data-ui-sref="otournaments.managedDivisions({tournamentId: otournament._id})">
+                <span class="glyphicon glyphicon-list"> {{"Divisions" | translate}}</span>
+            </a>
+ 
+						<a class="btn btn-sm" data-ui-sref="otournaments.managedDocs({tournamentId: otournament._id})">
+							<span class="glyphicon glyphicon-link"> {{"btInformation" | translate}}</span>
+            </a>
+					 
+					  <a class="btn btn-sm" data-ui-sref="otournaments.managedGames({tournamentId: otournament._id})">
+							<span class="glyphicon glyphicon-record"> {{"Games" | translate}}</span>
+            </a>
+					
+					  <a class="btn btn-sm" data-ui-sref="otournaments.managedTeams({tournamentId: otournament._id})">
+							<span class="glyphicon glyphicon-subscript"> {{"Teams" | translate}}</span>
+            </a>
+					 
+						<a class="btn btn-sm" data-ui-sref="otournaments.managedReferees({tournamentId: otournament._id})">
+							<span class="glyphicon glyphicon-flag"> {{"Referees" | translate}}</span>
+            </a>
+						
+        </span>  
+    </div>
+</div>

@@ -1,0 +1,13 @@
+<section data-ng-controller="OtournamentTeamController" data-ng-init="initInsuranceAccept()">
+    <div class="row">
+        <div class="alert alert-success" role="alert">
+            {{'accept_tournament_insurance' | translate}}
+        </div>
+    </div>
+    <div class="row  text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div>
+    <div class="row">
+        <a class="btn btn-success" ng-click="acceptInsurance()">{{'acceptInsurance' | translate}}</a>
+    </div>
+</section>

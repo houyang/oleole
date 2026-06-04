@@ -1,0 +1,122 @@
+<section class="content" data-ng-controller="ReviewsController" data-ng-init="loadReview()">
+    <div ng-include src="'modules/reviews/views/templates/update-delete.template.html'">
+    </div>
+    <div data-ng-show = "isPreview" class="alert alert-warning">
+        <span><b>{{'Preview' | translate}}</b>:&nbsp;</span>
+        <button class="btn btn-primary" data-ng-click = "unPreview()">{{'Back' | translate}}</button>
+        <button class="btn btn-primary" data-ng-click = "saveFromPreview()">{{'Save' | translate}}</button>     
+    </div>   
+    <div class="page-header col-md-12">
+        <h4 class="">{{'Review' | translate }}: {{review.title}} </h4>
+        <p>Score: <span class="badge">{{review.score}}</span> <div ng-if="true" ng-init="score = review.score" ng-include="'modules/reviews/views/templates/rating-review.template.html'"></div> </p> 
+    </div>             
+         
+              <div class="form-group">
+                <div data-ng-show="review.vteam" class="col-md-12">
+                    <label class="col-md-2 control-label">{{'Volunteer Team' | translate }}</label>
+                    <div class="col-md-8 input-group">
+                        <p class="form-control-static"> {{review.vteam.name || vteam.name}}  <p/>
+                    </div>
+                </div>
+                <div data-ng-show="review.sorg" class="col-md-12">
+                    <label class="col-md-2 control-label">{{'Organization' | translate }}</label>
+                    <div class="col-md-8">
+                         <p class="form-control-static"> {{review.sorg.name || sorg.name}} <p/>
+                    </div>
+                </div>      
+            </div>          
+            <div class="form-group">
+                <div data-ng-show="review.volunteer" class="col-md-6">
+                    <label class="col-md-4 control-label">{{'Volunteer' | translate }}</label>
+                    <div class="col-md-8 input-group">
+                         <p class="form-control-static"> {{review.volunteerUser.displayName || volunteer.user.displayName}} <p/>
+                     
+                    </div>
+                </div>
+                <div data-ng-show="review.senior" class="col-md-6">
+                    <label class="col-md-4 control-label">{{'Senior' | translate }}</label>
+                    <div class="col-md-8 input-group">
+                         <p class="form-control-static"> {{review.seniorUser.displayName || senior.user.displayName}} <p/>
+                    </div>
+                </div>      
+            </div>
+            <div data-ng-show="review.vservice" class="form-group">
+                <div class="col-sm-6 col-md-6">
+                    <label class="review-xs-center col-xs-12 col-sm-12 col-md-3 control-label">{{'tr_service_title' | translate }}</label>
+                    <div class="review-xs-center col-xs-12 col-sm-12 col-md-9 input-group">
+                         <p class="form-control-static"> {{review.vservice.title || vservice.title}} <p/>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-6">
+                    <label class="review-xs-center col-xs-12 col-sm-12 col-md-3 control-label">{{'tr_service_date' | translate }}</label>
+                    <div class="review-xs-center col-xs-12 col-sm-12 col-md-9 input-group">
+                         <p class="form-control-static"> {{review.vservice.startDate || vservice.startDate | date:'shortDate'}} - {{review.vservice.endDate ||  vservice.endDate | date:'shortDate'}} <p/>
+                    </div>
+                </div>      
+            </div>           
+             <div class="form-group" ng-hide ="reviewType ===  'senior' || reviewType ===  'sorg' ">
+                <div class="col-xs-6 col-sm-6 col-md-6">
+                    <label class="review-xs-center col-xs-12 col-sm-4 col-md-3 control-label">{{'tr_qualityScore' | translate }}</label>
+                    <div class="review-xs-center col-xs-12 col-sm-8 col-md-9 input-group">
+                    	<div ng-if="true" ng-init="score = review.qualityScore" ng-include="'modules/reviews/views/templates/rating-review.template.html'"></div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-6 col-md-6">
+                    <label class="review-xs-center col-xs-12 col-sm-4 col-md-3 control-label">{{'tr_skillScore' | translate }}</label>
+                    <div class="review-xs-center col-xs-12 col-sm-8 col-md-9 input-group">  
+                        <div ng-if="true" ng-init="score = review.skillScore" ng-include="'modules/reviews/views/templates/rating-review.template.html'"></div>  
+                    </div>
+                </div>      
+            </div> 
+            <div class="form-group" ng-hide ="reviewType ===  'senior' || reviewType ===  'sorg' ">
+                <div class="col-xs-6 col-sm-6 col-md-6">
+                    <label class="review-xs-center col-xs-12 col-sm-4 col-md-3 control-label">{{'tr_attitudeScore' | translate }}</label>
+                    <div class="review-xs-center col-xs-12 col-sm-8 col-md-9 input-group">  
+                        <div ng-if="true" ng-init="score = review.attitudeScore" ng-include="'modules/reviews/views/templates/rating-review.template.html'"> </div>  
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-6 col-md-6">
+                    <label class="review-xs-center col-xs-12 col-sm-4 col-md-3 control-label">{{'tr_timeScore' | translate }}</label>
+                    <div class="review-xs-center col-xs-12 col-sm-8 col-md-9 input-group">                    
+                       
+                        <div ng-if="true" ng-init="score = review.timeScore" ng-include="'modules/reviews/views/templates/rating-review.template.html'"> </div>  
+                    </div>
+                </div>      
+            </div>        
+           <br>
+             <div class="form-group" ng-hide ="reviewType ===  'senior' || reviewType ===  'sorg' "> 
+                <div class="col-md-6">   
+                    <label class="col-md-3 control-label">{{'tr_review_pros' | translate }}</label>   
+                    <p class="form-control-static"> {{review.pros}} <p/>
+                </div>
+            </div>    
+             <div class="form-group" ng-hide ="reviewType ===  'senior' || reviewType ===  'sorg' ">  
+                <div class="col-md-6">  
+                    <label class="col-md-3 control-label">{{'tr_review_cons' | translate }}</label>
+                    <div class="form-control-static"> {{review.cons}} </div>
+                </div>
+            </div>                                        
+             <div class="form-group">   
+                <div class="col-md-12"> 
+                    <label class="col-md-12 control-label">{{'tr_review_details' | translate }}</label>
+                    <div class="form-control-static"> {{review.feedback}} </div>  
+                </div>
+            </div>     
+            <div class="form-group">
+                <div class="col-xs-6 col-sm-6 col-md-6">
+                    <label class="review-xs-center col-xs-12 col-sm-4 col-md-3 control-label">{{'tr_reviewer' | translate }}</label>
+                    <div class="review-xs-center col-xs-12 col-sm-8 col-md-9 input-group">
+                            <img height="48" width="48" src="{{review.reviewer.imagePath.small || authentication.user.imagePath.small}}" alt="{{'tr_reviewer' | translate }}" title="{{review.reviewer.username}}"/>
+                            &nbsp;
+                         <span class="form-control-static"> {{review.reviewer.displayName || authentication.user.displayName}} </span>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-6 col-md-6">
+                    <label class="review-xs-center col-xs-12 col-sm-4 col-md-3 control-label">{{'tr_review_date' | translate }}</label>
+                    <div class="review-xs-center col-xs-12 col-sm-8 col-md-9 input-group">
+                         <p class="form-control-static"> {{review.createdDate || currentDate | date:'shortDate' }}   <p/>
+                    </div>
+                </div>      
+            </div>                          
+
+</section>

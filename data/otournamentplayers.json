@@ -1,0 +1,100 @@
+[{
+	"_id": {
+		"$oid": "5635909b9a29fbe004e20f68"
+	},
+	"addedBy": {
+		"$oid": "56333c9d922c11ec01091d5c"
+	}, 
+	"team": {
+		"$oid": "56333d71922c11ec01091d5d"
+	},
+	"tournament": {
+		"$oid": "5633571a922c11ec01091d62"
+	},
+	"user": {
+		"$oid": "56358f829a29fbe004e20f66"
+	}, 
+	"displayName": "Christian Benteke",
+    "email": "benteke@gmail.com",
+    "firstName": "Christian",
+    "imagePath": {
+      "large": "modules/users/img/default/256/b.png",
+      "medium": "modules/users/img/default/128/b.png",
+      "small": "modules/users/img/default/48/b.png"
+    },
+    "lastName": "benteke",
+		"birthday": {
+      "$date": "1974-10-01T00:00:00.000Z"
+    },
+		"gender":  "male", 
+    "idLast":"2g",
+		"jerseyNumber":10,
+		"status":"C"
+},
+{
+	"_id": {
+		"$oid": "5635999f9a29fbe004e20f6b"
+	},
+	"addedBy": {
+		"$oid": "56339259922c11ec01091d6b"
+	}, 
+	"team": {
+		"$oid": "5635869a9a29fbe004e20f60"
+	},
+	"tournament": {
+		"$oid": "5633571a922c11ec01091d62"
+	},
+	"user": {
+		"$oid": "563596e29a29fbe004e20f69"
+	},
+	"displayName": "Juan Mata",
+    "email": "mata@gmail.com",
+    "firstName": "Juan",
+    "imagePath": {
+      "large": "modules/users/img/default/256/m.png",
+      "medium": "modules/users/img/default/128/m.png",
+      "small": "modules/users/img/default/48/m.png"
+    },
+    "lastName": "Mata",
+		"birthday": {
+      "$date": "1973-05-01T00:00:00.000Z"
+    },
+		"gender":  "male", 
+    "idLast":"78",
+		"jerseyNumber":7,
+		"status":"A"
+},
+{
+	"_id": {
+		"$oid": "56359ca09a29fbe004e20f6e"
+	},
+	"addedBy": {
+		"$oid": "56333c9d922c11ec01091d5c"
+	}, 
+	"team": {
+		"$oid": "56333d71922c11ec01091d5d"
+	},
+	"tournament": {
+		"$oid": "5633571a922c11ec01091d62"
+	},
+	"user": {
+		"$oid": "56359bed9a29fbe004e20f6c"
+	},
+	 "displayName": "Philippe Coutinho",
+    "email": "coutinho@gmail.com",
+    "firstName": "Philippe",
+    "imagePath": {
+      "large": "modules/users/img/default/256/c.png",
+      "medium": "modules/users/img/default/128/c.png",
+      "small": "modules/users/img/default/48/c.png"
+    },
+    "lastName": "Coutinho",	
+		"birthday": {
+      "$date": "1983-05-01T00:00:00.000Z"
+    },
+		"gender":  "male", 
+    "idLast":"kl",
+		"jerseyNumber":5,
+		"status":"D"
+}]
+

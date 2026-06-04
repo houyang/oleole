@@ -1,0 +1,111 @@
+<div class="page-header">
+	<div class="row text-center">
+
+		<h3>{{otournament.title}}
+			<span class="col-xs-4 col-sm-2 col-md-2 text-center pull-right">
+				<span class="small">
+					<img src="{{qrCodePath}}" alt="QR Code"/>
+				</span>
+			</span>
+		</h3>
+	</div>
+
+</div>
+
+<div class="row text-center">
+
+	<div class="text-center " data-ng-include="'modules/otournaments/views/templates/otournament-footer.template.html'"></div>	
+</div>
+<div class="row" ng-if="otournament.coverImageLink">
+	<hr>
+	<carousel interval="3000">
+		<slide  active="slide.active" >
+			<img ng-src="{{otournament.coverImageLink}}" class="img-responsive" style="margin:auto; width: 90%; height: 100%">
+
+			<div class="carousel-caption">
+				<h3 class="pull-left">{{otournament.title}}</h3>
+
+				<p>{{otournament.startDate| date:'MM/dd'}} -  {{otournament.endDate| date:'MM/dd/yyyy'}}</p> <br>
+
+				<p>  	{{otournament.location.state.state| translate}} {{otournament.location.city.city| translate}}
+				</p>
+
+			</div>
+		</slide>
+	</carousel>
+
+	<hr>
+</div>	
+<div class="row well" ng-if="otournament.description">
+	<span class="small" data-ng-bind-html="otournament.description"></span>  
+</div>  
+<div class="row">
+	<div class="col-xs-12 col-sm-4 col-md-4 text-center">
+		<div class="row">
+			<img src="{{otournament.imagePath.large||'img/tournaments/tournament_a192.jpg'}}" class="large-profile-image" alt=""/>
+		</div>
+		<div class="row text-center" ng-show ="otournament.agreementLink">
+			<span class="text-center">
+				<a ng-href="{{otournament.agreementLink}}" target="terms" >
+					{{'lAgreementLink'| translate}} 
+				</a>
+			</span> 
+		</div>  
+	</div>
+	<div class="col-xs-12 col-sm-4 col-md-4">
+		<div data-ng-include="'modules/otournaments/views/templates/info-otournament.template.html'"></div>
+	</div>
+	<div class="col-xs-12 col-sm-4 col-md-4">
+		<div data-ng-include="'modules/otournaments/views/templates/statistics-otournament.template.html'"></div>
+	</div>
+</div>
+
+<div class="row well">
+
+	<div class="col-xs-12 col-sm-6 col-md-6" ng-show="otournament.organizer" >  
+		<span class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lOrganizer'| translate}}</span>
+
+		<div class="col-xs-8 col-sm-8 col-md-8">
+			<span  ng-show="!otournament.organizerUrl">{{otournament.organizer}} </span>
+			<a  ng-show="otournament.organizerUrl" target="organizer" ng-href="{{otournament.organizerUrl}}">{{otournament.organizer}} </a>
+		</div> 
+	</div>
+	<div class="col-xs-12 col-sm-6 col-md-6" ng-show="otournament.contactName" >  
+		<span class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lContactName'| translate}}</span>
+
+		<div class="col-xs-8 col-sm-8 col-md-8">
+			{{otournament.contactName}}
+		</div> 
+	</div> 
+
+	<div class="col-xs-12 col-sm-6 col-md-6" ng-show="otournament.phone" >  
+		<span class="col-xs-4 col-sm-4 col-md-4 control-label">{{'Phone'| translate}}</span>
+
+		<div class="col-xs-8 col-sm-8 col-md-8">
+			{{otournament.phone}}
+		</div> 
+	</div>
+	<div class="col-xs-12 col-sm-6 col-md-6" ng-show="otournament.email" >  
+		<span class="col-xs-4 col-sm-4 col-md-4 control-label">{{'Email'| translate}}</span>
+
+		<div class="col-xs-8 col-sm-8 col-md-8">
+			{{otournament.email}}
+		</div> 
+	</div> 
+
+	<div class="col-xs-12 col-sm-6 col-md-6" ng-show="otournament.website" >  
+		<span class="col-xs-4 col-sm-4 col-md-4 control-label">{{'Website'| translate}}</span>
+		<div class="col-xs-8 col-sm-8 col-md-8">
+			<a ng-href="{{otournament.website}}" target="tournament">{{otournament.website}}</a>
+		</div>
+	</div>
+	<div class="col-xs-12 col-sm-6 col-md-6" ng-show="otournament.socialAccounts && otournament.socialAccounts.length > 0" >  
+		<span class="col-xs-4 col-sm-4 col-md-4 control-label">{{'lSocialAccount'| translate}}</span>
+
+		<div class="col-xs-8 col-sm-8 col-md-8"> 
+			<span ng-repeat="sa in otournament.socialAccounts">
+				<a ng-href="{{sa}}" target="tournament">{{sa}}</a>
+			<span>  
+		</div> 
+	</div>
+</div> 

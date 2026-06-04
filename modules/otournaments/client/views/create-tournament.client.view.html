@@ -1,0 +1,37 @@
+<section data-ng-controller="OtournamentsController" data-ng-init="newTournament()">
+    <!-- div class="page-header">
+        <h4>{{"hAddTournaments"| translate}}</h4>
+    </div-->
+	 
+		<div class="row">
+        <ol class="breadcrumb">
+            <li><a data-ui-sref="otournaments.managedTournaments">{{'hTournamentsManaged' | translate}}</a></li>
+           
+						<li class="active">{{'hAddTournaments' | translate}}</li>
+        </ol>  
+    </div> 
+		
+		<alert type="warning" ng-hide="authentication.isDirector()">{{'iTournameDirectorRoleRequired'|translate}}
+			<a type="button" class="btn btn-primary" ui-sref="settings.roles">{{'btEnableRole' | translate}}</a>
+		</alert>
+		 
+    <form name="otournamentForm" data-ng-submit="create()" class="form-horizontal" role="form">
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <div ng-include src="'modules/otournaments/views/templates/otournament-edit.template.html'">
+            </div>
+
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 text-center center-block">
+                    <button data-ng-disabled="otournamentForm.$invalid || !authentication.user || !authentication.isDirector()" type="submit" class="btn btn-large btn-primary"
+                            tabindex=101>
+                        {{'btAdd' | translate}}
+                    </button>
+                    
+                    <a class="btn btn-default" type="button" ng-click="cancel();">
+                        {{'btCancel' | translate }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>

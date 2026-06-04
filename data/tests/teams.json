@@ -1,0 +1,32 @@
+{
+    "test_team1": {
+        "code": "test_team1",
+        "shortName": "tt1",
+        "name": "Test Team1"
+    },
+    "test_team2": {
+        "code": "test_team2",
+        "shortName": "tt2",
+        "name": "Test Team2"
+    },
+    "test_team3": {
+        "code": "test_team3",
+        "shortName": "tt3",
+        "name": "Test Team3"
+    },
+    "test_team4": {
+        "code": "test_team4",
+        "shortName": "tt4",
+        "name": "Test Team4"
+    },
+    "test_team5": {
+        "code": "test_team5",
+        "shortName": "tt5",
+        "name": "Test Team5"
+    },
+    "test_team6": {
+        "code": "test_team6",
+        "shortName": "tt6",
+        "name": "Test Team6"
+    }
+}

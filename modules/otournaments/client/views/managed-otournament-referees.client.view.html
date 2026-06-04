@@ -1,0 +1,114 @@
+<section data-ng-controller="OtournamentsController" ng-init="initManageReferees()">
+   
+	  <div class="row">
+        <ol class="breadcrumb">
+            <li><a data-ui-sref="otournaments.managedTournaments">{{'hTournamentsManaged' | translate}}</a></li>
+            <li><a data-ui-sref="otournaments.edit({tournamentId: otournament._id})">{{otournament.title}}</a></li>
+            <li class="active">{{'hTournamentReferees' | translate}}</li>
+        </ol>
+    </div> 
+   
+  <!-- div class="page-header">
+        <h4>{{'hTournamentReferees' | translate}} </h4>
+    </div -->
+	
+	<div class="row  text-center">
+		<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	</div> 
+    <div class="row text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-8">
+            <h5>
+                {{'lFoundReferees' |translate}} &nbsp;<span class="badge badge-default">{{otournament.referees.length}}</span>
+            </h5>
+
+        </div>
+        <div  class="input-group  pull-right">
+			<div class="col-xs-11 col-sm-11 col-md-11" data-ng-show="isTournamentDirector(otournament)">
+				<a class="btn btn-sm" data-ng-click="isAddClicked = true;">
+					<span class="glyphicon glyphicon-plus" > {{"btAdd"| translate}}</span>
+				</a>
+
+			</div> 
+			<div class="col-xs-1 col-sm-1 col-md-1"> </div>
+			</div>
+    </div>
+		<div class="col-xs-12 col-sm-12 col-md-12" data-ng-show="isAddClicked">
+			<div class="row" >
+				<div class="col-xs-12 col-sm-6 col-md-6 text-center">
+                    <ui-select ng-model="newReferee" theme="bootstrap" id="newReferee" data-on-select="addReferee($item)">
+                        <ui-select-match placeholder="{{'dhSelects'|translate}}">
+                            {{$select.selected.displayName}}
+                            ({{$select.selected.username}})
+
+                        </ui-select-match>
+                        <ui-select-choices repeat="referee in referees | filter:$select.search"
+                                           refresh="searchReferees($select.search)"
+                                           refresh-delay="300">
+                            <small>
+                                <b>{{referee.displayName}}</b>
+                                ({{referee.username}})
+                            </small>
+                            <br/>
+                        </ui-select-choices>
+                    </ui-select>
+				</div>
+				 
+				<div class="col-xs-12 col-sm-3 col-md-3 text-center">
+					 <!--a class="btn btn-sm"  data-ng-click="addReferee(newReferee)">
+                <span class="glyphicon glyphicon-ok-sign" > {{"btOk" | translate}}</span>
+          </a-->
+					<a class="btn btn-sm"  data-ng-click="isAddClicked = false;">
+                <span class="glyphicon glyphicon-trash" > {{"btRemove" | translate}}</span>
+            </a>
+				</div>
+			</div>
+    </div>
+	
+    <div class="col-xs-12 col-sm-12 col-md-12" data-ng-repeat="referee in otournament.referees">
+			<div class="row" >
+				<div class="col-xs-12 col-sm-6 col-md-6">
+					<a id="profileImg"  ng-href="/oreferees/{{oreferee._id}}" >
+						<span class="small">
+							<img ng-src="{{referee.imagePath.small| trusted}}" class="list-profile-image" alt="{{referee.displayName}}"/>
+						</span>
+					</a> 
+					<a  ng-href="/oreferees/{{referee._id}}" >
+							{{referee.displayName}}
+					</a> 
+				</div>
+				<div class="col-xs-12 col-sm-3 col-md-3 text-center">
+				 
+					<span class="glyphicon glyphicon-certificate"></span>
+					<span class="badge">{{referee.licenses}}</span>
+
+				</div>
+				<div class="col-xs-12 col-sm-3 col-md-3 text-center">
+					 <a class="btn btn-sm"  data-ng-click="removeReferee($index)">
+                <span class="glyphicon glyphicon-trash" > {{"btRemove" | translate}}</span>
+            </a>
+				</div>
+			</div>
+    </div>
+
+    <div data-ng-show="oreferees.length === 0">
+        <div class="alert alert-info"><h5>{{'no_oreferee_found' |translate}}</h5></div>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-8">
+
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-4">
+            <pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+        </div>
+    </div> 
+	 
+	<hr>
+		<div class="row" ng-show="sponsors">
+				<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+				</div>
+		</div>
+</section>

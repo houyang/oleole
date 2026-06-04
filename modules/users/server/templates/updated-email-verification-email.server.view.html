@@ -1,0 +1,15 @@
+<html>
+    <head>
+    </head>
+    <body>
+        <p>{{'hello' | translate(language)}} {{user.displayName}},</p>
+        <p>
+           You have updated your E-mail address.
+        </p>
+        <p>Please visit this url to verify your E-mail address:</p>
+        <p><a href="{{url}}">{{url}}</a></p>
+        <br>
+        <br>
+        <p>{{"support_team" | translate(language, {appName: appName})}}</p>
+    </body>
+</html>

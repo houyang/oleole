@@ -1,0 +1,45 @@
+ 
+<div class="row">
+	<div class="col-xs-12 col-sm-12 col-md-12">
+		<div class="input-group pull-right">
+			<!--a class="btn btn-sm"  ui-sref="oplayers.viewbyUserId({userId: member._id})/reviews">
+				<span class="glyphicon glyphicon-send" > {{"btReviews" | translate}}</span>
+			</a--> 
+			<a class="btn btn-sm" data-ng-show="listPage" ng-href="oplayers.viewbyUserId({userId: member._id})">
+				<span class="glyphicon glyphicon-zoom-in" > {{"btDetails" | translate}}</span>
+			</a> 
+			<a class="btn btn-sm" data-ng-hide="authentication.user._id === member.user._id" ng-href="/messages/create?type=user&to={{member.user._id}}" ><span class="glyphicon glyphicon-envelope" > {{"btContact" | translate}}</span></a>
+            <span data-ng-show="member.role === 'oplayer' && member.oplayer">
+               <a class="btn btn-sm" ng-href="/oplayers/{{member.oplayer._id}}/vservices">
+                   <span class="glyphicon glyphicon-compressed" > {{"bt_services" | translate}}</span>
+               </a>
+                <a class="btn btn-sm"  ng-href="/oplayers/{{member.oplayer._id}}/reviews">
+                    <span class="glyphicon glyphicon-send" > {{"bt_reviews" | translate}}</span>
+                </a>
+                <a class="btn btn-sm" data-ng-show="listPage" ng-href="/oplayers/{{member.oplayer._id}}">
+                    <span class="glyphicon glyphicon-zoom-in" > {{"bt_details" | translate}}</span>
+                </a>
+            </span>
+ 
+            <span data-ng-show="isTeamManager">
+                <a class="btn btn-sm" data-ng-click="remove(member)" ng-show="member.status === OtmemberConstants.STATUS_ACTIVE" >
+                    '<span class="glyphicon glyphicon-log-out"></span> 
+                    {{'bt_remove' | translate}}</a>
+                <a class="btn btn-sm" data-ng-click="inviteMember(member.user)" ng-show="member.status === OtmemberConstants.STATUS_DEACTIVE" >
+                    <span class="glyphicon glyphicon-log-in"></span> {{'bt_invite' | translate}}
+                </a>
+                <!--a data-ng-hide="member.user._id === member.vteam.createdBy" class="btn btn-sm" data-ng-click="leaveVteam(member)" >
+                    <span class="glyphicon glyphicon-trash"></span>{{'bt_leave_team' | translate}}</a-->
+                <a class="btn btn-sm" data-ng-show="member.status === OtmemberConstants.STATUS_APPLIED" data-ng-click="approve(member, $index)"  title="{{'btApprove' | translate}}">
+                    <span class="glyphicon glyphicon-saved"></span> 
+                    {{'bt_approve' | translate}}
+                </a>
+                <a class="btn btn-sm" data-ng-show="member.status === OtmemberConstants.STATUS_APPLIED" data-ng-click="remove(member)"  title="{{'btReject' | translate}}">
+                    <span class="glyphicon glyphicon-saved"></span>
+                    {{'bt_reject' | translate}}
+                </a>
+            </span>
+        </div>
+
+    </div>
+</div>

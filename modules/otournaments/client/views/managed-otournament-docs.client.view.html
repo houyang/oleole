@@ -1,0 +1,70 @@
+<section data-ng-controller="OtournamentsController" data-ng-init="managededocsByTournament()">
+     <div class="row">
+        <ol class="breadcrumb">
+            <li><a data-ui-sref="otournaments.managedTournaments">{{'hTournamentsManaged' | translate}}</a></li>
+            <li><a data-ui-sref="otournaments.edit({tournamentId: otournament._id})">{{otournament.title}}</a></li>
+            <li class="active">{{'hTournamenDocsManagement' | translate}}</li>
+        </ol>
+    </div> 	 
+		<div class="page-header"> 
+						<h4>{{"hTournamenDocsManagement" | translate}}</h4> 
+    </div>
+
+		<div class="row  text-center">
+			<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+		</div>
+    <form role="form" data-ng-submit="managededocsByTournament()" novalidate>
+       
+        <div ng-include src="'modules/core/views/templates/search-box-only.template.html'">
+        </div>
+       
+    </form>
+
+     <div class="row">
+			 <div class=" col-xs-8 col-sm-8 col-md-9 ">
+				<h5>
+					{{'lMatchedDocCount'| translate }}: &nbsp; <span class="badge badge-default">{{pagination.totalItems}}</span>
+				</h5>
+			 </div> 
+				<div class="input-group  pull-right"> 
+
+							<div class="col-xs-3 col-sm-3 col-md2" >
+
+								<div data-ng-show="isTournamentDirector(otournament)">
+									<a class="btn btn-sm" data-ui-sref="edocs.create({publisherType:'tournament', id: otournament._id})">
+											<span class="glyphicon glyphicon-plus" > {{"btAdd" | translate}}</span>
+									</a> 
+								</div>
+							</div> 
+							<div class="col-xs-1 col-sm-1 col-md-1"> </div>
+				</div>	
+			</div> 
+      
+    <div data-ng-repeat="edoc in edocs" >
+			 
+    <div class="panel panel-info">
+        <div class="panel-body">  
+			<div ng-include src="'modules/edocs/views/templates/overview-docs.template.html'">
+			</div>
+			<div class="pull-right" data-ng-show="isTournamentDirector(otournament)">
+					<a class="btn btn-sm" data-ui-sref="edocs.edit({edocId: edoc._id})">
+							<span class="glyphicon glyphicon-edit" > {{"btEdit" | translate}}</span>
+					</a> 
+					<a class="btn btn-sm" data-ui-sref="edocs.preview({edocId: edoc._id, confirmDelete:'y'})">
+							<span class="glyphicon glyphicon-edit" > {{"btDelete" | translate}}</span>
+					</a> 
+			</div> 
+				</div>
+		</div>
+		</div>
+    <div class="col-md-6">
+    </div>
+    <div class="col-md-6">
+        <pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+    </div>
+		<hr>
+		<div class="row" ng-show="sponsors">
+			<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+			</div>
+		</div>
+</section>

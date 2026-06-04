@@ -1,0 +1,12 @@
+{
+  "coach": {
+    "displayName": "Test coach",
+    "defaultRole": "coach",
+    "roles":["user", "coach"],
+    "email": "test-coach@gmail.com",
+    "username": "test-coach",
+    "password": "12345678",
+    "verificationCode": 1234,
+    "language": "en"
+  }
+}

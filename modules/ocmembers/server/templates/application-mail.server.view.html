@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+</head>
+<body>
+<p>{{'hello' | translate(language)}}</p>
+<p>
+    {{ 'applied_to_oclub' | translate(language, {user: '<a href="' + baseUrl + '/users/'+ocmember.user+'/profile">' + ocmember.user.displayName + '</a>', oclubName: ocmember.oclub.name})}}
+</p>
+<p>{{'visit_url_to_accept_application' | translate(language)}}:</p>
+<p><a href="{{baseUrl}}/oclubs/members">{{baseUrl}}/oclubs/members</a></p>
+<br>
+<p>The {{appName}} Support Team</p>
+</body>
+</html>

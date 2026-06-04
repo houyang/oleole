@@ -1,0 +1,40 @@
+<section class="content" data-ng-controller="OteamController" data-ng-init="myCoachingTeams()">
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a class="btn" data-ui-sref="oteams.search" >{{'mAllTeams' | translate}}</a></li>
+	 		<li class="active">{{'hTeamCoaching'| translate}}</li>
+		</ol>
+	</div> 
+   <!-- div> 
+        <ul class="nav nav-tabs">
+            <li><a class="btn" data-ui-sref="oteams.search" >{{'mAllTeams' | translate}}</a></li>
+            <li data-ng-show="authentication.user">  <a class="btn" data-ui-sref="oteams.myPlayingTeams">{{'mPlayTeams' | translate}}</a></li> 
+            <li class="active" data-ng-show="authentication.user">  <a class="btn">{{'mCoachTeams' | translate}}</a></li>          
+						<li data-ng-show="authentication.user">  <a class="btn"  data-ui-sref="oteams.myManagedTeams">{{'mTeamsManaged' | translate}}</a></li>    
+						
+        </ul> 
+    </div>        
+    <div class="page-header">
+        <h4>{{'hTeamCoaching' | translate}}</h4>
+    </div-->
+		<div class="row">
+			 <div class=" col-xs-8 col-sm-8 col-md-9 ">
+				<h5>
+					{{'lMatchedTeamCount'| translate }}: &nbsp; <span class="badge badge-default">{{pagination.totalItems}}</span>
+				</h5>
+			 </div>
+					
+			<div  class="input-group  pull-right">
+			<div class="col-xs-11 col-sm-11 col-md-11" >
+				 
+			</div> 
+			<div class="col-xs-1 col-sm-1 col-md-1"> </div>
+			</div>
+		</div>
+    <br>
+
+    <div class="row">
+				<div ng-include="'modules/oteams/views/templates/oteam-list.template.html'">
+				</div>
+		</div>
+</section>

@@ -1,0 +1,126 @@
+<div class="panel panel-info">
+	<div class="panel-heading">
+		<div class="row text-center">
+
+			<div class="row text-center">
+			<a id="gameTitle" ng-href="/ogames/{{ogame._id}}">
+				{{ogame.title}}
+				<span class="small" ng-if="ogame.gameRound">
+				({{'vRound' + ogame.gameRound | translate}})
+				</span>
+				<span class="small" ng-if="ogame.gameRound === 'G' && ogame.group">
+				({{ogame.group}})
+			  </span>
+			</a> 
+			</div> 
+			<div class="row text-center">
+
+				<a id="gameTeam" ng-href="/ogames/{{ogame._id}}">
+					<span class="small">
+						{{ogame.homeTeam.shortName}}  - {{ogame.guestTeam.shortName}}
+					</span>
+				</a>
+			</div> 
+			<div class="row text-center">
+
+				<a id="gameTeam" ng-href="/ogames/{{ogame._id}}">
+					<span class="small" ng-if="ogame.status==='C'">
+						{{ogame.homeTeamScore}}  - {{ogame.guestTeamScore}}
+					</span>
+					<span class="badge-red label label-info" ng-if="ogame.status==='D'">
+						{{'vGameSchedule'+ ogame.status | translate}}   
+					</span>
+				</a>
+			</div> 
+		</div>
+	</div>
+
+	<div class="panel-body">
+		<div class="row text-center"> 
+					<span class="small" ng-hide="ogame.startedDate">
+						 {{ogame.startDate|date:'yyyy-MM-dd @ h:mma'}} 
+					</span>					
+					<span class="small" ng-show="ogame.startedDate">
+						 {{ogame.startedDate|date:'yyyy-MM-dd @ h:mma'}} 
+					</span>
+			</div>
+
+		</div>
+		<div class="row text-center"> 
+				<a id="field" ng-href="/ofields/{{ogame.field._id}}"  ng-show="ogame.field">
+					<span class="small">
+						 {{ogame.field.name}} 
+					</span>
+				</a>   
+		</div>		
+	
+	  <div class="row text-center" ng-show="ogame.tournament"> 
+				<a id="tournament" ng-href="/otournaments/{{ogame.tournament._id}}"  >
+					<span class="small">
+						 {{ogame.tournament.title}} 
+					</span>
+				</a>   
+		</div>
+		<div class="row text-center" ng-show="ogame.division"> 
+				<a id="profileImg" ng-href="/odivisions/{{ogame.division._id}}"  >
+					<span class="small">
+						 {{ogame.division.name}} 
+					</span>
+				</a>   
+		</div>
+	
+		<div class="row text-center" ng-show="ogame.gameType">  
+					<span class="small">
+					{{"lGameType"|translate}}:	 {{"vGameType" + ogame.gameType |translate}} 
+					</span>
+				
+		</div>
+		<div class="row text-center" ng-show="ogame.homeTeam"> 
+
+			<div class="col-xs-6 col-sm-6 col-md-6 text-center">
+				<a id="homeTeam" ng-href="/oteams/{{ogame.homeTeam._id}}">
+					<span class="small">
+						<img ng-src="{{ogame.homeTeam.imagePath.small| trusted}}" class="search-profile-image"
+								 title="{{ogame.homeTeam.name}}" alt="{{ogame.homeTeam.name}}"/>
+					</span>
+				</a>
+				{{ogame.tournament.name}}
+			</div>
+
+			<div class="col-xs-6 col-sm-6 col-md-6 text-center">
+				<a id="guestTeam" ng-href="/oteams/{{ogame.guestTeam._id}}" ng-show="ogame.guestTeam">
+					<span class="small">
+						<img ng-src="{{ogame.guestTeam.imagePath.small| trusted}}" class="search-profile-image"
+								 title="{{ogame.guestTeam.name}}" alt="{{ogame.guestTeam.name}}"/>
+					</span>
+				</a>
+			</div>
+			</div>
+		<div class="row text-center">
+			<div class="col-xs-6 col-sm-6 col-md-6 text-center">
+				<a id="profileImg" ng-href="/oteams/{{ogame.homeTeam._id}}" >
+					<span class="small">
+						 {{ogame.homeTeam.name}}
+					</span>
+				</a>
+			</div>
+
+			<div class="col-xs-6 col-sm-6 col-md-6 text-center">
+				<a id="profileImg" ng-href="/oteams/{{ogame.guestTeam._id}}" ng-show="ogame.guestTeam">
+					<span class="small">
+						 {{ogame.guestTeam.name}} 
+					</span>
+				</a>
+			</div>
+		</div>
+
+		<div class="row text-center" ng-show="ogame.referees && ogame.referees.length > 0">
+			 
+		<span class="glyphicon glyphicon-flag"></span>
+		<span class="badge label label-info"
+					data-ng-if="ogame.referees"  data-ng-repeat="referee in ogame.referees">
+			{{referee.displayName}}  
+
+		</span>{{'Referees'|translate}} 
+		</div> 
+</div>

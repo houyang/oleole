@@ -1,0 +1,78 @@
+<section data-ng-controller="OtournamentTeamController" data-ng-init="initTournamentPlayerSearch()">
+
+	<div class="row">
+		<ul class="breadcrumb">
+
+			<li>
+				<a class="btn" data-ui-sref="otournaments.profile({tournamentId: otournament._id})">
+					{{otournament.title}}
+				</a>
+			</li>
+			<li ng-if="odivison">
+				<a class="btn" data-ui-sref="odivisons.view({divisonId: odivison._id})">
+					{{odivison.name}}
+				</a>
+			</li>
+			<li ng-if="oteam">
+				<a class="btn" data-ui-sref="oteams.view({teamId: oteam._id})">
+					{{oteam.name}}
+				</a>
+			</li>
+			<li class="active">
+				{{'players'| translate}}
+			</li>
+		</ul>
+	</div>
+	<form data-ng-submit="findTournamentPlayers()" novalidate>
+		<div class="form-group form-horizontal">
+			<div class="col-xs-12 col-sm-6 col-md-6 ">
+				<label for="division" class="col-xs-4 col-sm-4 col-md-4  control-label">{{'Division'| translate }}</label>
+
+				<div class="col-xs-8 col-sm-8 col-md-8  input-group" >
+					<select ng-model="divisionId" id="division">
+						<option data-ng-repeat="odiv in odivisions" value="{{odiv._id}}">{{odiv.title}}</option>
+					</select>
+				</div>
+			</div>
+
+		</div> 
+		<div class="form-group form-horizontal">	
+			<div class="col-md-12 col-sm-6 col-md-6">
+				<label for="team" class="col-xs-4 col-sm-4 col-md-4 control-label">{{'Teams'| translate }}</label>
+
+				<div class="col-xs-8 col-sm-8 col-md-8 input-group" style="margin-bottom: 30px;">
+					<select ng-model="teamId" id="division">
+						<option data-ng-repeat="oteam in oteams" value="{{oteam._id}}">{{oteam.name}}</option>
+					</select>  
+				</div>  
+			</div>
+		</div>
+		<div ng-include src="'modules/core/views/templates/search-box-only.template.html'">
+		</div> 
+	</form>
+
+
+	<div class="row  text-center">
+		<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	</div>
+
+	<div class="row">
+		<div class="col-xs-6 col-sm-6 col-md-6">
+
+			{{'lFoundPlayers'|translate}} &nbsp;<span class="badge badge-default">{{pagination.totalPlayers}}</span>
+
+		</div>
+		<div class="col-xs-6 col-sm-6 col-md-6">
+			<pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+		</div>
+	</div>
+	<div data-ng-repeat="tournamentPlayer in tournamentPlayers" >
+		<div ng-include src="'modules/otournaments/views/tournament-participations/templates/public-view-player.template.html'">
+		</div>
+	</div>
+	<div class="col-md-6">
+	</div>
+	<div class="col-md-6">
+		<pagination items-per-page="pagination.perPage" total-items="pagination.totalItems" ng-model="pagination.currentPage" ng-change="pagination.pageChanged()" class="pagination-sm pull-right" boundary-links="true"></pagination>
+	</div>
+</section>

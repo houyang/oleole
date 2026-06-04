@@ -1,0 +1,29 @@
+<section data-ng-controller="OtournamentTeamController" data-ng-init="initApply()">
+    <div class="page-header">
+        <h4>{{"Apply"| translate}}</h4>
+    </div>
+	
+	
+
+    <form name="otournamentTeamForm" data-ng-submit="create()" class="form-horizontal" role="form">
+       
+			<div class="row">
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 text-center center-block">
+                    <button data-ng-disabled="odivisionForm.$invalid" type="submit" class="btn btn-large btn-primary"
+                            tabindex=101>
+                        {{'btAdd' | translate}}
+                    </button>
+                    <a class="btn btn-default" type="button" ng-click="cancel();">
+												{{'btCancel' | translate }}
+										</a>
+                </div>
+            </div>
+        </div>
+    </form>
+	<hr>
+		<div class="row" ng-show="sponsors">
+				<div ng-include="'modules/core/views/templates/sponsors.template.html'">
+				</div>
+		</div>
+</section>

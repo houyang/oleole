@@ -1,0 +1,33 @@
+<section class="content" data-ng-controller="OcmembersController" data-ng-init="initInvite()">
+    <div class="row">
+        <ol class="breadcrumb">
+            <li><a data-ui-sref="oclubs.mymanaged">{{'hClubManaged' | translate}}</a></li>
+            <li class="active">{{'hClubMembers'| translate}}</li>
+            <li><a data-ui-sref="oclubs.members({clubId: oclub._id})">{{'hClubMembers'| translate}}</a></li>
+            <li class="active">{{'hInvitePlayers'| translate}}</li>
+
+        </ol>  
+    </div>
+   
+    <div class="row  text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div>  
+
+ 
+    <form name="inviteMemberForm"  class="form-horizontal" autocomplete="off">
+
+        <div class="row col-md-12">
+            <label class="control-label"><input type="radio" ng-model="inviteBy" value="message">&nbsp;{{'lInviteByMessage' | translate }} </label> 
+            
+            <label class="control-label"><input type="radio" ng-model="inviteBy" value="email">&nbsp;{{'lInviteByEmail' | translate }} </label>        
+        </div>
+        <br />
+        <div class="col-md-12">
+            <div data-ng-show="inviteBy=='message'" ng-include="'modules/ocmembers/views/templates/invite-ocmember-message.html'"></div>
+        </div>
+        <div class="col-md-12">
+            <div data-ng-show="inviteBy =='email'" ng-include="'modules/ocmembers/views/templates/invite-ocmember-email.html'"></div>
+        </div>
+    </form>  
+           
+</section>

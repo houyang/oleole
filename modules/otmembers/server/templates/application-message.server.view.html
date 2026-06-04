@@ -1,0 +1,10 @@
+ 
+<p>{{'hello' | translate(language)}}</p>
+<p>
+    {{ 'applied_to_oteam' | translate(language, {user: user.displayName, oteam: oteam.name})}}
+</p>
+<p>{{'visit_url_to_accept_application' | translate(language)}}</p>
+<p><a href="{{baseUrl}}">{{baseUrl}}/</a></p>
+<br>
+
+<p>{{'support_team' | translate(language, {appName: appName})}}</p>

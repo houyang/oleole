@@ -1,0 +1,37 @@
+<section class="row" data-ng-controller="EditProfileController" ng-init="initRoleEdit()">
+	<div class="page-header">
+		<h4 class="col-md-12 text-center">{{'hRoleEdits' | translate }}</h4>
+		<p class="text-center small">{{'hdRoleEdits' | translate }} </p>
+	</div>
+    <div class="row  text-center">
+        <div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+    </div> 
+	  <alert type="warning" ng-show="requireEmailVerified && !user.isEmailVerified">{{'iRequireEmailVerified'|translate}}
+			<a class="btn btn-sm btn-primary" data-ui-sref="settings.verify-email">{{"btVerifyEmail" | translate}}</a>
+		</alert>
+	<div class="col-xs-offset-2 col-xs-8 col-md-offset-2 col-md-8">
+    <form name="userRoleForm" data-ng-submit="updateUserRoles()" class="signin" autocomplete="off">
+            <div data-ng-show="success" class="text-center text-success">
+            <strong>{{'iRoleEdits' | translate }}</strong>
+        	</div> 
+			<div class="row form-group"> 
+				<div class="col-xs-offset-2 col-xs-8 col-sm-offset-3 col-sm-6 col-md-offset-3 col-md-6"> 
+					<div class="row">
+						<label class="col-sm-4 control-label">{{'Role' | translate }}</label>
+					</div>
+
+					<div class="row" ng-repeat="role in ['player', 'coach', 'manager', 'referee', 'director']">
+	                    <input type="checkbox" checklist-model="roles" checklist-value="role"> {{role | translate}}
+					</div>
+				</div>
+			</div>
+				 			 
+		    <div class="text-center row form-group"> 
+					<button type="submit" class="btn-app btn-circle btn btn-large btn-primary">
+						{{'Save' | translate }}</button>					
+					<a type="btn" ng-click="cancel()" class="btn btn-large btn-primary">{{'Cancel' | translate }}</a>
+				 
+			</div>
+		</form>
+	</div>
+</section>

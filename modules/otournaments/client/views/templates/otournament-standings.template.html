@@ -1,0 +1,125 @@
+
+			<table class="table table-striped">
+				<tr>
+					<td> 
+						<a href="#" ng-click="sortType = 'name'; sortReverse = !sortReverse">
+							{{"Teams"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'name' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'name' && !sortReverse" > 
+							</span>
+						</a> 
+					</td>
+					<td>
+						<a href="#" ng-click="sortType = 'gameCount'; sortReverse = !sortReverse">
+							{{"lGamePlayed"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'gameCount' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'gameCount' && !sortReverse" > 
+							</span>
+						</a> 
+					</td>
+					<td> 
+						<a href="#" ng-click="sortType = 'winCount'; sortReverse = !sortReverse">
+							{{"lWon"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'winCount' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'winCount' && !sortReverse" > 
+							</span>
+						</a> 
+					</td> 
+					<td> 
+						<a href="#" ng-click="sortType = 'tieCount'; sortReverse = !sortReverse">
+							{{"lDraw"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'tieCount' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'tieCount' && !sortReverse" > 
+							</span>
+						</a> 
+					</td> 
+					<td> 
+						<a href="#" ng-click="sortType = 'lossCount'; sortReverse = !sortReverse">
+							{{"lLost"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'lossCount' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'lossCount' && !sortReverse" > 
+							</span>
+						</a> 
+					</td> 
+					<td> 
+						<a href="#" ng-click="sortType = 'goalCount'; sortReverse = !sortReverse">
+							{{"lGoalsFor"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'goalCount' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'goalCount' && !sortReverse" > 
+							</span>
+						</a> 
+					</td> 
+					<td> 
+						<a href="#" ng-click="sortType = 'lossGoalCount'; sortReverse = !sortReverse">
+							{{"lGoalsAgainst"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'lossGoalCount' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'lossGoalCount' && !sortReverse" > 
+							</span>
+						</a> 
+					</td> 
+					<td> 
+						<a href="#" ng-click="sortType = 'goalDifference'; sortReverse = !sortReverse">
+							{{"lGoalDifference"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'goalDifference' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'goalDifference' && !sortReverse" > 
+							</span>
+						</a> 
+					</td>
+					
+					<td> 
+						<a href="#" ng-click="sortType = 'score'; sortReverse = !sortReverse">
+							{{"lPoints"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'score' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'score' && !sortReverse" > 
+							</span>
+						</a> 
+					</td>   
+					<td> 
+						<a href="#" ng-click="sortType = 'rank'; sortReverse = !sortReverse">
+							{{"Rankings"|translate}}
+							<span class="glyphicon glyphicon-triangle-bottom" ng-show="sortType === 'rank' && sortReverse" > 
+							</span>
+							<span class="glyphicon glyphicon-triangle-top" ng-show="sortType === 'rank' && !sortReverse" > 
+							</span>
+						</a> 
+					</td>    
+					<!--th>{{"redCards" | translate}}</th>
+					<th>{{"yellowCards" | translate}}</th--> 
+				</tr>
+				<tr data-ng-repeat="otournamentTeam in otournamentTeams |filter: filterKeyword | orderBy:sortType:sortReverse">
+					<td>
+						<img ng-src="{{otournamentTeam.imagePath.small||otournamentTeam.team.imagePath.small| trusted}}" class="header-profile-image"
+							 title="{{otournamentTeam.name}}" alt="{{otournamentTeam.name}}"/>
+						 <a ui-sref="oteams.view({teamId: otournamentTeam.team._id ||otournamentTeam.team ||otournamentTeam._id})"> 
+						<span data-ng-bind="otournamentTeam.name"></span>
+						 </a>
+					</td>
+					<td><span data-ng-bind="otournamentTeam.gameCount"></span></td>
+					<td><span data-ng-bind="otournamentTeam.winCount"></span></td>
+					<td><span data-ng-bind="otournamentTeam.tieCount"></span></td>
+					<td><span data-ng-bind="otournamentTeam.lossCount"></span></td>
+					<td><span data-ng-bind="otournamentTeam.goalCount"></span></td>
+					<td><span data-ng-bind="otournamentTeam.lossGoalCount"></span></td>
+					
+					<td><span data-ng-bind="otournamentTeam.goalDifference"></span></td>
+					<td><span data-ng-bind="otournamentTeam.score"></span></td>
+						 
+					<td ><span data-ng-bind="otournamentTeam.rank" ng-if="otournamentTeam.rank"></span></td>
+				</tr>
+				<tr data-ng-show="oteams.length === 0">
+					<td colspan="5">
+						<div>
+							<div class="alert alert-info"><h5>{{'no_oteam_found'|translate}}</h5></div>
+						</div>
+					</td>
+				</tr>
+			</table>

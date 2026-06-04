@@ -1,0 +1,27 @@
+ 
+<div class="pull-right" >
+	<span data-ng-show="authentication.user">
+		<a class="btn btn-primary" data-ng-click="joinTeam()" ng-show="authentication.isPlayer() && !isTeamPlayer() && canApply()">
+			<span class="glyphicon glyphicon-log-in"> {{"btJoin" | translate}}</span>
+		</a>
+		<a class="btn btn-primary" data-ng-click="quitTeam()" ng-show="authentication.isPlayer() && isTeamPlayer()">
+			<span class="glyphicon glyphicon-log-out"> {{"btLeave" | translate}}</span>
+		</a> 
+		<a class="btn btn-primary" data-ng-click="cancelApplication()" ng-show="authentication.isPlayer() && hasApplied()">
+			<span class="glyphicon glyphicon-minus-sign"> {{"btCancelApplication" | translate}}</span>
+		</a>
+
+	
+	</span>
+	<a class="btn btn-primary" href="/oteams/{{oteam._id}}/members">
+				<span class="glyphicon glyphicon-user"> {{"btMembers" | translate}}</span>
+	</a>  
+	<a class="btn btn-primary" href="/oteams/{{oteam._id}}/games" >
+		<span class="glyphicon glyphicon-record"> {{"Games" | translate}}</span>
+	</a>
+	
+	<a class="btn btn-primary" href="/oteams/{{oteam._id}}/tournaments" >
+		<span class="glyphicon glyphicon-th-list"> {{"Tournaments" | translate}}</span>
+	</a>
+</div> 
+

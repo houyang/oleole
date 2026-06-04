@@ -1,0 +1,86 @@
+'use strict';
+
+var	signUpVUsers = [
+	 { 
+	  username: 'v100',
+	  email: 'v100@a.com',
+	  password: 'Test4321',
+	  verifyPassword: 'Test4321',
+	  verificationCode: 3280,
+	  language: 'en',
+	  defaultRole: 'player' 
+	},
+	{ 
+	  username: 'v101',
+	  email: 'v101@a-_d.com',
+	  password: 'Test4321',
+	  verifyPassword: 'Test4321',
+	  verificationCode: 3280,
+	  language: 'en',
+	  defaultRole: 'player' 
+	},
+	{ 
+	  username: 'v102',
+	  //email: null,
+	  password: 'Test4321',
+	  verifyPassword: 'Test4321',
+	  verificationCode: 3280,
+	  language: 'en',
+	  defaultRole: 'player' 
+	},
+	{ 
+	  username: 'v103',
+	  //email: null,
+	  password: 'Test4321',
+	  verifyPassword: 'Test4321',
+	  verificationCode: 3280,
+	  language: 'en',
+	 // defaultRole: 'player' 
+	},
+	{ 
+	  username: 'v104',
+	  email: 'v104@a.com',
+	  password: 'Test4321',
+	  //verifyPassword: 'Test4321',
+	  verificationCode: 3280,
+	  language: 'en',
+	  defaultRole: 'player' 
+	},
+	{ 
+	  username: 'v105',
+	  //email: null,
+	  password: 'Test4321',
+	  verifyPassword: 'Test4321',
+	 // verificationCode: 3280,
+	  language: 'en',
+	  defaultRole: 'player' 
+	},
+	{ 
+	  username: 'v106',
+	  //email: null,
+	  password: 'Test4321',
+	  verifyPassword: 'Test4321',
+	  // verificationCode: 3280,
+	  language: 'en',
+	  //defaultRole: 'player' 
+	},
+	{ 
+	  username: 'v107',
+	  //email: null,
+	  password: 'Test4321',
+	  verifyPassword: 'Test4321',
+	  // verificationCode: 3280,
+	  language: 'en',
+	  //defaultRole: 'player' 
+	},
+	{ 
+	  username: 'v108',
+	  //email: null,
+	  password: 'Test4321',
+	  verifyPassword: 'Test4321',
+	  // verificationCode: 3280,
+	  language: 'en',
+	  //defaultRole: 'player' 
+	}
+];
+

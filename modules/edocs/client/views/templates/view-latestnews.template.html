@@ -1,0 +1,31 @@
+<section data-ng-controller="EdocsController" data-ng-init="recentNews()">
+ 
+    <div class="list-group">
+    	<div data-ng-repeat="edoc in edocs" >
+	        <div class="list-group-item">
+	            
+	            <div class="row">
+
+	            	<div class="col-xs-9 col-sm-9 col-md-9">
+			        	<h4 class="list-group-item-heading" > 
+			        		<a data-ng-href="{{edoc.contentPath | trusted}}" target="{{edoc.sourceType === 'internal' ? '_self' : '_news'}}">
+			                <small>{{edoc.title}} </small>
+			           		</a>
+			            </h4>	
+						<small class="list-group-item-text">
+								
+							<span data-ng-bind="edoc.createdDate | date:'shortDate'"></span>
+							<span data-ng-bind="edoc.author"></span>
+							
+						</small>
+					</div>
+					<div class="col-xs-3 col-sm-3 col-md-3" ng-show="edoc.imgPath">
+					<img ng-src="{{edoc.imagePath.medium}}"  width="48" height="48" ng-show="edoc.imagePath.medium"/>
+					</div>
+				</div>
+			  
+	        </div>
+    	</div>
+    </div>
+   
+</section>

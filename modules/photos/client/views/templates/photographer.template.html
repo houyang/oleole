@@ -1,0 +1,18 @@
+ 
+  
+  <div class="photographer">
+    <div class="col-xs-12 col-sm-6 col-md-4">
+        <video id="video" autoplay="autoplay"></video>
+        <div style="clear:both"></div>
+        <input type="button" id="buttonSnap" class="btn btn-primary" value="{{'Take a photo' | translate }} " disabled="false" onclick="takePhoto()" />   
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-4">
+        <canvas id="canvas"></canvas>
+        <div style="clear:both"></div>
+        <input type="button" id="buttonUpload" class="btn btn-primary" value="{{'Upload the photo' | translate }}" disabled="false"  ng-click="photo.doClick(item, $event)" />
+    </div>
+  <div style="clear:both"/>
+
+     
+
+ 

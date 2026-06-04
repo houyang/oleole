@@ -1,0 +1,23 @@
+
+<div class="col-xs-12 col-sm-12 col-md-8" style="margin-bottom: 30px;">
+    <ui-select ng-model="users.selectedUser" theme="bootstrap">
+        <ui-select-match placeholder="{{'dhSelects'|translate}}">
+            {{$select.selected.displayName}}
+            ({{$select.selected.username}})
+        </ui-select-match>
+        <ui-select-choices repeat="user in users.list | filter:$select.search"  refresh="searchUsers($select.search)"
+                           refresh-delay="300">
+
+            <img alt="{{user.displayName}}" title="{{user.displayName}}" class="header-profile-image" width="48" height="48" ng-src="{{user.imagePath.small}}"/>
+            <br />
+            <small>
+                <b>{{user.displayName}}</b>
+                ({{user.username}})
+            </small>
+            <br />
+        </ui-select-choices>
+    </ui-select>
+
+    <br />
+    <button class="btn btn-primary" data-ng-click="inviteUserByMessage()">{{'Invite' | translate }}</button>
+</div>

@@ -1,0 +1,175 @@
+<div class="form-group required">
+	<div class="col-sm-6 col-md-6">
+        <label for="firstName" class="col-md-3 control-label">{{'First Name' | translate }}</label>
+        <div class="col-md-8 controls">
+                <input type="text" id="firstName" name="firstName" class="form-control" data-ng-model="user.firstName" placeholder="{{'First Name' | translate }}" required data-ng-maxlength="30">
+                <span class="text-warning" ng-show="editUserInfoForm.firstName.$error.maxlength">{{'deNameMaxLength' | translate}}</span>
+                <span class="text-danger" ng-show="editUserInfoForm.firstName.$error.required && editUserInfoForm.firstName.$touched">{{'deFirstNameRequired' | translate}}.</span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-6">
+        <label for="lastName" class="col-md-3 control-label">{{'Last Name' | translate }}</label>
+        <div class="col-md-8 controls">
+            <input type="text" id="lastName" name="lastName" class="form-control" data-ng-model="user.lastName" placeholder="{{'Last Name' | translate }}" required data-ng-maxlength="30">
+            <span class="text-warning" ng-show="editUserInfoForm.lastName.$error.maxlength">{{'deNameMaxLength' | translate}}</span>
+            <span class="text-danger" ng-show="editUserInfoForm.lastName.$error.required && editUserInfoForm.lastName.$touched">{{'deLastNameRequired' | translate}}.</span>
+        </div>
+    </div>
+    
+</div>
+<div class="form-group">
+    <div class="col-sm-6 col-md-6">
+        <label class="col-md-3 control-label">{{'DOB' | translate }}</label>
+        <div class="col-md-8 controls">
+            <p class="input-group"> 
+                <input type="text" class="form-control" datetime-picker="yyyy-MM-dd" name="dob" ng-model="user.birthday" enableTime="false" is-open="dt.datePickerOpened" max-date="dt.maxDate"  min-date="dt.minDate" init-date="dt.maxDate" datepicker-options="dt.dateOptions" date-disabled="dt.disabled(date, mode)" ng-required="true" />
+		            <span class="input-group-btn">
+		                <button type="button" class="btn btn-default" ng-click="dt.openDatePicker($event)">
+                        <i class="glyphicon glyphicon-calendar"></i></button>
+                </span> 
+            </p>
+            <span class="text-danger" ng-show="editUserInfoForm.dob.$error.required" ><br>{{'deDobRequired' | translate}}.</span>
+             <span ng-show="editUserInfoForm.dob.$error.invalid">Invalid start date.</span>
+    
+        </div>
+
+    </div> 
+    <div class="col-sm-6 col-md-6">
+        <label class="col-md-3 control-label">{{'Sex' | translate }}</label>
+        <div class="col-md-8">
+
+            <label class="radio-inline"> <input type="radio" ng-model="user.gender" name="sex" id="sexM" value="male" checked> {{'Male' | translate}} </label>
+            <label class="radio-inline"> <input type="radio" ng-model="user.gender" name="sex" id="sexF" value="female" checked> {{'Female' | translate}} </label>
+        </div>
+
+    </div>
+</div> 
+<div class="form-group">
+
+    <div class="col-sm-6  col-md-6">
+        <label for="height" class="col-md-3 control-label">{{'lHeight' | translate }}</label>
+
+        <div class="col-md-8 controls">
+            <input type="number" id="height" name="height" class="form-control" data-ng-model="user.height"
+								 placeholder="{{'iHeight'| translate }}" ng-min="80" ng-max="250"/>
+					<br/>
+
+					<div data-ng-show="editUserInfoForm.height.$invalid && editUserInfoForm.height.$touched" class="alert alert-danger">
+						<span data-ng-show="editUserInfoForm.height.$invalid">{{'eInvalidData'| translate}}</span>
+					</div>
+        </div>
+ 
+    </div>
+    <div class="col-sm-6 col-md-6">
+        <label for="weight" class="col-md-3 control-label">{{'lWeight' | translate }}</label>
+
+        <div class="col-md-8 controls">
+					 <input id="weight" type="number" name="weight" class="form-control" data-ng-model="user.weight" 
+								 placeholder="{{'iWeight'| translate }}" ng-min="30" ng-max="200">  
+						<br/>
+
+					<div data-ng-show="editUserInfoForm.weight.$invalid && editUserInfoForm.weight.$touched" class="alert alert-danger">
+						<span data-ng-show="editUserInfoForm.weight.$invalid">{{'eInvalidData'| translate}}</span>
+					</div>
+        </div>
+    </div>
+</div> 
+<div class="form-group">
+
+    <div class="col-sm-6  col-md-6">
+        <label for="idType" class="col-md-3 control-label">{{'lIdType' | translate }}</label>
+
+        <div class="col-md-8 controls">
+            <select class="form-control" id="idType" data-ng-model="user.idType">
+							  <option data-ng-repeat="idType in ['DL', 'PP', 'SI', 'CI', 'OI']" value="{{idType}}"> 
+										{{'vIdType' + idType|translate}}
+                </option> 
+            </select>
+
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-6">
+        <label for="idLast" class="col-md-3 control-label">{{'lIdLast' | translate }}</label>
+
+        <div class="col-md-8 controls">
+					 <input  id="idLast" type="text" name="idLast" class="form-control" data-ng-model="user.idLast" maxlength="4">  
+
+        </div>
+    </div>
+</div> 
+<div class="form-group required">
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="country" class="col-md-3 control-label">{{'Country' | translate }}</label>
+        <div class="col-md-8" >
+
+					<select class="form-control" id="country" data-ng-model="user.address.country" ng-change="loadStates(user.address.country)" required>
+                <option value="CHN" selected>{{'C_CHN' | translate}}</option>
+                <option value="USA" >{{'C_USA' | translate}}</option>
+								<option value="CAN" >{{'C_CAN' | translate}}</option>
+								
+					</select>
+					 <span class="text-danger" ng-show="submitted && editUserInfoForm.country.$error.required " >{{'deCountryRequired' | translate}}.</span>
+
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6 required">
+        <label for="state" class="col-md-3 control-label">{{'l_State' | translate }}</label>
+        <div class="col-md-8 control">
+            <select class="form-control" id="state" name="state" data-ng-model="user.address.state"  data-ng-options="state.state for state in adv.statesOfCountry| orderBy:'state' track by state._id" data-ng-change="loadCities(user.address.state._id)" required>
+            </select>
+
+            <span class="text-danger" ng-show="submitted && editUserInfoForm.state.$error.required " >{{'deStateRequired' | translate}}.</span>
+        </div>
+
+    </div>
+</div>
+<div class="form-group">
+    <div class="col-xs-12 col-sm-6 col-md-6 required">
+        <label for="city" class="col-md-3 control-label">{{'l_city' | translate }}</label>
+        <div class="col-md-8">
+            <select class="form-control" id="city" name="city" data-ng-model="user.address.city" data-ng-options="city.city for  city in adv.citiesOfCountry| orderBy:'city' track by city._id" data-ng-change="loadDistricts(user.address.city._id)">
+            </select>
+            
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-6">
+        <label for="district" class="col-md-3 control-label">{{'l_district' | translate }}</label>
+        <div class="col-md-8">
+            <select class="form-control" id="district" data-ng-model="user.address.district"  data-ng-options="district.district for (_id, district) in adv.districtsOfCountry">
+            </select>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+    <div class="col-sm-6 col-md-6">
+        <label for="streetAddress" class="col-md-3 control-label">{{'streetAddress' | translate }}</label>
+        <div class="col-md-8">
+            <input  id="streetAddress" type="text" name="streetAddress" class="form-control" data-ng-model="user.address.streetAddress" maxlength="100">
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-6">
+        <label for="zipcode" class="col-md-3 control-label">{{'zipcode' | translate }}</label>
+        <div class="col-md-8">
+            <input type="text" pattern="^[0-9a-zA-Z-]*$" id="zipcode" name="zipcode" class="form-control" data-ng-model="user.address.zipcode" maxlength="12">
+            <span class="text-warning" ng-show="submitted && editUserInfoForm.zipcode.$invalid">{{'deZipcodeInvalid' | translate}}</span>
+        </div>
+    </div>
+</div>
+
+
+<div class="form-group">
+    <div class="col-sm-6 col-md-6">
+        <label for="phoneNumber" class="col-md-3 control-label">{{'Phone' | translate }}</label>
+        <div class="col-md-8">
+            <input  type="text" pattern="^[0-9]*$"  id="phoneNumber" name="phoneNumber" class="form-control" data-ng-model="user.phoneNumber" maxlength="12">
+            <span class="text-warning" ng-show="submitted && editUserInfoForm.phoneNumber.$invalid">{{'dePhoneNumberInvalid' | translate}}</span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-6">
+        <label for="cellphone" class="col-md-3 control-label">{{'Cellphone' | translate }}</label>
+        <div class="col-md-8">
+            <input type="text" pattern="^[0-9]*$" id="cellphone" name="cellphone" class="form-control" data-ng-model="user.cellphone" maxlength="12">
+            <span class="text-warning" ng-show="submitted && editUserInfoForm.cellphone.$invalid">{{'deCellphoneInvalid' | translate}}</span>
+        </div>
+    </div>
+</div>

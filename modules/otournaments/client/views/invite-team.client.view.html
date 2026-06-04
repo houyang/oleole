@@ -1,0 +1,66 @@
+<section class="content" data-ng-controller="OtournamentTeamController" data-ng-init="initInvite()">
+
+	<div class="row">
+		<ol class="breadcrumb">
+			<li><a data-ui-sref="otournaments.managedTournaments">{{'Tournaments'| translate}}</a></li>
+			<li><a data-ui-sref="otournaments.profile({tournamentId: otournament._id})">{{otournament.title}}</a></li> 
+			<li ng-if="odivision"><a data-ui-sref="otournaments.divisions({tournamentId:otournament._id})" >{{'Divisions'| translate}}</a></li>
+			<li ng-if="odivision"><a data-ui-sref="odivisions.profile({divisionId: odivision._id})">{{odivision.title}}</a></li>
+			<li class="active">{{ 'hInviteTeams' | translate }}</li>
+		</ol>
+	</div>
+
+	<!-- div class="page-header">
+			<div class="row">
+					<h4>{{ 'hInviteTeams' | translate }} </h4>
+
+			</div>
+	</div-->
+
+	<div class="row  text-center">
+		<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	</div>
+
+
+	<form name="inviteTeamForm"  class="form-horizontal" autocomplete="off">
+		<div class="form-group" ng-show="tournamentMode">
+			<div class="col-xs-12 col-sm-12 col-md-12">
+				<label for="division" class="col-xs-12 col-sm-2 col-md-2  control-label">{{'lTournamentDivision'| translate }}</label>
+
+				<div class="col-xs-12 col-sm-10 col-md-10  input-group" >
+					<select ng-model="odivisionId" id="division">
+						<option data-ng-repeat="odiv in odivisions" value="{{odiv._id}}">{{odiv.title}}</option>
+					</select>
+				</div>
+			</div>
+
+		</div> 
+		<div class="form-group">	
+			<div class="col-md-12 col-sm-12 col-md-12">
+				<label for="team" class="col-xs-12 col-sm-2 col-md-2  control-label">{{'lInvitedTeam'| translate }}</label>
+
+				<div class="col-xs-12 col-sm-10 col-md-10 input-group" style="margin-bottom: 30px;">
+					<ui-select ng-model="oteams.selectedTeam" id="team" theme="bootstrap">
+						<ui-select-match placeholder="{{'dhSelects'|translate}}">
+							{{$select.selected.name}}
+						</ui-select-match>
+						<ui-select-choices repeat="oteam in oteams.list | filter:$select.search"  refresh="searchTeam($select.search)"
+															 refresh-delay="300">
+
+							<img alt="{{oteam.name}}" title="{{oteam.name}}" class="header-profile-image" width="48" height="48" ng-src="{{oteam.imagePath.small}}"/>
+							<br />
+							{{oteam.name}} {{oteam.shortName}}
+							<br />
+						</ui-select-choices>
+					</ui-select>
+
+					<br />
+				</div> 
+				<div class="form-group text-center">	
+					<button class="btn btn-primary" data-ng-click="inviteTeam()">{{'Invite'| translate }}</button>
+				</div>
+			</div>
+		</div>
+	</form>
+
+</section>

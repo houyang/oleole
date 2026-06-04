@@ -1,0 +1,130 @@
+<section data-ng-controller="BulkAddController" class="content">
+	<div class="page-header text-center">
+		<h4>{{'hBulkAdd'| translate}}
+			<br>
+			<small data-ng-hide="results">{{'dhBulkAddInfo'| translate}}</small><br>
+			<small data-ng-hide="results">{{'dhBulkAddNotes'| translate}}</small>
+
+		</h4>
+	</div>
+	<div class="row  text-center">
+		<div ng-include src="'modules/core/views/templates/alert.template.html'"></div>
+	</div>
+	<form class="form-horizontal" data-ng-submit="submit()" novalidate data-ng-hide="results">
+		<div class="form-group" >
+			<label class="control-label col-xs-12 col-sm-2 col-md-2" for="addType">{{'lBulkType'| translate}} </label>
+			<div class="col-xs-12 col-sm-8 col-md-8  controls">
+
+				<label class="radio-inline"> <input type="radio" ng-model="bulkType" name="bulkType" id="bulkTypeE" value="addExisting" checked> {{'lAddExisting'| translate}} </label> 
+				<label class="radio-inline"> <input type="radio" ng-model="bulkType" name="bulkType" id="bulkTypeN" value="addNew" checked> {{'lAddNew'| translate}} </label>                  
+			</div> 
+		</div>         
+		<div class="form-group text-center">
+			<div class="row" ng-show="bulkType === 'addExisting'">
+				<span >{{'dhAddExisting'| translate}}</span>
+
+			</div>
+		</div>
+		<div class="row" ng-show="bulkType === 'addNew'">
+			<ul>
+
+				<li>
+					{{'dhAddNew'| translate}}
+					<br>
+					<span>{{'dhAddNewExample'|translate}}</span>
+				</li>
+				<li >
+					<span>{{'dhAddNewRequired'|translate}}</span>
+				</li>
+				<li >
+					<span>{{'dhAddNewOptional'|translate}}</span>
+				</li>
+			</ul>
+
+
+		</div> 
+
+		<div class="form-group">
+			<label class="control-label" for="csvContent">
+
+			</label>       
+			<div class="controls">
+				<textarea data-ng-model="csvContent" id="csvContent" class="form-control" rows="10" maxlength="4000"></textarea>
+			</div>
+		</div>
+
+		<!--div class="form-group" ng-repeat="i in [0, 1, 2, 3]">
+				<label class="control-label" for="column-{{i}}">{{'label_csv_column' | translate}} {{ i + 1}}</label>
+				<div class="controls">
+						<select data-ng-model="columns[i]" id="column-{{i}}" class="form-control">
+								<option value="username">{{'Username' | translate}}</option>
+								<option value="password">{{'Password' | translate}}</option>
+								<option value="email">{{'Email' | translate}}</option>
+								<option value="displayName">{{'Full name' | translate}}</option>
+						</select>
+				</div>
+		</div-->
+		<div class="form-group text-center">
+			<input type="submit" class="btn btn-primary" value="{{'Add'| translate }}" />
+			<a class="btn btn-default" type="button" ng-click="cancel();">
+				{{'btCancel'| translate }}
+			</a>
+		</div>
+	</form>
+	<div data-ng-show="results">
+		<div ng-repeat="result in results" class="panel" ng-class="result.valid ? 'panel-success' : 'panel-danger'">
+			<div class="panel-heading">
+				<span>
+					<a ng-href="/oplayers/{{result.agent._id}}/profile">{{result.user.displayName}}</a>
+				</span>
+
+				<span data-ng-hide="result.valid">
+					{{result.user.displayName}}
+				</span>
+				<span ng-show="result.valid" class="pull-right glyphicon glyphicon-ok" aria-hidden="true"></span>
+				<span ng-hide="result.valid" class="pull-right glyphicon glyphicon-remove" aria-hidden="true"></span>
+			</div>
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-xs-12 col-sm-6 col-md-4">
+						<div class="list">
+							<ul class="list-group">
+								<li class="list-group-item">
+									<span>{{'Username'| translate}}</span>
+									<span class="bulk-add">{{result.user.username}}</span>
+								</li>
+								<li class="list-group-item">
+									<span>{{'Email'| translate}}</span>
+									<span class="bulk-add" >{{result.user.email}}</span>
+								</li>											
+								<li class="list-group-item">
+									<span>{{'Display Name'| translate}}</span>
+									<span class="bulk-add">{{result.user.displayName}}</span>
+								</li>
+								<li class="list-group-item">
+									<span>{{'Jersey Number'| translate}}</span>
+									<span class="bulk-add">{{result.jerseyNumber}}</span>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-6 col-md-8" ng-hide="result.valid">
+						<div class="list">
+							<ul class="list-group">
+								<li ng-repeat="message in result.messages" class="list-group-item">
+									<span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+									{{message}}
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+    <div class="form-group text-center">
+		 	<a class="btn btn-default" type="button" ng-click="cancel();">
+				{{'btOk'| translate }}
+			</a>
+		</div>
+	</div>
+</section>
